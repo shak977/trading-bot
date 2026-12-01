@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28 04:03 GMT",
+  "generated_at": "2026-12-01 11:01 GMT",
   "buckets": {
     "daily": {
       "label": "Daily / swing",
@@ -32,10 +32,10 @@
     "intraday": {
       "label": "Intraday",
       "stats": {
-        "logged": 13902,
-        "resolved": 13842,
-        "decided": 13711,
-        "open": 60,
+        "logged": 13965,
+        "resolved": 13893,
+        "decided": 13762,
+        "open": 72,
         "win_rate": 44.8,
         "by_regime": {
           "Risk-on": {
@@ -43,7 +43,7 @@
             "win_rate": 44.8
           },
           "Neutral": {
-            "n": 7454,
+            "n": 7505,
             "win_rate": 44.1
           },
           "Risk-off": {
@@ -53,7 +53,7 @@
         },
         "streak": {
           "kind": "win",
-          "n": 6
+          "n": 1
         },
         "learned_weights": {}
       }
@@ -76,10 +76,10 @@
     {
       "severity": "act",
       "area": "setup:vcp",
-      "observation": "VCP (Minervini) edge vs baseline is -0.81% over 10d (450 fires, hit 47.1%).",
+      "observation": "VCP (Minervini) edge vs baseline is -0.80% over 10d (448 fires, hit 47.1%).",
       "proposal": "'VCP (Minervini)' is lagging the market on walk-forward \u2014 consider retiring it or cutting its conviction weight; confirm against realized trades before removing.",
       "history": {
-        "times_raised": 13,
+        "times_raised": 14,
         "since": "2026-11-12",
         "after_n": 0,
         "status": "too soon \u2014 not enough trades have closed since it was flagged"
@@ -94,7 +94,7 @@
     {
       "severity": "watch",
       "area": "setup:burst",
-      "observation": "Momentum Burst edge vs baseline is -0.05% over 10d (1654 fires, hit 51.6%).",
+      "observation": "Momentum Burst edge vs baseline is -0.01% over 10d (1652 fires, hit 51.8%).",
       "proposal": "'Momentum Burst' edge is marginal \u2014 keep watching; don't lean on it yet."
     },
     {
@@ -148,7 +148,7 @@
     {
       "severity": "info",
       "area": "timing",
-      "observation": "Timing separates outcomes: after an FTD the index averaged +2.82% vs +0.22% after a correction (10d).",
+      "observation": "Timing separates outcomes: after an FTD the index averaged +2.82% vs +0.21% after a correction (10d).",
       "proposal": "The FTD/distribution gate is predictive \u2014 keep it blocking new longs in a confirmed correction."
     }
   ],
@@ -157,8 +157,8 @@
     {
       "kind": "trend",
       "scope": "intraday",
-      "delta": 5.7,
-      "text": "intraday: last-7d win rate 43.8% vs prior 38.1% (+6pts) \u2014 improving."
+      "delta": 9.7,
+      "text": "intraday: last-7d win rate 44.9% vs prior 35.2% (+10pts) \u2014 improving."
     }
   ],
   "self_confidence": {
