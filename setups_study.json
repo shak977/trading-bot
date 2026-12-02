@@ -1,19 +1,19 @@
 {
   "baseline": {
     "5": {
-      "n": 18760,
-      "mean_pct": 0.389,
-      "hit_rate": 53.0
+      "n": 18840,
+      "mean_pct": 0.388,
+      "hit_rate": 53.1
     },
     "10": {
-      "n": 18760,
-      "mean_pct": 0.779,
+      "n": 18840,
+      "mean_pct": 0.769,
       "hit_rate": 53.2
     },
     "20": {
-      "n": 18760,
-      "mean_pct": 1.513,
-      "hit_rate": 53.2
+      "n": 18840,
+      "mean_pct": 1.5,
+      "hit_rate": 53.1
     }
   },
   "horizons": [
@@ -28,23 +28,23 @@
       "direction": "long",
       "stats": {
         "5": {
-          "n": 1642,
-          "mean_pct": 0.317,
-          "hit_rate": 52.3
+          "n": 1648,
+          "mean_pct": 0.328,
+          "hit_rate": 52.4
         },
         "10": {
-          "n": 1642,
-          "mean_pct": 0.797,
-          "hit_rate": 52.0
+          "n": 1648,
+          "mean_pct": 0.804,
+          "hit_rate": 52.2
         },
         "20": {
-          "n": 1642,
-          "mean_pct": 1.255,
-          "hit_rate": 50.6
+          "n": 1648,
+          "mean_pct": 1.259,
+          "hit_rate": 50.7
         }
       },
-      "edge_pct": 0.018,
-      "n": 1642
+      "edge_pct": 0.035,
+      "n": 1648
     },
     "ep": {
       "label": "Episodic Pivot (technical)",
@@ -66,7 +66,7 @@
           "hit_rate": 50.4
         }
       },
-      "edge_pct": -0.379,
+      "edge_pct": -0.369,
       "n": 121
     },
     "vcp": {
@@ -74,23 +74,23 @@
       "direction": "long",
       "stats": {
         "5": {
-          "n": 447,
-          "mean_pct": -0.246,
-          "hit_rate": 46.1
+          "n": 448,
+          "mean_pct": -0.243,
+          "hit_rate": 46.2
         },
         "10": {
-          "n": 447,
+          "n": 448,
           "mean_pct": -0.037,
-          "hit_rate": 47.0
+          "hit_rate": 46.9
         },
         "20": {
-          "n": 447,
-          "mean_pct": -0.254,
-          "hit_rate": 44.7
+          "n": 448,
+          "mean_pct": -0.245,
+          "hit_rate": 44.9
         }
       },
-      "edge_pct": -0.816,
-      "n": 447
+      "edge_pct": -0.806,
+      "n": 448
     },
     "pshort": {
       "label": "Parabolic Short",
@@ -112,11 +112,11 @@
           "hit_rate": 66.7
         }
       },
-      "edge_pct": -1.39,
+      "edge_pct": -1.4,
       "n": 3
     }
   },
-  "verdict": "Momentum Burst beats baseline by +0.02% over 10 days (hit 52.0%, n=1642) \u00b7 Episodic Pivot (technical) lags baseline by -0.38% over 10 days (hit 55.4%, n=121) \u00b7 VCP (Minervini) lags baseline by -0.82% over 10 days (hit 47.0%, n=447) \u00b7 Parabolic Short: still gathering samples (n=3).",
+  "verdict": "Momentum Burst beats baseline by +0.04% over 10 days (hit 52.2%, n=1648) \u00b7 Episodic Pivot (technical) lags baseline by -0.37% over 10 days (hit 55.4%, n=121) \u00b7 VCP (Minervini) lags baseline by -0.81% over 10 days (hit 46.9%, n=448) \u00b7 Parabolic Short: still gathering samples (n=3).",
   "names": 40,
-  "generated_at": "2026-12-01 11:02 UTC"
+  "generated_at": "2026-12-02 17:41 UTC"
 }
