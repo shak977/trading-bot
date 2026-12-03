@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02 17:40 GMT",
+  "generated_at": "2026-12-03 21:39 GMT",
   "buckets": {
     "daily": {
       "label": "Daily / swing",
@@ -32,10 +32,10 @@
     "intraday": {
       "label": "Intraday",
       "stats": {
-        "logged": 14020,
-        "resolved": 13985,
-        "decided": 13854,
-        "open": 35,
+        "logged": 14098,
+        "resolved": 14060,
+        "decided": 13929,
+        "open": 38,
         "win_rate": 44.9,
         "by_regime": {
           "Risk-on": {
@@ -43,7 +43,7 @@
             "win_rate": 44.8
           },
           "Neutral": {
-            "n": 7597,
+            "n": 7672,
             "win_rate": 44.3
           },
           "Risk-off": {
@@ -76,10 +76,10 @@
     {
       "severity": "act",
       "area": "setup:vcp",
-      "observation": "VCP (Minervini) edge vs baseline is -0.82% over 10d (447 fires, hit 47.0%).",
+      "observation": "VCP (Minervini) edge vs baseline is -0.81% over 10d (448 fires, hit 46.9%).",
       "proposal": "'VCP (Minervini)' is lagging the market on walk-forward \u2014 consider retiring it or cutting its conviction weight; confirm against realized trades before removing.",
       "history": {
-        "times_raised": 15,
+        "times_raised": 16,
         "since": "2026-11-12",
         "after_n": 0,
         "status": "too soon \u2014 not enough trades have closed since it was flagged"
@@ -94,13 +94,13 @@
     {
       "severity": "watch",
       "area": "setup:burst",
-      "observation": "Momentum Burst edge vs baseline is +0.02% over 10d (1642 fires, hit 52.0%).",
+      "observation": "Momentum Burst edge vs baseline is +0.04% over 10d (1648 fires, hit 52.2%).",
       "proposal": "'Momentum Burst' edge is marginal \u2014 keep watching; don't lean on it yet."
     },
     {
       "severity": "watch",
       "area": "setup:ep",
-      "observation": "Episodic Pivot (technical) edge vs baseline is -0.38% over 10d (121 fires, hit 55.4%).",
+      "observation": "Episodic Pivot (technical) edge vs baseline is -0.37% over 10d (121 fires, hit 55.4%).",
       "proposal": "'Episodic Pivot (technical)' edge is marginal \u2014 keep watching; don't lean on it yet."
     },
     {
@@ -148,7 +148,7 @@
     {
       "severity": "info",
       "area": "timing",
-      "observation": "Timing separates outcomes: after an FTD the index averaged +2.82% vs +0.23% after a correction (10d).",
+      "observation": "Timing separates outcomes: after an FTD the index averaged +2.82% vs +0.21% after a correction (10d).",
       "proposal": "The FTD/distribution gate is predictive \u2014 keep it blocking new longs in a confirmed correction."
     }
   ],
@@ -157,8 +157,8 @@
     {
       "kind": "trend",
       "scope": "intraday",
-      "delta": 24.2,
-      "text": "intraday: last-7d win rate 62.4% vs prior 38.2% (+24pts) \u2014 improving."
+      "delta": 18.0,
+      "text": "intraday: last-7d win rate 57.2% vs prior 39.2% (+18pts) \u2014 improving."
     }
   ],
   "self_confidence": {
