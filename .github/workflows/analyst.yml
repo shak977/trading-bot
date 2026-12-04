@@ -13,6 +13,7 @@ on:
     paths:
       - "strategy_backtest.py"
       - "swing_scanner.py"
+      - "market_turn.py"
       - "backfill_blocked.py"
       - "guardrails.py"
 
@@ -77,6 +78,14 @@ jobs:
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: python strategy_backtest.py --exit-grid | tee -a analyst_out.txt
 
+      - name: Market-turn warning — test on real prices
+        continue-on-error: true
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          ALPACA_PAPER: "true"
+        run: python market_turn.py --study | tee -a analyst_out.txt
+
       - name: Swing scanner — test on real prices + tonight's candidates (whole liquid US market)
         continue-on-error: true
         env:
@@ -126,7 +135,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # add each file only if it exists — one missing file used to abort the whole commit
-          for f in analyst_report.json analyst_history.json analyst_memory.json benchmark.json benchmark_history.json timing_study.json setups_study.json system_diagnostic.json meta_model.json meta_history.json strategy_study.json guardrails_report.json remediation_log.json remediation_queue.json guardrails_alerted.json blocked_backfill.json exit_study.json range_study.json range_candidates.json; do
+          for f in analyst_report.json analyst_history.json analyst_memory.json benchmark.json benchmark_history.json timing_study.json setups_study.json system_diagnostic.json meta_model.json meta_history.json strategy_study.json guardrails_report.json remediation_log.json remediation_queue.json guardrails_alerted.json blocked_backfill.json exit_study.json range_study.json range_candidates.json market_turn_study.json; do
             [ -f "$f" ] && git add "$f"
           done
           git diff --staged --quiet && exit 0

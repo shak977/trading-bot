@@ -1342,6 +1342,31 @@ def build_snapshot() -> dict:
                 0, f"{_svg('octagon',13)} Market is in a correction — beyond today's top {_keep}, so shown as "
                    "Watch. Still tracked in the background.")
 
+    # Market-turn warning (Dec 2026): five fixed warning signs read on EVERY scan (today's forming bar),
+    # so it reacts within the day instead of waiting for losses to close. It may only hold back buys
+    # once its real-price study (market_turn_study.json) passes; until then it is a gauge.
+    market_turn = None
+    try:
+        import market_turn as _mt
+        _mts = _load_json_safe(_mt.STUDY_PATH) or {}
+        _mt_mode = str(getattr(CONFIG, "market_turn_mode", "auto")).lower()
+        _mt_on = (_mt_mode == "on") or (_mt_mode == "auto" and bool(_mts.get("pass")))
+        _mtr = _mt.live(CONFIG) if live else None
+        market_turn = {"reading": _mtr, "active": _mt_on, "mode": _mt_mode,
+                       "study": {k: _mts.get(k) for k in ("pass", "checks", "entries", "aug_2026")}}
+        if _mt_on and _mtr and _mtr.get("state") in ("CAUTION", "DANGER"):
+            _keep_mt = 0 if _mtr["state"] == "DANGER" else int(getattr(CONFIG, "market_turn_caution_max", 2))
+            _fb_mt = sorted([r for r in shown if r.get("action") == "BUY"], key=lambda r: -(r.get("p_win") or 0))
+            for r in _fb_mt[_keep_mt:]:
+                r["action"] = "WATCH LONG"
+                r["turn_blocked"] = True
+                r.setdefault("reasons", []).insert(
+                    0, f"{_svg('octagon',13)} Market-turn warning: {_mtr['state']} ({_mtr['level']} of 5 warning signs). "
+                       + ("No new buys" if _keep_mt == 0 else f"Only the top {_keep_mt} buys")
+                       + " until the market steadies. Still tracked in the background.")
+    except Exception:  # noqa: BLE001
+        market_turn = None
+
     # Regime-specific weighting: in a defensive / high-volatility regime, RAISE the conviction bar
     # a fresh entry must clear — so the bot makes fewer, higher-quality trades when the backdrop is
     # hostile. With-tape setups below the regime threshold are demoted to the Watch tier.
@@ -1557,7 +1582,7 @@ def build_snapshot() -> dict:
     shadow_track = None
     if getattr(CONFIG, "shadow_track_enabled", True):
         try:
-            _mkt = ("timing_blocked", "regime_blocked", "perf_braked")
+            _mkt = ("timing_blocked", "regime_blocked", "perf_braked", "turn_blocked")
             _floor_s = float(getattr(CONFIG, "meta_pwin_floor", 0.52))
             _cand = []
             for r in shown:
@@ -1796,6 +1821,7 @@ def build_snapshot() -> dict:
         "perf_brake": perf_brake,
         "trade_style": trade_style_info,
         "range_book": range_book,
+        "market_turn": market_turn,
         "shadow_track": shadow_track,
         "audit_summary": None,  # filled by main() after the audit — kept early so it survives a truncated fetch
         "news_sources": dict(__import__("collections").Counter(
@@ -3981,6 +4007,33 @@ def _analytics_html(snap: dict) -> str:
             '</div></div>')
 
 
+def _turn_html(mt: dict | None) -> str:
+    """Market-turn gauge: CLEAR / CAUTION / DANGER with the five warning signs."""
+    if not mt:
+        return ""
+    r = mt.get("reading") or {}
+    stt = r.get("state")
+    col = {"CLEAR": "var(--buy)", "CAUTION": "var(--warn)", "DANGER": "var(--sell)"}.get(stt, "var(--muted)")
+    signs = r.get("signs") or {}
+    chips = "".join(f"<span class='mt-chip{' on' if v else ''}'>{'●' if v else '○'} {k}</span>"
+                    for k, v in signs.items())
+    st_ = mt.get("study") or {}
+    if mt.get("active"):
+        role = "Live — it holds back new buys in CAUTION and DANGER."
+    elif st_.get("pass") is False:
+        role = "Gauge only — its real-price test did not pass, so it doesn't block anything."
+    else:
+        role = "Gauge only — waiting for its first real-price test."
+    detail = (f"breadth {r.get('breadth')}% above 20-day avg · S&P {r.get('spy_off_high')}% off 20-day high · "
+              f"{r.get('new_lows')}% at 20-day lows") if r else "no reading yet (needs live prices)"
+    return (f"<div class='mt-card' style='border-left-color:{col};'>"
+            f"<div class='mt-top'><span class='mt-l'>Market-turn warning</span>"
+            f"<span class='mt-s' style='color:{col};'>{stt or '—'}</span>"
+            f"<span class='mt-n'>{r.get('level', '—')} of 5 signs</span></div>"
+            f"<div class='mt-chips'>{chips}</div>"
+            f"<div class='mt-d'>{detail}. {role}</div></div>")
+
+
 def _range_html(rb: dict | None) -> str:
     """Swing-range panel: proven swingers in (or near) their buy zone, the book's status, its record."""
     if not rb:
@@ -5211,6 +5264,7 @@ def render_html(snap: dict) -> str:
     _grep = _load_json_safe("guardrails_report.json")
     guardrails_html = _guardrails_html(_grep)
     range_html = _range_html(snap.get("range_book"))
+    turn_html = _turn_html(snap.get("market_turn"))
     guardrails_page_html = _guardrails_page_html(_grep, _load_json_safe("remediation_queue.json"),
                                                  _load_json_safe("remediation_log.json"))
     sysdiag_html = _system_health_html(_load_json_safe("system_diagnostic.json"))
@@ -6721,6 +6775,16 @@ def render_html(snap: dict) -> str:
   .sxcard.rejected {{ border-color:color-mix(in srgb,var(--sell) 40%,var(--line)); }}
   .sxcard.ctrl-dim {{ opacity:.38; filter:grayscale(.3); }}
   .sxcard.accepted.ctrl-dim {{ opacity:1; filter:none; }}
+  /* ===== market-turn gauge ===== */
+  .mt-card {{ background:var(--card); border:1px solid var(--line); border-left-width:3px; border-radius:12px; padding:13px 18px; margin:16px 0; }}
+  .mt-top {{ display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }}
+  .mt-l {{ font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }}
+  .mt-s {{ font-size:15px; font-weight:700; }}
+  .mt-n {{ font-size:12px; color:var(--txt2); }}
+  .mt-chips {{ display:flex; flex-wrap:wrap; gap:6px; margin:9px 0 7px; }}
+  .mt-chip {{ font-size:11px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:2px 9px; }}
+  .mt-chip.on {{ color:var(--sell); border-color:color-mix(in srgb,var(--sell) 45%,transparent); }}
+  .mt-d {{ font-size:12px; color:var(--txt2); line-height:1.5; }}
   /* ===== swing-range panel ===== */
   .rg-card {{ background:var(--card); border:1px solid var(--line); border-radius:13px; padding:16px 18px; margin:16px 0; }}
   .rg-h {{ font-size:15px; font-weight:700; color:var(--txt); }}
@@ -7153,6 +7217,7 @@ def render_html(snap: dict) -> str:
     {showcase_html}
     {bento_home_html}
     <div id="exposureBanner"></div>
+{turn_html}
 {range_html}
     <div class="strat-badge"><span class="k">Strategy type</span><span class="v">{_esc_attr('Long-only, meta-label filtered · exits: ' + str((snap.get('trade_style') or {}).get('label') or 'swing') + ((' — ' + str((snap.get('trade_style') or {}).get('why'))) if (snap.get('trade_style') or {}).get('why') else ''))}</span></div>
     <div id="concWarn"></div>

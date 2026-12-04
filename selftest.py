@@ -1159,7 +1159,32 @@ def test_swing_scanner():
     _ok("range-buy uses no future bars", full == cut)
 
 
+def test_market_turn():
+    """The market-turn warning must fire after a sharp turn, stay mostly quiet in a steady rise, and
+    never use future prices (a reading on day t equals the reading computed with data cut at t)."""
+    import numpy as np
+    import pandas as pd
+    import market_turn as M
+    rng = np.random.default_rng(2)
+    n = 260
+    idx = pd.date_range("2026-01-01", periods=n, freq="B")
+    drift = np.r_[np.full(200, 0.0008), np.full(60, -0.006)]
+    vol = np.r_[np.full(200, 0.006), np.full(60, 0.016)]
+    mkt = np.cumsum(drift + rng.normal(0, 1, n) * vol)
+    mk = lambda c: pd.DataFrame({"open": c, "high": c * 1.005, "low": c * 0.995, "close": c, "volume": 1e6}, index=idx)
+    spy = mk(400 * np.exp(mkt))
+    fr = {f"S{i}": mk(100 * np.exp(mkt * rng.uniform(0.8, 1.3) + np.cumsum(rng.normal(0, 0.012, n)))) for i in range(60)}
+    w = M.compute(spy, fr)
+    pre, post = w.loc[: idx[199]], w.loc[idx[200]: idx[215]]
+    _ok("market-turn: mostly CLEAR in a steady rise", (pre["state"] == "CLEAR").mean() >= 0.8)
+    _ok("market-turn: fires within 15 days of a sharp turn", (post["level"] >= 2).any())
+    t = 230
+    cut = M.compute(spy.iloc[: t + 1], {k: v.iloc[: t + 1] for k, v in fr.items()})
+    _ok("market-turn: no look-ahead", int(cut["level"].iloc[-1]) == int(w.loc[idx[t], "level"]))
+
+
 def main():
+    test_market_turn()
     test_swing_scanner()
     test_quick_style()
     test_tradingview()

@@ -207,6 +207,12 @@ class Config:
     # Force with RANGE_BOOK=on | off. ---
     range_book: str = field(default_factory=lambda: os.getenv("RANGE_BOOK", "auto"))
 
+    # --- Market-turn warning (Dec 2026, market_turn.py): 5 fixed warning signs read every scan.
+    # CAUTION keeps only the top N buys, DANGER stops new buys — but only once the real-price study
+    # passes ("auto"); until then it is a gauge. Force with MARKET_TURN=on | off. ---
+    market_turn_mode: str = field(default_factory=lambda: os.getenv("MARKET_TURN", "auto"))
+    market_turn_caution_max: int = 2
+
     # --- Real-time ORB executor (always-on runner; PAPER only by default, DISABLED by default) ---
     live_executor_enabled: bool = field(default_factory=lambda: _as_bool(os.getenv("LIVE_EXECUTOR_ENABLED"), False))
     executor_allow_real: bool = field(default_factory=lambda: _as_bool(os.getenv("LIVE_EXECUTOR_ALLOW_REAL"), False))
