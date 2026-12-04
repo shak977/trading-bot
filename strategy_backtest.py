@@ -278,9 +278,67 @@ def _now() -> str:
     return datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M GMT")
 
 
+def compare_universes(cfg, quick: bool = False) -> str:
+    """Run the same strategies over the MEGA-CAP book vs the mid/small-cap GROWTH pool and compare.
+
+    This exists to answer one question with evidence rather than argument: the engine's methods (VCP,
+    CANSLIM, momentum burst, PEAD) were designed for emerging growth names, but it has only ever
+    traded mega-caps. If payoff/expectancy is materially better on the growth tier, switch. If not,
+    the universe was never the problem and we stop guessing.
+    """
+    import scanner
+    mega = list(dict.fromkeys(scanner.CORE_WATCHLIST + scanner.WIDE_POOL))
+    growth = list(scanner.GROWTH_POOL)
+    if quick:
+        mega, growth = mega[:20], growth[:20]
+    rows = []
+    for name, syms in (("MEGA-CAP (current)", mega), ("GROWTH mid/small", growth)):
+        print(f"\n=== {name}: {len(syms)} symbols ===")
+        out = study(cfg, symbols=syms, path=None)
+        if not out.get("strategies"):
+            rows.append((name, None))
+            continue
+        # pool every trade across strategies for a book-level read
+        allst = [r["base"] for r in out["strategies"].values() if r.get("base", {}).get("n")]
+        n = sum(s["n"] for s in allst)
+        wr = sum(s["win_rate"] * s["n"] for s in allst) / n
+        ex = sum(s["expectancy"] * s["n"] for s in allst) / n
+        pay = [s["payoff"] for s in allst if s.get("payoff")]
+        aw = sum(s["avg_win"] * s["n"] for s in allst) / n
+        al = sum(s["avg_loss"] * s["n"] for s in allst) / n
+        rows.append((name, {"n": n, "win_rate": wr, "expectancy": ex,
+                            "payoff": (sum(pay) / len(pay) if pay else None),
+                            "avg_win": aw, "avg_loss": al,
+                            "best": max(out["strategies"].values(),
+                                        key=lambda r: r["base"].get("expectancy", -99))["label"]}))
+    L = ["", "UNIVERSE COMPARISON — same strategies, same exit model, different stocks", "=" * 92,
+         f"{'universe':22} {'trades':>7} {'win%':>7} {'exp%':>8} {'payoff':>8} {'avgWin':>8} {'avgLoss':>8}  best strategy"]
+    for name, s in rows:
+        if not s:
+            L.append(f"{name:22}   no data")
+            continue
+        L.append(f"{name:22} {s['n']:7} {s['win_rate']:7.1f} {s['expectancy']:+8.2f} "
+                 f"{(s['payoff'] or 0):8.2f} {s['avg_win']:+8.2f} {s['avg_loss']:+8.2f}  {s['best']}")
+    ok = [s for _, s in rows if s]
+    if len(ok) == 2:
+        a, b = ok
+        dp = (b["payoff"] or 0) - (a["payoff"] or 0)
+        de = b["expectancy"] - a["expectancy"]
+        L += ["", f"Growth vs mega-cap: payoff {dp:+.2f}, expectancy {de:+.2f}%/trade.",
+              ("VERDICT: growth tier is better — worth switching (set GROWTH_UNIVERSE=true)."
+               if (dp > 0.2 and de > 0) else
+               "VERDICT: growth tier is NOT clearly better — the universe was not the problem.")]
+        L.append("NB: smaller names carry wider spreads/slippage that this backtest does NOT model, "
+                 "so the growth edge needs to be sizeable to survive real costs.")
+    return "\n".join(L)
+
+
 if __name__ == "__main__":
     from config import CONFIG
     quick = "--quick" in sys.argv
+    if "--compare-universes" in sys.argv:
+        print(compare_universes(CONFIG, quick=quick))
+        sys.exit(0)
     out = study(CONFIG, path=(STUDY_PATH if "--json" in sys.argv else None), quick=quick)
     if out:
         print(report(out))

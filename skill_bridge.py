@@ -207,6 +207,47 @@ def canslim_score(signal: dict, regime: dict | None = None) -> dict | None:
         return None
 
 
+# ---------------------------------------------------------------- 5. position sizer (incl. Kelly)
+def kelly_size(signal: dict, account_size: float, track: dict | None = None,
+               risk_pct: float | None = None) -> dict | None:
+    """Cross-check our position size against the vendored position-sizer, including a KELLY estimate
+    derived from your REAL track record (win rate / avg win / avg loss).
+
+    Kelly was the top sizing recommendation in the AI-upgrades research and never got implemented —
+    it was sitting in an installed skill the whole time. Advisory: it reports alongside our own size
+    rather than replacing it, so a bad edge estimate can't silently blow up position sizing.
+    """
+    ps = _skill_module("position-sizer", "position_sizer")
+    plan = signal.get("plan") or {}
+    entry, stop = plan.get("entry"), plan.get("stop")
+    if ps is None or not entry or not stop or entry <= stop:
+        return None
+    t = track or {}
+    wr, aw, al = t.get("win_rate"), t.get("avg_win"), t.get("avg_loss")
+    try:
+        p = ps.SizingParameters(
+            account_size=float(account_size), entry_price=float(entry), stop_price=float(stop),
+            risk_pct=float((risk_pct if risk_pct is not None else 0.02) * 100.0),
+            win_rate=(float(wr) / 100.0 if isinstance(wr, (int, float)) else None),
+            avg_win=(abs(float(aw)) if isinstance(aw, (int, float)) else None),
+            avg_loss=(abs(float(al)) if isinstance(al, (int, float)) else None),
+            max_position_pct=10.0)
+        out = {"fixed_fractional": ps.calculate_fixed_fractional(p)}
+        if all(isinstance(x, (int, float)) for x in (wr, aw, al)) and al:
+            try:
+                k = ps.calculate_kelly(p)
+                # HALF-Kelly: full Kelly is famously fragile to estimation error, and our edge
+                # estimate comes from ~4 weeks of one regime. Report both, recommend the half.
+                if isinstance(k, dict) and isinstance(k.get("shares"), (int, float)):
+                    k["half_kelly_shares"] = int(k["shares"] * 0.5)
+                out["kelly"] = k
+            except Exception:  # noqa: BLE001
+                pass
+        return out
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def available() -> dict:
     """Which bridged skills actually loaded — surfaced on the dashboard so a missing one is visible
     rather than silently doing nothing (the failure mode the guardrails exist to prevent)."""

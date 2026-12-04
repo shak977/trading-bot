@@ -129,6 +129,39 @@ def pullback_uptrend(df: pd.DataFrame, cfg: Config) -> pd.Series:
     return _state(entry, exit_)
 
 
+def vcp_breakout(df: pd.DataFrame, cfg: Config) -> pd.Series:
+    """Minervini VCP — the canonical SWING setup, and the best-evidenced pattern in this system
+    (64% hit rate, +0.77% edge over baseline across 694 walk-forward samples).
+
+    A stock coils tighter and tighter (each pullback shallower than the last) beneath a pivot, inside
+    a Stage-2 uptrend, then breaks out. Promoted from a mere conviction *check* to a full voting
+    strategy Aug 2026: it was the strongest signal in the engine but couldn't trigger a trade — only
+    nudge a score — while weaker signals decided the action.
+
+    Entry: a valid VCP in Pre-breakout/Breakout state within a Stage-2 uptrend.
+    Exit : close below the 50-day SMA — the trend break. That long exit is what keeps it a multi-week
+           swing hold rather than a quick pop.
+
+    Evaluated bar-by-bar on an EXPANDING window so it is safe in a backtest (no look-ahead).
+    """
+    import screens
+    c = df["close"]
+    s50 = ind.sma(c, 50)
+    n = len(df)
+    entry = pd.Series(False, index=df.index)
+    warm = 140                                   # VCP needs ~120 bars of history to be meaningful
+    step = max(1, int(getattr(cfg, "vcp_scan_step", 1)))
+    for i in range(warm, n, step):
+        try:
+            r = screens.vcp_setup(df.iloc[: i + 1])
+            if r.get("valid") and r.get("state") in ("Pre-breakout", "Breakout"):
+                entry.iloc[i] = True
+        except Exception:  # noqa: BLE001
+            continue
+    exit_ = c < s50
+    return _state(entry, exit_)
+
+
 # ---- short-side mirrors: each returns a 0/1 position Series (1 = short active) ----
 # Same state-machine convention as the long side, but the triggers are the bearish
 # mirror image. "1" means "a short is on" so confluence counting stays uniform.
@@ -264,6 +297,11 @@ STRATEGIES: dict[str, tuple] = {
     #    exit model across 59 symbols: -1.12% expectancy, payoff 1.09, -85% max drawdown on its own
     #    equity curve, and flagged FRAGILE (expectancy worsened when the trail was nudged either way).
     #    The function is kept below for reference//re-testing but is NOT in the live panel.
+    #  · "vcp" (VCP breakout) — promoted to a voting strategy Aug 2026, then FAILED its backtest under
+    #    the live exit model: 28.6% win, -0.35% expectancy, "fragile", only 28 entries (vs 694 pattern
+    #    detections in setups_study). The pattern itself is sound — it remains the best-evidenced
+    #    SETUP and still feeds conviction via the "VCP base setup?" check. What failed was using it as
+    #    a trade TRIGGER with a 50-day-break exit. Kept out of the panel; function retained for re-testing.
     "rsi2_meanrev": ("Dip buy (RSI-2)", rsi2_meanrev, "mean-reversion",
                      "Buys a sharp oversold dip inside an uptrend (Connors RSI-2)."),
     "bollinger": ("Squeeze breakout", bollinger_breakout, "breakout",

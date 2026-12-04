@@ -45,6 +45,32 @@ CORE_WATCHLIST = [
     "SPY", "QQQ", "DIA", "IWM",
 ]
 
+# GROWTH POOL — mid/small-cap growth names (roughly $1-30B), the habitat the engine's own methods
+# were actually designed for. Rationale (Aug 2026): VCP (Minervini), CANSLIM (O'Neil), Momentum Burst
+# (Stockbee) and post-earnings drift all target emerging growth companies BEFORE they're widely
+# covered — yet the engine was running them exclusively on mega-caps (AAPL/MSFT/JPM/V), the most
+# efficiently priced securities in the market. That mismatch is the most plausible explanation for
+# the thin payoff ratio (avg win +5.1% vs avg loss -4.7% = 1.08): mega-caps simply don't make the
+# 30-50% moves these methods exist to catch.
+#
+# Selection rules: US-listed operating companies, generally $1-30B cap, real revenue growth, average
+# dollar volume high enough that the existing liquidity screen can still fill them. Deliberately
+# EXCLUDES micro-caps and biotech lottery tickets (binary FDA events aren't a technical setup).
+# Enabled via cfg.growth_universe — OFF until the backtest proves it beats the mega-cap book.
+GROWTH_POOL = [
+    # software / internet
+    "APP", "HOOD", "TOST", "AFRM", "RBLX", "U", "PATH", "GTLB", "CFLT", "S",
+    "BILL", "DOCN", "FROG", "BRZE", "AI", "ESTC", "PCOR", "APPF", "BOX", "YELP",
+    # semis / hardware
+    "ALAB", "CRDO", "LSCC", "RMBS", "POWI", "SITM", "AMKR", "ONTO", "ACLS", "UCTT",
+    # consumer / retail
+    "CAVA", "DUOL", "CELH", "WING", "TXRH", "DKS", "ANF", "BOOT", "CROX", "DECK",
+    # industrials / energy
+    "PWR", "BLDR", "EME", "FIX", "SSD", "ATKR", "CSWI", "TDW", "WFRD", "CRC",
+    # financials / health
+    "HIMS", "OSCR", "PGNY", "CORT", "HALO", "MEDP", "EVR", "HLI", "PIPR", "MC",
+]
+
 # Expanded liquid pool — large/mid-cap names BEYOND the core list, used when
 # cfg.wide_universe is set. Static (checked in) so offline scans stay deterministic.
 # Deliberately additive: none of these appear in CORE_WATCHLIST. Keep to liquid,
@@ -215,6 +241,10 @@ def build_universe(cfg: Config) -> list[str]:
     syms: list[str] = list(CORE_WATCHLIST)
     if getattr(cfg, "wide_universe", False):
         syms += WIDE_POOL
+    # Mid/small-cap growth tier — where the engine's own methods (VCP / CANSLIM / momentum burst /
+    # PEAD) were designed to hunt. Off by default until it beats the mega-cap book on evidence.
+    if getattr(cfg, "growth_universe", False):
+        syms += GROWTH_POOL
     try:
         syms += market.most_actives(cfg)
         syms += market.movers(cfg)
