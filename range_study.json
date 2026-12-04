@@ -1,6 +1,6 @@
 {
- "n_symbols": 1453,
- "n_trades": 14500,
+ "n_symbols": 1454,
+ "n_trades": 14516,
  "cohorts": {
   "proven swingers (score >= 70)": {
    "n": 91,
@@ -11,23 +11,23 @@
    "avg_days": 9.3
   },
   "decent (55-70)": {
-   "n": 476,
+   "n": 479,
    "win_rate": 34.2,
-   "expectancy": 0.14,
-   "avg_win": 9.58,
+   "expectancy": 0.13,
+   "avg_win": 9.54,
    "avg_loss": -4.78,
-   "avg_days": 9
+   "avg_days": 9.0
   },
   "weak swingers (40-55)": {
-   "n": 3562,
-   "win_rate": 35.5,
+   "n": 3566,
+   "win_rate": 35.6,
    "expectancy": 0.37,
-   "avg_win": 9.42,
+   "avg_win": 9.41,
    "avg_loss": -4.62,
    "avg_days": 9.6
   },
   "not swingers (< 40)": {
-   "n": 10371,
+   "n": 10380,
    "win_rate": 37.6,
    "expectancy": 0.7,
    "avg_win": 9.41,
@@ -72,8 +72,8 @@
   }
  },
  "all": {
-  "n": 14500,
-  "win_rate": 36.9,
+  "n": 14516,
+  "win_rate": 37.0,
   "expectancy": 0.59,
   "avg_win": 9.42,
   "avg_loss": -4.58,
@@ -81,4 +81,12 @@
  },
  "checks": {
   "enough trades (>= 100)": false,
-  "makes money (> +0.3%/trade)": 
+  "makes money (> +0.3%/trade)": false,
+  "wins >= 55%": false,
+  "profitable in good AND weak markets": false,
+  "profitable in both halves of the period": false,
+  "beats non-swingers": false
+ },
+ "pass": false,
+ "generated": "2026-12-04 20:50 GMT"
+}

@@ -1,0 +1,90 @@
+{
+ "entries": {
+  "CLEAR": {
+   "n": 2370,
+   "win_rate": 55.7,
+   "expectancy": 1.19
+  },
+  "CAUTION": {
+   "n": 282,
+   "win_rate": 57.4,
+   "expectancy": 0.88
+  },
+  "DANGER": {
+   "n": 374,
+   "win_rate": 59.1,
+   "expectancy": 2.41
+  }
+ },
+ "halves": {
+  "first_half": {
+   "CLEAR": {
+    "n": 1200,
+    "win_rate": 56.1,
+    "expectancy": 1.34
+   },
+   "CAUTION": {
+    "n": 151,
+    "win_rate": 59.6,
+    "expectancy": 0.82
+   },
+   "DANGER": {
+    "n": 162,
+    "win_rate": 66.7,
+    "expectancy": 4.32
+   }
+  },
+  "second_half": {
+   "CLEAR": {
+    "n": 1170,
+    "win_rate": 55.3,
+    "expectancy": 1.03
+   },
+   "CAUTION": {
+    "n": 131,
+    "win_rate": 55.0,
+    "expectancy": 0.95
+   },
+   "DANGER": {
+    "n": 212,
+    "win_rate": 53.3,
+    "expectancy": 0.96
+   }
+  }
+ },
+ "live_record": {
+  "CLEAR": {
+   "n": 755,
+   "win_rate": 43.8,
+   "expectancy": -0.06
+  },
+  "CAUTION": {
+   "n": 54,
+   "win_rate": 20.4,
+   "expectancy": -2.58
+  },
+  "DANGER": {
+   "n": 161,
+   "win_rate": 56.5,
+   "expectancy": 1.2
+  }
+ },
+ "aug_2026": {
+  "first_caution": "2026-08-20",
+  "first_danger": "2026-09-10",
+  "timing_gate_fired": "2026-09-03"
+ },
+ "days_in_state": {
+  "CLEAR": 413,
+  "CAUTION": 54,
+  "DANGER": 92
+ },
+ "n_days": 559,
+ "checks": {
+  "trades entered in DANGER do clearly worse than CLEAR (>= 0.3%/trade, lower win rate)": false,
+  "holds in the first half of the period": false,
+  "holds in the second half of the period": false,
+  "not on all the time (DANGER < 35% of days)": true
+ },
+ "pass": false
+}

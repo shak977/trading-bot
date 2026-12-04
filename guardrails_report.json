@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04 20:36 GMT",
+ "generated": "2026-12-04 20:52 GMT",
  "counts": {
   "CRITICAL": 2,
   "WARN": 3,
@@ -27,7 +27,7 @@
   {
    "severity": "WARN",
    "code": "STRATEGY_NEGATIVE",
-   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-0.51%, n=143) under the live exit model \u2014 consider retiring it.",
+   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-0.49%, n=143) under the live exit model \u2014 consider retiring it.",
    "evidence": ""
   },
   {
@@ -70,7 +70,7 @@
    "severity": "INFO",
    "code": "CONVICTION_FALLBACK_OK",
    "message": "Conviction referenced only as a pre-model fallback (guarded by a P(win) check) \u2014 acceptable.",
-   "evidence": "dashboard.py:1406"
+   "evidence": "dashboard.py:1431"
   },
   {
    "severity": "INFO",
@@ -81,13 +81,13 @@
   {
    "severity": "INFO",
    "code": "AUTO_BLIND_SPOTS",
-   "message": "65 field(s) drive decisions but are never logged at entry, so their effect on outcomes can't be audited. Worth logging the ones that gate trades.",
+   "message": "66 field(s) drive decisions but are never logged at entry, so their effect on outcomes can't be audited. Worth logging the ones that gate trades.",
    "evidence": "actionable, auc_meta, backtest, blocked, by_direction, cautions, cluster_buy, committee, confidence, context, date, earnings_days"
   },
   {
    "severity": "INFO",
    "code": "AUTO_SWEEP_COVERAGE",
-   "message": "Autonomous pass: 189 decision fields discovered in source, 3 had enough history to audit, 65 unmeasurable.",
+   "message": "Autonomous pass: 192 decision fields discovered in source, 3 had enough history to audit, 66 unmeasurable.",
    "evidence": ""
   }
  ]

@@ -1,22 +1,5 @@
 {
   "states": {
-    "neutral": {
-      "5": {
-        "n": 221,
-        "mean_pct": 0.415,
-        "hit_rate": 63.8
-      },
-      "10": {
-        "n": 221,
-        "mean_pct": 0.933,
-        "hit_rate": 66.5
-      },
-      "20": {
-        "n": 221,
-        "mean_pct": 1.874,
-        "hit_rate": 76.5
-      }
-    },
     "rally_attempt": {
       "5": {
         "n": 9,
@@ -34,21 +17,38 @@
         "hit_rate": 33.3
       }
     },
-    "correction": {
+    "neutral": {
       "5": {
-        "n": 395,
-        "mean_pct": 0.135,
-        "hit_rate": 52.4
+        "n": 221,
+        "mean_pct": 0.415,
+        "hit_rate": 63.8
       },
       "10": {
-        "n": 395,
-        "mean_pct": 0.203,
-        "hit_rate": 52.7
+        "n": 221,
+        "mean_pct": 0.933,
+        "hit_rate": 66.5
       },
       "20": {
-        "n": 395,
-        "mean_pct": 0.718,
-        "hit_rate": 54.4
+        "n": 221,
+        "mean_pct": 1.874,
+        "hit_rate": 76.5
+      }
+    },
+    "pressure": {
+      "5": {
+        "n": 192,
+        "mean_pct": 0.266,
+        "hit_rate": 56.2
+      },
+      "10": {
+        "n": 192,
+        "mean_pct": 0.665,
+        "hit_rate": 64.6
+      },
+      "20": {
+        "n": 192,
+        "mean_pct": 1.535,
+        "hit_rate": 67.2
       }
     },
     "confirmed": {
@@ -68,21 +68,21 @@
         "hit_rate": 65.9
       }
     },
-    "pressure": {
+    "correction": {
       "5": {
-        "n": 192,
-        "mean_pct": 0.266,
-        "hit_rate": 56.2
+        "n": 395,
+        "mean_pct": 0.135,
+        "hit_rate": 52.4
       },
       "10": {
-        "n": 192,
-        "mean_pct": 0.665,
-        "hit_rate": 64.6
+        "n": 395,
+        "mean_pct": 0.203,
+        "hit_rate": 52.7
       },
       "20": {
-        "n": 192,
-        "mean_pct": 1.535,
-        "hit_rate": 67.2
+        "n": 395,
+        "mean_pct": 0.719,
+        "hit_rate": 54.4
       }
     }
   },
@@ -108,5 +108,5 @@
     10,
     20
   ],
-  "generated_at": "2026-12-04 20:30 UTC"
+  "generated_at": "2026-12-04 20:45 UTC"
 }

@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-04 20:30 GMT",
+  "generated_at": "2026-12-04 20:44 GMT",
   "buckets": {
     "daily": {
       "label": "Daily / swing",
       "stats": {
-        "logged": 1260,
+        "logged": 1261,
         "resolved": 1257,
         "decided": 1165,
-        "open": 3,
+        "open": 4,
         "win_rate": 40.2,
         "by_regime": {
           "Risk-on": {
@@ -32,10 +32,10 @@
     "intraday": {
       "label": "Intraday",
       "stats": {
-        "logged": 14154,
-        "resolved": 14127,
-        "decided": 13996,
-        "open": 27,
+        "logged": 14163,
+        "resolved": 14129,
+        "decided": 13998,
+        "open": 34,
         "win_rate": 45.0,
         "by_regime": {
           "Risk-on": {
@@ -43,7 +43,7 @@
             "win_rate": 44.8
           },
           "Neutral": {
-            "n": 7739,
+            "n": 7741,
             "win_rate": 44.5
           },
           "Risk-off": {
@@ -79,7 +79,7 @@
       "observation": "VCP (Minervini) edge vs baseline is -0.80% over 10d (448 fires, hit 46.7%).",
       "proposal": "'VCP (Minervini)' is lagging the market on walk-forward \u2014 consider retiring it or cutting its conviction weight; confirm against realized trades before removing.",
       "history": {
-        "times_raised": 21,
+        "times_raised": 22,
         "since": "2026-11-12",
         "after_n": 0,
         "status": "too soon \u2014 not enough trades have closed since it was flagged"
@@ -157,8 +157,8 @@
     {
       "kind": "trend",
       "scope": "intraday",
-      "delta": 29.1,
-      "text": "intraday: last-7d win rate 59.3% vs prior 30.2% (+29pts) \u2014 improving."
+      "delta": 29.4,
+      "text": "intraday: last-7d win rate 59.6% vs prior 30.2% (+29pts) \u2014 improving."
     }
   ],
   "self_confidence": {
