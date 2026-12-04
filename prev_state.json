@@ -1,15 +1,15 @@
 {
   "signals": {
-    "NET": {
-      "action": "WATCH LONG",
-      "label": "High",
-      "score": 79,
-      "dir": "LONG"
-    },
     "ACN": {
       "action": "WATCH LONG",
       "label": "High",
-      "score": 78,
+      "score": 80,
+      "dir": "LONG"
+    },
+    "NET": {
+      "action": "WATCH LONG",
+      "label": "High",
+      "score": 81,
       "dir": "LONG"
     },
     "S": {
@@ -66,16 +66,22 @@
       "score": 79,
       "dir": "LONG"
     },
-    "PYPL": {
-      "action": "WATCH LONG",
-      "label": "Medium",
-      "score": 73,
-      "dir": "LONG"
-    },
-    "NOC": {
+    "LMT": {
       "action": "WATCH LONG",
       "label": "High",
       "score": 79,
+      "dir": "LONG"
+    },
+    "PYPL": {
+      "action": "WATCH LONG",
+      "label": "Medium",
+      "score": 75,
+      "dir": "LONG"
+    },
+    "AAPL": {
+      "action": "BUY",
+      "label": "High",
+      "score": 76,
       "dir": "LONG"
     },
     "WMT": {
@@ -99,13 +105,31 @@
     "SO": {
       "action": "WATCH LONG",
       "label": "Medium",
-      "score": 74,
+      "score": 72,
+      "dir": "LONG"
+    },
+    "NOC": {
+      "action": "WATCH LONG",
+      "label": "Medium",
+      "score": 71,
       "dir": "LONG"
     },
     "ARGX": {
       "action": "WATCH LONG",
       "label": "Medium",
-      "score": 74,
+      "score": 72,
+      "dir": "LONG"
+    },
+    "SBUX": {
+      "action": "WATCH LONG",
+      "label": "Medium",
+      "score": 73,
+      "dir": "LONG"
+    },
+    "CME": {
+      "action": "WATCH LONG",
+      "label": "Medium",
+      "score": 73,
       "dir": "LONG"
     },
     "HON": {
@@ -114,16 +138,10 @@
       "score": 72,
       "dir": "LONG"
     },
-    "AAPL": {
-      "action": "WATCH LONG",
-      "label": "Medium",
-      "score": 68,
-      "dir": "LONG"
-    },
     "WM": {
       "action": "WATCH LONG",
       "label": "Medium",
-      "score": 74,
+      "score": 72,
       "dir": "LONG"
     },
     "GD": {
@@ -132,22 +150,10 @@
       "score": 70,
       "dir": "LONG"
     },
-    "SBUX": {
-      "action": "WATCH LONG",
-      "label": "Medium",
-      "score": 71,
-      "dir": "LONG"
-    },
     "UPS": {
       "action": "WATCH LONG",
       "label": "Medium",
-      "score": 62,
-      "dir": "LONG"
-    },
-    "CME": {
-      "action": "BUY",
-      "label": "Medium",
-      "score": 73,
+      "score": 63,
       "dir": "LONG"
     },
     "ZS": {
@@ -163,6 +169,12 @@
       "dir": "LONG"
     },
     "REGN": {
+      "action": "HOLD LONG",
+      "label": "High",
+      "score": 83,
+      "dir": "LONG"
+    },
+    "YUM": {
       "action": "HOLD LONG",
       "label": "High",
       "score": 80,
@@ -198,12 +210,6 @@
       "score": 65,
       "dir": "LONG"
     },
-    "YUM": {
-      "action": "HOLD LONG",
-      "label": "Medium",
-      "score": 65,
-      "dir": "LONG"
-    },
     "SHW": {
       "action": "HOLD LONG",
       "label": "Medium",
@@ -216,7 +222,7 @@
       "score": 68,
       "dir": "LONG"
     },
-    "DIS": {
+    "MDLZ": {
       "action": "HOLD LONG",
       "label": "Medium",
       "score": 64,
@@ -234,17 +240,17 @@
       "score": 64,
       "dir": "LONG"
     },
-    "DLTR": {
-      "action": "HOLD LONG",
-      "label": "Medium",
-      "score": 63,
-      "dir": "LONG"
-    },
     "GTLB": {
       "action": "WATCH LONG",
       "label": "Medium",
-      "score": 70,
+      "score": 73,
       "dir": "LONG"
+    },
+    "PATH": {
+      "action": "AVOID",
+      "label": "High",
+      "score": 82,
+      "dir": "SHORT"
     },
     "IBIT": {
       "action": "AVOID",
@@ -276,28 +282,22 @@
       "score": 75,
       "dir": "SHORT"
     },
-    "M": {
-      "action": "AVOID",
-      "label": "High",
-      "score": 76,
-      "dir": "SHORT"
-    },
     "SNDK": {
       "action": "AVOID",
       "label": "Medium",
       "score": 71,
       "dir": "SHORT"
     },
+    "M": {
+      "action": "AVOID",
+      "label": "Medium",
+      "score": 72,
+      "dir": "SHORT"
+    },
     "INFQ": {
       "action": "AVOID",
       "label": "Medium",
       "score": 71,
-      "dir": "SHORT"
-    },
-    "PATH": {
-      "action": "AVOID",
-      "label": "Medium",
-      "score": 70,
       "dir": "SHORT"
     },
     "AI": {
@@ -312,16 +312,16 @@
       "score": 70,
       "dir": "SHORT"
     },
+    "TTD": {
+      "action": "AVOID",
+      "label": "Medium",
+      "score": 74,
+      "dir": "SHORT"
+    },
     "BMNR": {
       "action": "AVOID",
       "label": "Medium",
       "score": 70,
-      "dir": "SHORT"
-    },
-    "HOOD": {
-      "action": "AVOID",
-      "label": "Medium",
-      "score": 68,
       "dir": "SHORT"
     },
     "DJCO": {
@@ -348,6 +348,12 @@
       "score": 64,
       "dir": "SHORT"
     },
+    "HOOD": {
+      "action": "AVOID",
+      "label": "Medium",
+      "score": 64,
+      "dir": "SHORT"
+    },
     "MRVL": {
       "action": "AVOID",
       "label": "Medium",
@@ -358,12 +364,6 @@
       "action": "AVOID",
       "label": "Medium",
       "score": 62,
-      "dir": "SHORT"
-    },
-    "BYND": {
-      "action": "AVOID",
-      "label": "Medium",
-      "score": 59,
       "dir": "SHORT"
     },
     "NVDA": {
@@ -388,6 +388,12 @@
       "action": "AVOID",
       "label": "Medium",
       "score": 61,
+      "dir": "SHORT"
+    },
+    "OCUL": {
+      "action": "AVOID",
+      "label": "Medium",
+      "score": 56,
       "dir": "SHORT"
     },
     "CBRS": {
@@ -442,9 +448,9 @@
     "Healthcare": 67,
     "Consumer": 62,
     "Communication": 62,
-    "Other / Movers": 51,
+    "Other / Movers": 50,
     "Financials": 44,
-    "Technology": 21,
+    "Technology": 25,
     "Energy": 0,
     "Index ETFs": 0
   },
