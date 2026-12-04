@@ -311,8 +311,8 @@ def study(frames: dict, spy: pd.DataFrame | None = None) -> dict:
                                                       for k in ("first_half", "second_half")),
         "beats non-swingers": (ts.get("expectancy") or -9) > (ws.get("expectancy") or -9),
     }
-    out["checks"] = checks
-    out["pass"] = all(checks.values())
+    out["checks"] = {k: bool(v) for k, v in checks.items()}   # numpy bools are not JSON-serialisable
+    out["pass"] = bool(all(checks.values()))
     return out
 
 
@@ -357,6 +357,11 @@ def scan(frames: dict, max_n: int = 40) -> list[dict]:
     return out[:max_n]
 
 
+def _jsonable(o):
+    """numpy scalars -> plain Python, so a stray numpy value can never truncate a results file again."""
+    return o.item() if hasattr(o, "item") else str(o)
+
+
 def _now():
     return pd.Timestamp.utcnow().strftime("%Y-%m-%d %H:%M GMT")
 
@@ -371,10 +376,10 @@ if __name__ == "__main__":
         spy = fetch_daily(["SPY"], CONFIG).get("SPY")
         res = study(frames, spy)
         res["generated"] = _now()
-        json.dump(res, open(STUDY_PATH, "w"), indent=1)
         print(report(res))
+        json.dump(res, open(STUDY_PATH, "w"), indent=1, default=_jsonable)
     if "--scan" in sys.argv:
         c = scan(frames)
-        json.dump({"generated": _now(), "candidates": c}, open(CANDIDATES_PATH, "w"), indent=1)
+        json.dump({"generated": _now(), "candidates": c}, open(CANDIDATES_PATH, "w"), indent=1, default=_jsonable)
         print(f"[swing] {sum(1 for x in c if x['status'] == 'BUY ZONE')} in the buy zone, "
               f"{sum(1 for x in c if x['status'] == 'near')} near it")
