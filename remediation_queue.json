@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04 20:09 GMT",
+ "generated": "2026-12-04 20:18 GMT",
  "n_findings": 15,
  "counts": {
   "proposals": 2,
@@ -18,7 +18,7 @@
    "verdict": "confirmed",
    "proof": "backtest expectancy -0.52% over n=143 under the live exit model",
    "confidence": "high",
-   "seen": "2026-12-04 20:09 GMT",
+   "seen": "2026-12-04 20:18 GMT",
    "outcome": "PROPOSED \u2014 needs your approval (touches trading logic)"
   },
   {
@@ -31,7 +31,7 @@
    "verdict": "confirmed",
    "proof": "High 39.3% (n=619) vs Medium 53.8% (n=400); meta-label AUC 0.677 is a validated alternative",
    "confidence": "high",
-   "seen": "2026-12-04 20:09 GMT",
+   "seen": "2026-12-04 20:18 GMT",
    "outcome": "PROPOSED \u2014 needs your approval (touches trading logic)"
   }
  ],
@@ -47,7 +47,7 @@
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-04 20:09 GMT",
+   "seen": "2026-12-04 20:18 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
@@ -60,7 +60,7 @@
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-04 20:09 GMT",
+   "seen": "2026-12-04 20:18 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
@@ -73,7 +73,7 @@
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-04 20:09 GMT",
+   "seen": "2026-12-04 20:18 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
@@ -86,7 +86,7 @@
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-04 20:09 GMT",
+   "seen": "2026-12-04 20:18 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
@@ -99,7 +99,7 @@
    "verdict": "confirmed",
    "proof": "backtest expectancy -0.52% over n=143 under the live exit model",
    "confidence": "high",
-   "seen": "2026-12-04 20:09 GMT",
+   "seen": "2026-12-04 20:18 GMT",
    "outcome": "PROPOSED \u2014 needs your approval (touches trading logic)"
   },
   {
@@ -112,7 +112,7 @@
    "verdict": "insufficient_data",
    "proof": "cohort n=48 \u2014 too small to act on",
    "confidence": "low",
-   "seen": "2026-12-04 20:09 GMT",
+   "seen": "2026-12-04 20:18 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
@@ -125,7 +125,7 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-04 20:09 GMT",
+   "seen": "2026-12-04 20:18 GMT",
    "outcome": "no action needed"
   },
   {
@@ -138,7 +138,7 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-04 20:09 GMT",
+   "seen": "2026-12-04 20:18 GMT",
    "outcome": "no action needed"
   },
   {
@@ -151,7 +151,7 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-04 20:09 GMT",
+   "seen": "2026-12-04 20:18 GMT",
    "outcome": "no action needed"
   },
   {
@@ -164,7 +164,7 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-04 20:09 GMT",
+   "seen": "2026-12-04 20:18 GMT",
    "outcome": "no action needed"
   },
   {
@@ -177,20 +177,20 @@
    "verdict": "confirmed",
    "proof": "High 39.3% (n=619) vs Medium 53.8% (n=400); meta-label AUC 0.677 is a validated alternative",
    "confidence": "high",
-   "seen": "2026-12-04 20:09 GMT",
+   "seen": "2026-12-04 20:18 GMT",
    "outcome": "PROPOSED \u2014 needs your approval (touches trading logic)"
   },
   {
    "code": "CONVICTION_FALLBACK_OK",
    "severity": "INFO",
    "message": "Conviction referenced only as a pre-model fallback (guarded by a P(win) check) \u2014 acceptable.",
-   "evidence": "dashboard.py:1377",
+   "evidence": "dashboard.py:1406",
    "tier": "SAFE",
    "why_tier": "no action \u2014 guarded fallback is acceptable",
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-04 20:09 GMT",
+   "seen": "2026-12-04 20:18 GMT",
    "outcome": "no action needed"
   },
   {
@@ -203,7 +203,7 @@
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-04 20:09 GMT",
+   "seen": "2026-12-04 20:18 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
@@ -216,20 +216,20 @@
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-04 20:09 GMT",
+   "seen": "2026-12-04 20:18 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
    "code": "AUTO_SWEEP_COVERAGE",
    "severity": "INFO",
-   "message": "Autonomous pass: 182 decision fields discovered in source, 3 had enough history to audit, 62 unmeasurable.",
+   "message": "Autonomous pass: 185 decision fields discovered in source, 3 had enough history to audit, 62 unmeasurable.",
    "evidence": "",
    "tier": "SAFE",
    "why_tier": "no action \u2014 coverage summary",
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-04 20:09 GMT",
+   "seen": "2026-12-04 20:18 GMT",
    "outcome": "no action needed"
   }
  ]

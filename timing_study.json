@@ -1,5 +1,56 @@
 {
   "states": {
+    "correction": {
+      "5": {
+        "n": 395,
+        "mean_pct": 0.135,
+        "hit_rate": 52.4
+      },
+      "10": {
+        "n": 395,
+        "mean_pct": 0.203,
+        "hit_rate": 52.7
+      },
+      "20": {
+        "n": 395,
+        "mean_pct": 0.719,
+        "hit_rate": 54.4
+      }
+    },
+    "rally_attempt": {
+      "5": {
+        "n": 9,
+        "mean_pct": -0.974,
+        "hit_rate": 33.3
+      },
+      "10": {
+        "n": 9,
+        "mean_pct": -1.173,
+        "hit_rate": 11.1
+      },
+      "20": {
+        "n": 9,
+        "mean_pct": -1.12,
+        "hit_rate": 33.3
+      }
+    },
+    "pressure": {
+      "5": {
+        "n": 192,
+        "mean_pct": 0.266,
+        "hit_rate": 56.2
+      },
+      "10": {
+        "n": 192,
+        "mean_pct": 0.665,
+        "hit_rate": 64.6
+      },
+      "20": {
+        "n": 192,
+        "mean_pct": 1.535,
+        "hit_rate": 67.2
+      }
+    },
     "confirmed": {
       "5": {
         "n": 47,
@@ -33,57 +84,6 @@
         "mean_pct": 1.874,
         "hit_rate": 76.5
       }
-    },
-    "correction": {
-      "5": {
-        "n": 395,
-        "mean_pct": 0.135,
-        "hit_rate": 52.4
-      },
-      "10": {
-        "n": 395,
-        "mean_pct": 0.203,
-        "hit_rate": 52.7
-      },
-      "20": {
-        "n": 395,
-        "mean_pct": 0.718,
-        "hit_rate": 54.4
-      }
-    },
-    "pressure": {
-      "5": {
-        "n": 192,
-        "mean_pct": 0.266,
-        "hit_rate": 56.2
-      },
-      "10": {
-        "n": 192,
-        "mean_pct": 0.665,
-        "hit_rate": 64.6
-      },
-      "20": {
-        "n": 192,
-        "mean_pct": 1.535,
-        "hit_rate": 67.2
-      }
-    },
-    "rally_attempt": {
-      "5": {
-        "n": 9,
-        "mean_pct": -0.974,
-        "hit_rate": 33.3
-      },
-      "10": {
-        "n": 9,
-        "mean_pct": -1.173,
-        "hit_rate": 11.1
-      },
-      "20": {
-        "n": 9,
-        "mean_pct": -1.12,
-        "hit_rate": 33.3
-      }
     }
   },
   "per_index": {
@@ -108,5 +108,5 @@
     10,
     20
   ],
-  "generated_at": "2026-12-04 20:07 UTC"
+  "generated_at": "2026-12-04 20:14 UTC"
 }
