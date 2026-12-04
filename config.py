@@ -200,6 +200,13 @@ class Config:
     timing_gate_mode: str = field(default_factory=lambda: os.getenv("TIMING_GATE_MODE", "reduce"))
     timing_reduce_max: int = 3
 
+    # --- Swing-range book (Dec 2026): stocks that genuinely bounce up and down in a range, bought near
+    # the bottom, sold near the top (swing_scanner.py). Its trades are ALWAYS recorded in their own
+    # book (track_record_range.json) so evidence builds from day one; "auto" shows them as actionable
+    # BUYs only once the real-price walk-forward study (range_study.json) passes every check.
+    # Force with RANGE_BOOK=on | off. ---
+    range_book: str = field(default_factory=lambda: os.getenv("RANGE_BOOK", "auto"))
+
     # --- Real-time ORB executor (always-on runner; PAPER only by default, DISABLED by default) ---
     live_executor_enabled: bool = field(default_factory=lambda: _as_bool(os.getenv("LIVE_EXECUTOR_ENABLED"), False))
     executor_allow_real: bool = field(default_factory=lambda: _as_bool(os.getenv("LIVE_EXECUTOR_ALLOW_REAL"), False))

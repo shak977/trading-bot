@@ -1512,6 +1512,44 @@ def build_snapshot() -> dict:
     except Exception:  # noqa: BLE001
         track = None
 
+    # Swing-range book: last night's proven swingers (range_candidates.json, from swing_scanner.py over
+    # the whole liquid US market) re-checked on today's bars. Any range-buy is ALWAYS logged to its own
+    # book; it is shown as an actionable BUY only once the walk-forward study passes (or RANGE_BOOK=on).
+    range_book = None
+    try:
+        import swing_scanner as _sw
+        from data import get_bars as _gb_rng
+        _rs = _load_json_safe(_sw.STUDY_PATH) or {}
+        _rb_mode = str(getattr(CONFIG, "range_book", "auto")).lower()
+        _on = (_rb_mode == "on") or (_rb_mode == "auto" and bool(_rs.get("pass")))
+        _cands = (_load_json_safe(_sw.CANDIDATES_PATH) or {}).get("candidates") or []
+        _sigs, _near = [], []
+        for _c in _cands[:40]:
+            _sym = _c.get("symbol")
+            try:
+                _df = _gb_rng(_sym, CONFIG) if live else None
+            except Exception:  # noqa: BLE001
+                _df = None
+            if _df is None or len(_df) < _sw.WINDOW + _sw.RANGE_BARS:
+                continue
+            _plan = _sw.range_signal(_df, len(_df) - 1)
+            if _plan:
+                _sigs.append({"symbol": _sym, "name": _c.get("name", ""), "action": "BUY", "direction": "LONG",
+                              "plan": {**_plan, "style": "range", "t1": None, "t1_frac": None},
+                              "trade_style": "range", "max_hold_days": 28,
+                              "swing": {k: _c.get(k) for k in ("score", "round_trips", "avg_swing_pct")}})
+            else:
+                _near.append({k: _c.get(k) for k in ("symbol", "score", "round_trips", "avg_swing_pct",
+                                                     "position_in_range", "range_low", "range_high")})
+        _rtrack = tracker.run(_sigs, CONFIG, live, today, path=_sw.TRACK_PATH, regime=macro_posture)
+        range_book = {"enabled": _on, "mode": _rb_mode, "study": {k: _rs.get(k) for k in
+                      ("generated", "pass", "checks", "n_symbols", "n_trades")},
+                      "top_cohort": (_rs.get("cohorts") or {}).get(f"proven swingers (score >= {_sw.TOP_SCORE})"),
+                      "signals": _sigs, "near": _near[:15], "track": _rtrack,
+                      "candidates_generated": (_load_json_safe(_sw.CANDIDATES_PATH) or {}).get("generated")}
+    except Exception:  # noqa: BLE001
+        range_book = None
+
     # Shadow book: grade the would-be BUYs that a MARKET-LEVEL brake stopped (timing / regime /
     # recent-results), in a separate file that never feeds the live stats. Mirrors what would have
     # been bought: long, past the per-signal gates, P(win) >= floor, top-N by P(win). Without this
@@ -1757,6 +1795,7 @@ def build_snapshot() -> dict:
         "skills": skills_out,
         "perf_brake": perf_brake,
         "trade_style": trade_style_info,
+        "range_book": range_book,
         "shadow_track": shadow_track,
         "audit_summary": None,  # filled by main() after the audit — kept early so it survives a truncated fetch
         "news_sources": dict(__import__("collections").Counter(
@@ -3942,6 +3981,47 @@ def _analytics_html(snap: dict) -> str:
             '</div></div>')
 
 
+def _range_html(rb: dict | None) -> str:
+    """Swing-range panel: proven swingers in (or near) their buy zone, the book's status, its record."""
+    if not rb:
+        return ""
+    on = rb.get("enabled")
+    study = rb.get("study") or {}
+    top = rb.get("top_cohort") or {}
+    tr = rb.get("track") or {}
+    if study.get("generated"):
+        sline = (f"Real-price test ({study.get('n_symbols', '?')} stocks, {study.get('n_trades', '?')} trades): "
+                 + (f"proven swingers won {top.get('win_rate')}% at {top.get('expectancy'):+.2f}% per trade. "
+                    if top.get("n") else "")
+                 + ("<b style='color:var(--buy)'>Passed every check — live.</b>" if study.get("pass") else
+                    "<b style='color:var(--warn)'>Not proven yet — trades are tracked, not recommended.</b>"))
+    else:
+        sline = "<b style='color:var(--warn)'>Waiting for the first real-price test — trades are tracked, not recommended.</b>"
+    rec = ""
+    if tr.get("resolved"):
+        wr = round(100 * tr.get("wins", 0) / max(1, tr["resolved"]), 1)
+        rec = f" · Live record: {tr['resolved']} closed, {wr}% won, {tr.get('open', 0)} open."
+    rows = ""
+    for s in rb.get("signals") or []:
+        p, sw = s.get("plan") or {}, s.get("swing") or {}
+        tag = ("<span class='rg-buy'>BUY</span>" if on else "<span class='rg-trk'>tracking</span>")
+        rows += (f"<tr><td><b>{s['symbol']}</b> {tag}</td><td>{sw.get('score')}</td><td>{sw.get('round_trips')}</td>"
+                 f"<td>{sw.get('avg_swing_pct')}%</td><td>${p.get('entry')}</td><td>${p.get('stop')}</td>"
+                 f"<td>${p.get('target')}</td><td>{p.get('rr')}</td></tr>")
+    for s in rb.get("near") or []:
+        rows += (f"<tr class='rg-near'><td>{s.get('symbol')} <span class='rg-trk'>near</span></td><td>{s.get('score')}</td>"
+                 f"<td>{s.get('round_trips')}</td><td>{s.get('avg_swing_pct')}%</td>"
+                 f"<td colspan='4'>range ${s.get('range_low')}–${s.get('range_high')}, "
+                 f"{int(round(100 * (s.get('position_in_range') or 0)))}% of the way up</td></tr>")
+    table = (f"<table class='rg-tab'><thead><tr><th>Stock</th><th>Swing score</th><th>Round trips</th>"
+             f"<th>Avg swing</th><th>Entry</th><th>Stop</th><th>Target</th><th>R:R</th></tr></thead>"
+             f"<tbody>{rows}</tbody></table>") if rows else \
+        "<p class='rg-empty'>No proven swinger is near the bottom of its range right now.</p>"
+    return ("<div class='rg-card'><div class='rg-h'>Swing range — stocks bouncing up and down in a range</div>"
+            "<p class='rg-sub'>Scanned across every liquid US stock each night. Buy near the bottom of a proven "
+            "range as it turns up, sell near the top. " + sline + rec + "</p>" + table + "</div>")
+
+
 def _guardrails_page_html(rep: dict | None, rem: dict | None, log: list | None) -> str:
     """Dedicated Guardrails page — the self-policing pipeline, visualised: what it found, what the
     evidence said, what was auto-fixed vs what needs your approval, and the history."""
@@ -5130,6 +5210,7 @@ def render_html(snap: dict) -> str:
     system_html = _system_html(snap.get("system"))
     _grep = _load_json_safe("guardrails_report.json")
     guardrails_html = _guardrails_html(_grep)
+    range_html = _range_html(snap.get("range_book"))
     guardrails_page_html = _guardrails_page_html(_grep, _load_json_safe("remediation_queue.json"),
                                                  _load_json_safe("remediation_log.json"))
     sysdiag_html = _system_health_html(_load_json_safe("system_diagnostic.json"))
@@ -6640,6 +6721,17 @@ def render_html(snap: dict) -> str:
   .sxcard.rejected {{ border-color:color-mix(in srgb,var(--sell) 40%,var(--line)); }}
   .sxcard.ctrl-dim {{ opacity:.38; filter:grayscale(.3); }}
   .sxcard.accepted.ctrl-dim {{ opacity:1; filter:none; }}
+  /* ===== swing-range panel ===== */
+  .rg-card {{ background:var(--card); border:1px solid var(--line); border-radius:13px; padding:16px 18px; margin:16px 0; }}
+  .rg-h {{ font-size:15px; font-weight:700; color:var(--txt); }}
+  .rg-sub {{ font-size:12.5px; line-height:1.55; color:var(--txt2); margin:6px 0 12px; }}
+  .rg-tab {{ width:100%; border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums; }}
+  .rg-tab th {{ text-align:left; font-weight:600; color:var(--muted); font-size:11px; padding:6px 8px; border-bottom:1px solid var(--line); }}
+  .rg-tab td {{ padding:7px 8px; border-bottom:1px solid var(--line); color:var(--txt2); }}
+  .rg-near td {{ color:var(--muted); }}
+  .rg-buy {{ font-size:10px; font-weight:700; color:#000; background:var(--buy); border-radius:999px; padding:1px 7px; margin-left:4px; }}
+  .rg-trk {{ font-size:10px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:1px 7px; margin-left:4px; }}
+  .rg-empty {{ font-size:12.5px; color:var(--muted); margin:0; }}
   /* ===== bridged skills: exposure banner + discipline flags ===== */
   .expo-band {{ display:flex; align-items:center; gap:20px; flex-wrap:wrap; background:var(--card);
     border:1px solid var(--line); border-left-width:3px; border-radius:12px; padding:13px 18px; margin:16px 0; }}
@@ -7061,6 +7153,7 @@ def render_html(snap: dict) -> str:
     {showcase_html}
     {bento_home_html}
     <div id="exposureBanner"></div>
+{range_html}
     <div class="strat-badge"><span class="k">Strategy type</span><span class="v">{_esc_attr('Long-only, meta-label filtered · exits: ' + str((snap.get('trade_style') or {}).get('label') or 'swing') + ((' — ' + str((snap.get('trade_style') or {}).get('why'))) if (snap.get('trade_style') or {}).get('why') else ''))}</span></div>
     <div id="concWarn"></div>
     <div class="sec-eyebrow">Live social</div>

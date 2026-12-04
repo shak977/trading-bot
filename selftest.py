@@ -1136,7 +1136,31 @@ def test_quick_style():
         tracker.get_bars = orig
 
 
+def test_swing_scanner():
+    """Swing score must separate real swingers from random wanderers and trends, and the range-buy
+    must never look at bars after the one it is judging."""
+    import numpy as np
+    import pandas as pd
+    import swing_scanner as S
+    rng = np.random.default_rng(3)
+    n, x = 120, np.arange(120)
+    mk = lambda c: pd.DataFrame({"open": c, "high": c * 1.01, "low": c * 0.99, "close": c, "volume": 1.0},
+                                index=pd.date_range("2025-01-01", periods=len(c), freq="B"))
+    sw = [S.swing_metrics(mk(100 + 10 * np.sin(2 * np.pi * x / 30 + i) + rng.normal(0, 0.8, n)))["score"] for i in range(20)]
+    rw = [S.swing_metrics(mk(100 * np.exp(np.cumsum(rng.normal(0, 0.018, n)))))["score"] for _ in range(100)]
+    tr = S.swing_metrics(mk(np.linspace(60, 160, n) * np.exp(rng.normal(0, 0.012, n))))["score"]
+    _ok("swing score: real swingers pass (>= 70)", min(sw) >= 70)
+    _ok("swing score: random wanderers rarely pass (< 5%)", sum(1 for v in rw if v >= 70) < 5)
+    _ok("swing score: a steady trend does not pass", tr < 40)
+    c = 100 + 10 * np.sin(2 * np.pi * np.arange(300) / 30) + rng.normal(0, 0.8, 300)
+    df = mk(c)
+    full = [S.range_signal(df, t) for t in range(60, 250)]
+    cut = [S.range_signal(df.iloc[: t + 1], t) for t in range(60, 250)]
+    _ok("range-buy uses no future bars", full == cut)
+
+
 def main():
+    test_swing_scanner()
     test_quick_style()
     test_tradingview()
     test_audit_direction_aware()

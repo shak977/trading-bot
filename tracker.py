@@ -144,8 +144,8 @@ def run(signals: list[dict], cfg: Config, live: bool, today: str, *,
             # --- Swing trailing stop: once the trade is up ~1R, the stop follows the best price reached
             # (never loosening) so winners can run. Hitting the base target TIGHTENS the trail instead of
             # exiting — that's what lets a +30% trade actually become +30% rather than being cut short.
-            # Quick-style trades exit AT the target — no trailing (that's the whole point of them).
-            _trail_on = bool(getattr(cfg, "swing_trail_enabled", True)) and t.get("style") != "quick"
+            # Quick and range trades exit AT the target — no trailing (that's the whole point of them).
+            _trail_on = bool(getattr(cfg, "swing_trail_enabled", True)) and t.get("style") not in ("quick", "range")
             _risk = abs(t["entry"] - t["stop"]) or None
             _atr_v = None
             if _trail_on and _risk:
