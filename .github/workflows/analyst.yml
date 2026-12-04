@@ -62,11 +62,30 @@ jobs:
       - name: Retrain meta-label model (walk-forward AUC vs conviction baseline)
         continue-on-error: true
         run: python meta_label.py --json | tee -a analyst_out.txt
-      - name: Guardrails sweep (logic-integrity police)
+      - name: Backfill the Sep–Dec blind spot (what the blocked names actually did)
         continue-on-error: true
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python backfill_blocked.py --json | tee -a analyst_out.txt
+
+      - name: Guardrails sweep (logic + RESULTS police — alerts you on CRITICAL)
+        id: guardrails
+        continue-on-error: true
+        env:
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          ALERT_NTFY_TOPIC: ${{ vars.ALERT_NTFY_TOPIC }}
+          ALERT_EMAIL_TO: ${{ vars.ALERT_EMAIL_TO }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          SMTP_PORT: ${{ vars.SMTP_PORT }}
+          SITE_URL: https://shak977.github.io/trading-bot/
         run: |
-          python guardrails.py --json | tee -a analyst_out.txt
-          grep -q "CRITICAL\]" analyst_out.txt && echo "::warning::Guardrails found CRITICAL logic issues — see job summary" || true
+          set -o pipefail
+          python guardrails.py --json --alert | tee -a analyst_out.txt
 
       - name: Remediation pipeline (triage -> validate -> tiered fix -> log)
         continue-on-error: true
@@ -83,8 +102,17 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add analyst_report.json analyst_history.json analyst_memory.json benchmark.json benchmark_history.json timing_study.json setups_study.json system_diagnostic.json meta_model.json meta_history.json strategy_study.json guardrails_report.json remediation_log.json remediation_queue.json
+          # add each file only if it exists — one missing file used to abort the whole commit
+          for f in analyst_report.json analyst_history.json analyst_memory.json benchmark.json benchmark_history.json timing_study.json setups_study.json system_diagnostic.json meta_model.json meta_history.json strategy_study.json guardrails_report.json remediation_log.json remediation_queue.json guardrails_alerted.json blocked_backfill.json; do
+            [ -f "$f" ] && git add "$f"
+          done
           git diff --staged --quiet && exit 0
           git commit -m "nightly analyst report [skip ci]"
           git pull --rebase --autostash origin main || true
           git push origin HEAD:main || true
+
+      - name: Fail loudly if a CRITICAL problem could not be alerted
+        if: steps.guardrails.outcome == 'failure'
+        run: |
+          echo "::error::Guardrails found a CRITICAL problem and no alert channel delivered it — see the job summary."
+          exit 1

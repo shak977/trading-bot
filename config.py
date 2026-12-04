@@ -149,6 +149,30 @@ class Config:
     # seed your watchlist into the scan and suppress your avoid-list. Your judgment feeding the bot. ---
     journal_overrides_enabled: bool = field(default_factory=lambda: _as_bool(os.getenv("JOURNAL_OVERRIDES"), True))
 
+    # --- Universe tier: add the mid/small-cap GROWTH pool. The engine's methods (VCP, CANSLIM,
+    # momentum burst, PEAD) were all designed for emerging growth names, but it has only ever traded
+    # mega-caps — the most efficiently priced stocks there are. Suspected cause of the thin 1.08
+    # payoff ratio. OFF until strategy_backtest proves the growth tier is better. ---
+    growth_universe: bool = field(default_factory=lambda: _as_bool(os.getenv("GROWTH_UNIVERSE"), False))
+
+    # --- Shadow tracking (Dec 2026). The market-timing gate blocked every BUY from 3 Sep to 4 Dec
+    # and, because only taken trades were logged, the engine learnt NOTHING for three months. Now
+    # every would-be BUY that a market-level brake stops is still graded, in a separate file that
+    # never touches the live stats — so we can measure whether the brake is helping, and so a
+    # results-based brake can lift itself when the blocked setups start winning again. ---
+    shadow_track_enabled: bool = field(default_factory=lambda: _as_bool(os.getenv("SHADOW_TRACK"), True))
+    shadow_max_per_day: int = 6
+
+    # --- Recent-results brake (Dec 2026). In August the engine kept buying while its trades went
+    # 48% -> 35% -> 15% win week by week. Tested on the full record (1,019 longs): blocking a day's
+    # entries when the last 30 CLOSED trades won < 40% left the taken trades at +0.11%/trade vs
+    # -0.53% for the blocked ones; the blocked group was worse in 11 of 12 settings tried. Modest,
+    # in-sample, one downturn — but the right direction. Uses live + shadow results, so it can't
+    # freeze itself the way the timing gate did. ---
+    perf_brake_enabled: bool = field(default_factory=lambda: _as_bool(os.getenv("PERF_BRAKE"), True))
+    perf_brake_n: int = 30
+    perf_brake_winrate: float = 40.0
+
     # --- Real-time ORB executor (always-on runner; PAPER only by default, DISABLED by default) ---
     live_executor_enabled: bool = field(default_factory=lambda: _as_bool(os.getenv("LIVE_EXECUTOR_ENABLED"), False))
     executor_allow_real: bool = field(default_factory=lambda: _as_bool(os.getenv("LIVE_EXECUTOR_ALLOW_REAL"), False))

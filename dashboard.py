@@ -1011,6 +1011,42 @@ def build_snapshot() -> dict:
         except Exception:  # noqa: BLE001
             pass
 
+    # Recent-results brake (Dec 2026): stand down on new buys when the last N CLOSED trades are
+    # losing. Reads live AND shadow results, so while it is on, the blocked would-be BUYs keep being
+    # graded and the brake lifts by itself once they start winning — it cannot freeze the engine.
+    perf_brake = None
+    if getattr(CONFIG, "perf_brake_enabled", True):
+        try:
+            import tracker as _trk
+            _rows = []
+            for _pth in ("track_record.json", "track_record_shadow.json"):
+                try:
+                    _rows += _trk._load(_pth)
+                except Exception:  # noqa: BLE001
+                    pass
+            _done = sorted([t for t in _rows if (t.get("direction") or "LONG") == "LONG"
+                            and t.get("status") in ("win", "loss") and t.get("exit_date")],
+                           key=lambda t: t["exit_date"])
+            _bn = int(getattr(CONFIG, "perf_brake_n", 30))
+            _bx = float(getattr(CONFIG, "perf_brake_winrate", 40.0))
+            _win = _done[-_bn:]
+            if len(_win) >= _bn:
+                _bwr = 100.0 * sum(1 for t in _win if t["status"] == "win") / len(_win)
+                perf_brake = {"n": len(_win), "win_rate": round(_bwr, 1), "threshold": _bx,
+                              "active": _bwr < _bx, "window_from": _win[0]["exit_date"],
+                              "window_to": _win[-1]["exit_date"]}
+                if perf_brake["active"]:
+                    for r in shown:
+                        if r.get("action") == "BUY":
+                            r["action"] = "WATCH LONG"
+                            r["perf_braked"] = True
+                            r.setdefault("reasons", []).insert(
+                                0, f"{_svg('octagon',13)} Recent-results brake — the last {_bn} closed trades won "
+                                   f"only {_bwr:.0f}% (needs {_bx:.0f}%). Standing down on new buys; this setup is "
+                                   "still tracked in the background, so the brake lifts as soon as results recover.")
+        except Exception:  # noqa: BLE001
+            perf_brake = None
+
     # Timing gate (O'Neil): in a confirmed correction the tape is in institutional distribution, so
     # demote fresh BUYs to the WATCH tier — same teeth as the Risk-off regime block, but driven by
     # the FTD/distribution engine. Runs before ranking so blocked names can't top the board.
@@ -1371,6 +1407,33 @@ def build_snapshot() -> dict:
     except Exception:  # noqa: BLE001
         track = None
 
+    # Shadow book: grade the would-be BUYs that a MARKET-LEVEL brake stopped (timing / regime /
+    # recent-results), in a separate file that never feeds the live stats. Mirrors what would have
+    # been bought: long, past the per-signal gates, P(win) >= floor, top-N by P(win). Without this
+    # the engine went blind for 3 months (Sep–Dec 2026) while the timing gate held every BUY.
+    shadow_track = None
+    if getattr(CONFIG, "shadow_track_enabled", True):
+        try:
+            _mkt = ("timing_blocked", "regime_blocked", "perf_braked")
+            _floor_s = float(getattr(CONFIG, "meta_pwin_floor", 0.52))
+            _cand = []
+            for r in shown:
+                if r.get("action") != "WATCH LONG" or (r.get("direction") or "LONG") != "LONG":
+                    continue
+                _by = [k for k in _mkt if r.get(k)]
+                if not _by:
+                    continue
+                _pw = r.get("p_win")
+                if isinstance(_pw, (int, float)) and _pw < _floor_s:
+                    continue
+                _cand.append(dict(r, action="BUY", blocked_by=",".join(_by)))
+            _cand.sort(key=lambda r: -(r.get("p_win") or 0))
+            _cand = _cand[: int(getattr(CONFIG, "shadow_max_per_day", 6))]
+            shadow_track = tracker.run(_cand, CONFIG, live, today, path="track_record_shadow.json",
+                                       regime=macro_posture)
+        except Exception:  # noqa: BLE001
+            shadow_track = None
+
     # Meta-signal model: a second-opinion verdict (accept/reduce/delay/reject) on every actionable
     # candidate, from regime fit + liquidity + conflicts + how this regime has paid off historically.
     try:
@@ -1587,6 +1650,8 @@ def build_snapshot() -> dict:
         "retail_trending": retail_trending,
         "premium_selling": premium_selling,
         "skills": skills_out,
+        "perf_brake": perf_brake,
+        "shadow_track": shadow_track,
         "audit_summary": None,  # filled by main() after the audit — kept early so it survives a truncated fetch
         "news_sources": dict(__import__("collections").Counter(
             (n.get("source") or "?") for n in news).most_common(14)),

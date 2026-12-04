@@ -98,6 +98,8 @@ def run(signals: list[dict], cfg: Config, live: bool, today: str, *,
                 "regime": (regime or {}).get("label"),
                 "regime_score": (regime or {}).get("score"),
                 "liquidity_tier": (s.get("liquidity") or {}).get("tier"),
+                # shadow book only: which market-level brake stopped this would-be BUY
+                "blocked_by": s.get("blocked_by"),
                 "status": "open",
             }
             by_id[tid] = t

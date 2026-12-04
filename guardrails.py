@@ -293,6 +293,61 @@ def check_drift(out):
                      "its edge may be parameter luck.")
 
 
+def check_results_health(out):
+    """Is the engine actually trading, and is it winning? Added Dec 2026 after the engine logged
+    ZERO trades from 3 Sep to 4 Dec (a market-timing gate held every BUY) and its August trades
+    went 48% -> 35% -> 15% win week by week — and this audit raised nothing, because every earlier
+    check looked at the LOGIC, never at the RESULTS."""
+    import datetime as _dt
+    live = _load("track_record.json") or []
+    shadow = _load("track_record_shadow.json") or []
+    if not live:
+        return
+    today = _dt.date.today()
+
+    # 1) STALLED — no new live trade for too long, i.e. something is blocking every BUY.
+    dates = sorted(t.get("advised_date") for t in live if t.get("advised_date"))
+    if dates:
+        last = _dt.date.fromisoformat(dates[-1][:10])
+        idle = (today - last).days
+        if idle > 10:
+            n_sh = sum(1 for t in shadow if (t.get("advised_date") or "") > dates[-1])
+            _finding(out, CRITICAL, "ENGINE_STALLED",
+                     f"No new trade has been recorded for {idle} days (last: {last}). Something is blocking "
+                     f"every BUY. Blocked would-be BUYs tracked in the shadow book since then: {n_sh}.",
+                     "check the timing gate / recent-results brake / regime block on the dashboard")
+
+    # 2) RECENT COLLAPSE — the last 30 closed trades (live + shadow) vs the long-run rate.
+    def _closed(rows):
+        return [t for t in rows if (t.get("direction") or "LONG") == "LONG"
+                and t.get("status") in ("win", "loss") and t.get("exit_date")]
+    allc = sorted(_closed(live) + _closed(shadow), key=lambda t: t["exit_date"])
+    if len(allc) >= 60:
+        rec = allc[-30:]
+        wr = 100 * sum(1 for t in rec if t["status"] == "win") / len(rec)
+        base = 100 * sum(1 for t in allc if t["status"] == "win") / len(allc)
+        if wr < 35 or wr < base - 15:
+            _finding(out, CRITICAL if wr < 35 else WARN, "RESULTS_COLLAPSE",
+                     f"The last 30 closed trades won {wr:.0f}% vs {base:.0f}% long-run "
+                     f"({rec[0]['exit_date']} → {rec[-1]['exit_date']}).",
+                     "the recent-results brake should be holding new buys until this recovers")
+
+    # 3) MODEL PICKS NOT DELIVERING — the trades the engine actually said BUY, graded live.
+    buys = sorted([t for t in _closed(live) if t.get("action") == "BUY"],
+                  key=lambda t: t["exit_date"])[-40:]          # recent picks, so it clears on recovery
+    if len(buys) >= 20:
+        bwr = 100 * sum(1 for t in buys if t["status"] == "win") / len(buys)
+        avg = sum(float(t.get("return_pct") or 0) for t in buys) / len(buys)
+        mh = _load("meta_history.json") or []
+        promised = mh[-1].get("top20_meta_wr") if mh else None
+        if bwr < 40:
+            _finding(out, CRITICAL, "LIVE_PICKS_FAILING",
+                     f"Live BUY picks: {len(buys)} closed, {bwr:.0f}% win, {avg:+.2f}% avg"
+                     + (f" — the model's own backtest promises ~{promised:.0f}%." if promised else "."),
+                     "the model was trained on one market phase; treat its scores with suspicion until "
+                     "live results recover")
+
+
 def check_unused_capability(out):
     """Installed but never wired in. Added Aug 2026 after finding 71 vendored trading skills of which
     only 9 were connected — tested capability sitting unused while new tools were built from scratch.
@@ -567,6 +622,7 @@ def sweep() -> dict:
     check_drift(out)
     check_stale_refs(out, sources)
     check_unused_capability(out)
+    check_results_health(out)
     # autonomous passes — these need no prior knowledge of what to look for
     check_autonomous(out, sources)
     check_auto_cohorts(out)
@@ -590,7 +646,7 @@ def report(res: dict) -> str:
         if f.get("evidence"):
             L.append(f"     evidence: {f['evidence']}")
     L.append("")
-    L.append("CRITICAL = the engine is deciding on something proven wrong, or contradicting its own config.")
+    L.append("CRITICAL = the engine has stopped trading, its results have collapsed, or it is deciding on something proven wrong.")
     return "\n".join(L)
 
 
@@ -605,4 +661,31 @@ if __name__ == "__main__":
     if "--json" in sys.argv:
         json.dump(res, open(REPORT_PATH, "w"), indent=1)
         print(f"\n[wrote {REPORT_PATH}]")
+    if "--alert" in sys.argv:
+        # Push CRITICAL findings to your phone/email. Re-alert only when a NEW critical code appears
+        # or every 3 days while one persists — loud enough to notice, not so loud you mute it.
+        # If there is a critical problem and NO channel delivered, exit non-zero so the workflow run
+        # fails and GitHub's own failure email becomes the backup alarm.
+        import datetime as _dt
+        crit = [f for f in res["findings"] if f["severity"] == CRITICAL]
+        state_p = "guardrails_alerted.json"
+        st = _load(state_p) or {}
+        codes = sorted({f["code"] for f in crit})
+        today = _dt.date.today().isoformat()
+        last = st.get("date")
+        stale = (not last) or (_dt.date.fromisoformat(today) - _dt.date.fromisoformat(last)).days >= 3
+        if crit and (set(codes) - set(st.get("codes") or []) or stale):
+            body = "\n\n".join(f"• {f['message']}" for f in crit)
+            try:
+                import notify
+                ok = notify.send_system_alert(f"🚨 Trading engine: {len(crit)} critical problem(s)", body)
+            except Exception:  # noqa: BLE001
+                ok = False
+            print(f"[alert] critical={codes} delivered={ok}")
+            if ok:
+                json.dump({"date": today, "codes": codes}, open(state_p, "w"))
+            else:
+                sys.exit(1)
+        elif not crit and st.get("codes"):
+            json.dump({"date": today, "codes": []}, open(state_p, "w"))   # cleared — reset
     sys.exit(1 if res["counts"][CRITICAL] and "--strict" in sys.argv else 0)

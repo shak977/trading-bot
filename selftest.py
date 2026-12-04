@@ -197,9 +197,18 @@ def test_short_engine():
     _ok("evaluate_short shape", set(sh) >= {"short", "fresh", "count", "total"})
     # classifier: 3+ bear + downtrend = SHORT/HOLD SHORT; 2 = WATCH SHORT
     bull0 = {"count": 0, "fresh": [], "long": [], "total": 7}
-    a, d = scanner._classify(bull0, {"count": 3, "fresh": ["x"], "short": [], "total": 7}, False, True, False, CONFIG)
-    _ok("3 bear + downtrend -> SHORT", a == "SHORT" and d == "SHORT")
-    a, d = scanner._classify(bull0, {"count": 2, "fresh": [], "short": [], "total": 7}, False, True, False, CONFIG)
+    # Shorts were switched off in Aug 2026 (7% win, -4% expectancy). Test the short LOGIC with shorts
+    # enabled, and separately that with them off a strong downtrend is AVOID, never a short call.
+    # (This test went stale when shorts were cut and, because selftest stops at the first failure,
+    # silently stopped every later test from running for months.)
+    import dataclasses
+    _on = dataclasses.replace(CONFIG, allow_shorts=True)
+    _off = dataclasses.replace(CONFIG, allow_shorts=False)
+    a, d = scanner._classify(bull0, {"count": 3, "fresh": ["x"], "short": [], "total": 7}, False, True, False, _on)
+    _ok("3 bear + downtrend -> SHORT (shorts enabled)", a == "SHORT" and d == "SHORT")
+    a, d = scanner._classify(bull0, {"count": 3, "fresh": ["x"], "short": [], "total": 7}, False, True, False, _off)
+    _ok("3 bear + downtrend -> AVOID (shorts disabled)", a == "AVOID")
+    a, d = scanner._classify(bull0, {"count": 2, "fresh": [], "short": [], "total": 7}, False, True, False, _on)
     _ok("2 bear + downtrend -> WATCH SHORT", a == "WATCH SHORT")
     a, d = scanner._classify({"count": 3, "fresh": ["x"], "long": [], "total": 7},
                              {"count": 0, "fresh": [], "short": [], "total": 7}, True, False, False, CONFIG)

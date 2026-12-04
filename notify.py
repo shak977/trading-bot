@@ -294,6 +294,20 @@ def run_orb(orb_signals: list[dict] | None, today: str) -> dict | None:
             "symbols": [s.get("symbol") for s in fresh[:8]]}
 
 
+def send_system_alert(title: str, body: str) -> bool:
+    """Push a SYSTEM-health alert (not a trade signal) to every configured channel. Used by the
+    guardrails sweep when it finds a CRITICAL problem — e.g. the engine has stopped trading or its
+    results have collapsed. Returns True if any channel delivered. Never raises."""
+    try:
+        ch = _channels()
+        if not _any(ch):
+            return False
+        site = os.getenv("SITE_URL", "").strip()
+        return _deliver(ch, title, body + (f"\n\n{site}" if site else ""))
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def send_test() -> bool:
     """Fire a one-off dummy alert to every configured channel, to confirm the wiring end-to-end.
     Returns True if at least one channel delivered. Run via: python notify.py --test"""
