@@ -1,24 +1,24 @@
 {
- "generated": "2026-12-04 20:18 GMT",
- "n_findings": 15,
+ "generated": "2026-12-04 20:36 GMT",
+ "n_findings": 14,
  "counts": {
   "proposals": 2,
   "auto_fixed": 0,
-  "held": 7,
+  "held": 6,
   "no_action": 6
  },
  "proposals": [
   {
    "code": "STRATEGY_NEGATIVE",
    "severity": "WARN",
-   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-0.52%, n=143) under the live exit model \u2014 consider retiring it.",
+   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-0.51%, n=143) under the live exit model \u2014 consider retiring it.",
    "evidence": "",
    "tier": "RISKY",
    "why_tier": "removes/keeps a strategy in the panel",
    "verdict": "confirmed",
-   "proof": "backtest expectancy -0.52% over n=143 under the live exit model",
+   "proof": "backtest expectancy -0.51% over n=143 under the live exit model",
    "confidence": "high",
-   "seen": "2026-12-04 20:18 GMT",
+   "seen": "2026-12-04 20:36 GMT",
    "outcome": "PROPOSED \u2014 needs your approval (touches trading logic)"
   },
   {
@@ -31,25 +31,12 @@
    "verdict": "confirmed",
    "proof": "High 39.3% (n=619) vs Medium 53.8% (n=400); meta-label AUC 0.677 is a validated alternative",
    "confidence": "high",
-   "seen": "2026-12-04 20:18 GMT",
+   "seen": "2026-12-04 20:36 GMT",
    "outcome": "PROPOSED \u2014 needs your approval (touches trading logic)"
   }
  ],
  "auto_fixed": [],
  "all": [
-  {
-   "code": "ENGINE_STALLED",
-   "severity": "CRITICAL",
-   "message": "No new trade has been recorded for 94 days (last: 2026-09-01). Something is blocking every BUY. Blocked would-be BUYs tracked in the shadow book since then: 6.",
-   "evidence": "check the timing gate / recent-results brake / regime block on the dashboard",
-   "tier": "RISKY",
-   "why_tier": "unknown finding type \u2014 treated as risky by default",
-   "verdict": "insufficient_data",
-   "proof": "no empirical test defined for this code",
-   "confidence": "low",
-   "seen": "2026-12-04 20:18 GMT",
-   "outcome": "held (insufficient_data)"
-  },
   {
    "code": "RESULTS_COLLAPSE",
    "severity": "CRITICAL",
@@ -60,7 +47,7 @@
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-04 20:18 GMT",
+   "seen": "2026-12-04 20:36 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
@@ -73,7 +60,7 @@
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-04 20:18 GMT",
+   "seen": "2026-12-04 20:36 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
@@ -86,20 +73,20 @@
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-04 20:18 GMT",
+   "seen": "2026-12-04 20:36 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
    "code": "STRATEGY_NEGATIVE",
    "severity": "WARN",
-   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-0.52%, n=143) under the live exit model \u2014 consider retiring it.",
+   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-0.51%, n=143) under the live exit model \u2014 consider retiring it.",
    "evidence": "",
    "tier": "RISKY",
    "why_tier": "removes/keeps a strategy in the panel",
    "verdict": "confirmed",
-   "proof": "backtest expectancy -0.52% over n=143 under the live exit model",
+   "proof": "backtest expectancy -0.51% over n=143 under the live exit model",
    "confidence": "high",
-   "seen": "2026-12-04 20:18 GMT",
+   "seen": "2026-12-04 20:36 GMT",
    "outcome": "PROPOSED \u2014 needs your approval (touches trading logic)"
   },
   {
@@ -112,7 +99,7 @@
    "verdict": "insufficient_data",
    "proof": "cohort n=48 \u2014 too small to act on",
    "confidence": "low",
-   "seen": "2026-12-04 20:18 GMT",
+   "seen": "2026-12-04 20:36 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
@@ -125,7 +112,7 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-04 20:18 GMT",
+   "seen": "2026-12-04 20:36 GMT",
    "outcome": "no action needed"
   },
   {
@@ -138,7 +125,7 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-04 20:18 GMT",
+   "seen": "2026-12-04 20:36 GMT",
    "outcome": "no action needed"
   },
   {
@@ -151,7 +138,7 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-04 20:18 GMT",
+   "seen": "2026-12-04 20:36 GMT",
    "outcome": "no action needed"
   },
   {
@@ -164,7 +151,7 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-04 20:18 GMT",
+   "seen": "2026-12-04 20:36 GMT",
    "outcome": "no action needed"
   },
   {
@@ -177,7 +164,7 @@
    "verdict": "confirmed",
    "proof": "High 39.3% (n=619) vs Medium 53.8% (n=400); meta-label AUC 0.677 is a validated alternative",
    "confidence": "high",
-   "seen": "2026-12-04 20:18 GMT",
+   "seen": "2026-12-04 20:36 GMT",
    "outcome": "PROPOSED \u2014 needs your approval (touches trading logic)"
   },
   {
@@ -190,7 +177,7 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-04 20:18 GMT",
+   "seen": "2026-12-04 20:36 GMT",
    "outcome": "no action needed"
   },
   {
@@ -203,33 +190,33 @@
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-04 20:18 GMT",
+   "seen": "2026-12-04 20:36 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
    "code": "AUTO_BLIND_SPOTS",
    "severity": "INFO",
-   "message": "62 field(s) drive decisions but are never logged at entry, so their effect on outcomes can't be audited. Worth logging the ones that gate trades.",
+   "message": "65 field(s) drive decisions but are never logged at entry, so their effect on outcomes can't be audited. Worth logging the ones that gate trades.",
    "evidence": "actionable, auc_meta, backtest, blocked, by_direction, cautions, cluster_buy, committee, confidence, context, date, earnings_days",
    "tier": "SAFE",
    "why_tier": "add missing logging so the decision becomes auditable",
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-04 20:18 GMT",
+   "seen": "2026-12-04 20:36 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
    "code": "AUTO_SWEEP_COVERAGE",
    "severity": "INFO",
-   "message": "Autonomous pass: 185 decision fields discovered in source, 3 had enough history to audit, 62 unmeasurable.",
+   "message": "Autonomous pass: 189 decision fields discovered in source, 3 had enough history to audit, 65 unmeasurable.",
    "evidence": "",
    "tier": "SAFE",
    "why_tier": "no action \u2014 coverage summary",
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-04 20:18 GMT",
+   "seen": "2026-12-04 20:36 GMT",
    "outcome": "no action needed"
   }
  ]

@@ -1,17 +1,11 @@
 {
- "generated": "2026-12-04 20:18 GMT",
+ "generated": "2026-12-04 20:36 GMT",
  "counts": {
-  "CRITICAL": 3,
+  "CRITICAL": 2,
   "WARN": 3,
   "INFO": 9
  },
  "findings": [
-  {
-   "severity": "CRITICAL",
-   "code": "ENGINE_STALLED",
-   "message": "No new trade has been recorded for 94 days (last: 2026-09-01). Something is blocking every BUY. Blocked would-be BUYs tracked in the shadow book since then: 6.",
-   "evidence": "check the timing gate / recent-results brake / regime block on the dashboard"
-  },
   {
    "severity": "CRITICAL",
    "code": "RESULTS_COLLAPSE",
@@ -33,7 +27,7 @@
   {
    "severity": "WARN",
    "code": "STRATEGY_NEGATIVE",
-   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-0.52%, n=143) under the live exit model \u2014 consider retiring it.",
+   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-0.51%, n=143) under the live exit model \u2014 consider retiring it.",
    "evidence": ""
   },
   {
@@ -87,13 +81,13 @@
   {
    "severity": "INFO",
    "code": "AUTO_BLIND_SPOTS",
-   "message": "62 field(s) drive decisions but are never logged at entry, so their effect on outcomes can't be audited. Worth logging the ones that gate trades.",
+   "message": "65 field(s) drive decisions but are never logged at entry, so their effect on outcomes can't be audited. Worth logging the ones that gate trades.",
    "evidence": "actionable, auc_meta, backtest, blocked, by_direction, cautions, cluster_buy, committee, confidence, context, date, earnings_days"
   },
   {
    "severity": "INFO",
    "code": "AUTO_SWEEP_COVERAGE",
-   "message": "Autonomous pass: 185 decision fields discovered in source, 3 had enough history to audit, 62 unmeasurable.",
+   "message": "Autonomous pass: 189 decision fields discovered in source, 3 had enough history to audit, 65 unmeasurable.",
    "evidence": ""
   }
  ]
