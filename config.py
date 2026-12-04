@@ -181,11 +181,13 @@ class Config:
     #     vs 25% (-0.04%) for R:R >= 2.2. Close targets won MORE often AND paid at least as well.
     #   · Sep–Nov backfill on real prices (366 blocked names): a 1:1 bracket, 20-day limit, won 57.7%
     #     (+0.72%/trade) while simply holding 20 days LOST 2.8% — in a weak market, take profits fast.
-    # So: target = entry + quick_target_r × risk (1:1), no trailing, no partial, exit by ~20 trading
-    # days. "swing" restores the Aug 2026 let-it-run model (trail + partial at 2R, 60-day hold). ---
-    trade_style: str = field(default_factory=lambda: os.getenv("TRADE_STYLE", "quick"))
+    # But the real-price exit study (1,153 trades) showed quick trades make ~4x LESS per trade than
+    # swing (+0.27% vs +0.97%). So the default is "auto": each night the exit study picks the style
+    # that wins >= 50% AND makes the most per trade (incl. a HYBRID: half off at 1R, trail the rest).
+    # Force with TRADE_STYLE=quick | swing | hybrid. ---
+    trade_style: str = field(default_factory=lambda: os.getenv("TRADE_STYLE", "auto"))
     quick_target_r: float = 1.0
-    quick_max_hold_days: int = 28            # calendar days ≈ 20 trading days
+    quick_max_hold_days: int = 14            # calendar days ≈ 10 trading days (used when forced to 'quick')
 
     # --- Momentum gate (Dec 2026): "Momentum building?" passing longs won 48.4% vs 36.6% (n=1,004,
     # significant). Within calm + close-target setups the combo won 77-78% in Jun/Jul. Raises win rate;

@@ -310,6 +310,35 @@ def _compute_changes(shown: list, sectors: list, news_ideas: list, today: str, l
     return changes[:12]
 
 
+def _resolve_trade_style() -> dict:
+    """Which exit style live plans use. "auto" reads exit_study.json (written nightly by
+    strategy_backtest.py --exit-grid on real prices) and follows its BEST BALANCE pick. Falls back to
+    a quick 1:1 / 10-day trade — the Dec 2026 study's best balance — if the study is missing."""
+    fallback = {"kind": "quick", "r": 1.0, "hold": 10}
+    mode = str(getattr(CONFIG, "trade_style", "auto")).lower()
+    if mode == "quick":
+        return {"mode": mode, "label": "quick (forced)",
+                "spec": {"kind": "quick", "r": float(getattr(CONFIG, "quick_target_r", 1.0)),
+                         "hold": int(round(int(getattr(CONFIG, "quick_max_hold_days", 14)) * 5 / 7))},
+                "why": "set in config"}
+    if mode == "swing":
+        return {"mode": mode, "label": "swing (forced)", "spec": {"kind": "swing"}, "why": "set in config"}
+    if mode == "hybrid":
+        return {"mode": mode, "label": "hybrid (forced)", "spec": {"kind": "hybrid", "r": 1.0},
+                "why": "set in config"}
+    study = _load_json_safe("exit_study.json") or {}
+    best = study.get("best_balanced") or study.get("best")
+    spec = (study.get("specs") or {}).get(best) if best else None
+    if not spec:
+        return {"mode": "auto", "label": "quick 1.0R, 10 days (fallback)", "spec": fallback,
+                "why": "exit study not available yet"}
+    st_ = ((study.get("profiles") or {}).get(best) or {}).get("all") or {}
+    return {"mode": "auto", "label": best, "spec": spec,
+            "why": (f"exit study {study.get('generated', '')}: {st_.get('win_rate')}% win, "
+                    f"{st_.get('expectancy'):+.2f}% per trade over {st_.get('n')} trades — best balance of win "
+                    "rate and profit, profitable in good and weak markets") if st_ else "exit study pick"}
+
+
 def build_snapshot() -> dict:
     mode = _mode()
     live = mode != "SYNTHETIC"
@@ -1443,26 +1472,37 @@ def build_snapshot() -> dict:
     # the engine chose, target the same distance above entry, no trailing, no partial, ~20-day limit.
     # Evidence in config.py (close targets won 56% vs 25% live; quick bracket won 58% in the Sep–Nov
     # backfill while holding lost 2.8%). Applied before logging so the tracker grades it that way.
-    if getattr(CONFIG, "trade_style", "quick") == "quick":
-        _qr = float(getattr(CONFIG, "quick_target_r", 1.0))
-        _qh = int(getattr(CONFIG, "quick_max_hold_days", 28))
-        for r in shown:
-            if (r.get("direction") or "LONG") != "LONG":
-                continue
-            _p = r.get("plan") or {}
-            _e, _s = _p.get("entry"), _p.get("stop")
-            if not (isinstance(_e, (int, float)) and isinstance(_s, (int, float)) and _e > _s > 0):
-                continue
-            _tq = round(_e + _qr * (_e - _s), 2)
-            _p.update({
-                "swing_target": _p.get("target"), "target": _tq,
-                "target_pct": round((_tq / _e - 1) * 100, 1), "rr": round(_qr, 2),
-                "target_basis": f"quick trade — take profit at {_qr:g}× the risk; exit within ~20 trading days",
-                "t1": None, "t1_frac": None, "style": "quick",
-            })
-            r["plan"] = _p
-            r["trade_style"] = "quick"
-            r["max_hold_days"] = _qh
+    # Trade style: "auto" (default) follows the exit study's BEST BALANCE pick (wins >= 50% AND the
+    # most profit per trade, profitable in good and weak markets); or force quick / swing / hybrid.
+    trade_style_info = _resolve_trade_style()
+    _spec = trade_style_info["spec"]
+    for r in shown:
+        if (r.get("direction") or "LONG") != "LONG":
+            continue
+        _p = r.get("plan") or {}
+        _e, _s = _p.get("entry"), _p.get("stop")
+        if not (isinstance(_e, (int, float)) and isinstance(_s, (int, float)) and _e > _s > 0):
+            continue
+        _risk = _e - _s
+        if _spec["kind"] == "quick":
+            _qr = float(_spec.get("r", 1.0))
+            _days = int(round(int(_spec.get("hold", 20)) * 7 / 5))        # trading bars -> calendar days
+            _tq = round(_e + _qr * _risk, 2)
+            _p.update({"swing_target": _p.get("target"), "target": _tq,
+                       "target_pct": round((_tq / _e - 1) * 100, 1), "rr": round(_qr, 2),
+                       "target_basis": f"quick trade — take profit at {_qr:g}× the risk; out within "
+                                       f"~{_spec.get('hold', 20)} trading days",
+                       "t1": None, "t1_frac": None, "style": "quick"})
+            r["max_hold_days"] = _days
+        elif _spec["kind"] == "hybrid":
+            _hr = float(_spec.get("r", 1.0))
+            _p.update({"t1": round(_e + _hr * _risk, 2), "t1_frac": 0.5, "style": "hybrid",
+                       "t1_basis": f"sell half at {_hr:g}× the risk, move the stop to breakeven, "
+                                   "trail the rest as a swing trade"})
+        else:
+            _p["style"] = "swing"
+        r["plan"] = _p
+        r["trade_style"] = _spec["kind"]
 
     # Track record: log new BUYs and grade past calls against real prices.
     import tracker
@@ -1716,6 +1756,7 @@ def build_snapshot() -> dict:
         "premium_selling": premium_selling,
         "skills": skills_out,
         "perf_brake": perf_brake,
+        "trade_style": trade_style_info,
         "shadow_track": shadow_track,
         "audit_summary": None,  # filled by main() after the audit — kept early so it survives a truncated fetch
         "news_sources": dict(__import__("collections").Counter(
@@ -7020,7 +7061,7 @@ def render_html(snap: dict) -> str:
     {showcase_html}
     {bento_home_html}
     <div id="exposureBanner"></div>
-    <div class="strat-badge"><span class="k">Strategy type</span><span class="v">{('Quick swing · long-only, meta-label filtered · take profit at 1:1, out within ~20 days' if getattr(CONFIG, 'trade_style', 'quick') == 'quick' else 'Swing · long-only, meta-label filtered · partial at 2R, then trail the winner')}</span></div>
+    <div class="strat-badge"><span class="k">Strategy type</span><span class="v">{_esc_attr('Long-only, meta-label filtered · exits: ' + str((snap.get('trade_style') or {}).get('label') or 'swing') + ((' — ' + str((snap.get('trade_style') or {}).get('why'))) if (snap.get('trade_style') or {}).get('why') else ''))}</span></div>
     <div id="concWarn"></div>
     <div class="sec-eyebrow">Live social</div>
     <div class="sec-head"><span class="sh-ico">{_svg('sparkle',15)}</span><h2>Grok · X pulse</h2><span class="sh-sub">real-time X + news read on the top names</span></div>

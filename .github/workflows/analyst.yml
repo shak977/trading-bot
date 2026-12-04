@@ -7,6 +7,13 @@ on:
   schedule:
     - cron: "30 22 * * 1-5"   # ~22:30 UTC weekdays — after the settled-close build
   workflow_dispatch:
+  # Re-run the studies straight away when their code changes, so new evidence lands without a manual run.
+  push:
+    branches: [main]
+    paths:
+      - "strategy_backtest.py"
+      - "backfill_blocked.py"
+      - "guardrails.py"
 
 concurrency:
   group: analyst

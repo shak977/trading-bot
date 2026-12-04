@@ -312,13 +312,30 @@ def simulate_quick(df, entries, cfg, *, target_r: float = 1.0, hold_bars: int = 
     return out
 
 
+# Each profile maps 1:1 onto a live trade style (dashboard.py resolves the chosen one).
+#   swing  = trail + partial at 2R (Aug 2026 model)
+#   quick  = fixed target at r × risk, out after `hold` bars, no trail
+#   hybrid = book HALF at r × risk, stop to breakeven, trail the rest — a quick win AND a runner
 EXIT_PROFILES = {
-    "swing (Aug 2026: trail + partial at 2R)": None,
-    "quick 0.75R, 20 days": (0.75, 20),
-    "quick 1.0R, 20 days (live default)": (1.0, 20),
-    "quick 1.0R, 10 days": (1.0, 10),
-    "quick 1.5R, 20 days": (1.5, 20),
+    "swing (trail + half off at 2R)": {"kind": "swing"},
+    "hybrid: half off at 1R, trail the rest": {"kind": "hybrid", "r": 1.0},
+    "hybrid: half off at 1.5R, trail the rest": {"kind": "hybrid", "r": 1.5},
+    "quick 0.75R, 20 days": {"kind": "quick", "r": 0.75, "hold": 20},
+    "quick 1.0R, 20 days": {"kind": "quick", "r": 1.0, "hold": 20},
+    "quick 1.0R, 10 days": {"kind": "quick", "r": 1.0, "hold": 10},
+    "quick 1.5R, 20 days": {"kind": "quick", "r": 1.5, "hold": 20},
 }
+
+
+def _run_profile(df, ent, cfg, spec):
+    import dataclasses
+    if spec["kind"] == "quick":
+        return simulate_quick(df, ent, cfg, target_r=spec["r"], hold_bars=spec["hold"])
+    if spec["kind"] == "hybrid":
+        c2 = dataclasses.replace(cfg, partial_exit_enabled=True, partial_exit_r=spec["r"],
+                                 partial_exit_frac=0.5, partial_move_stop_be=True)
+        return simulate(df, ent, c2)
+    return simulate(df, ent, cfg)
 
 
 def exit_grid(cfg, path: str | None = "exit_study.json", quick: bool = False) -> dict:
@@ -359,8 +376,7 @@ def exit_grid(cfg, path: str | None = "exit_study.json", quick: bool = False) ->
             if not ent.any():
                 continue
             for prof, spec in EXIT_PROFILES.items():
-                tr = (simulate(df, ent, cfg) if spec is None
-                      else simulate_quick(df, ent, cfg, target_r=spec[0], hold_bars=spec[1]))
+                tr = _run_profile(df, ent, cfg, spec)
                 pools[prof]["all"] += tr
                 if spy_up is not None:
                     for t in tr:
@@ -370,10 +386,17 @@ def exit_grid(cfg, path: str | None = "exit_study.json", quick: bool = False) ->
                         pools[prof]["market_up" if bool(v) else "market_weak"].append(t)
     out = {"generated": _now(), "n_symbols": n_sym,
            "profiles": {p: {k: stats(v) for k, v in d.items()} for p, d in pools.items()}}
-    # pick: highest win rate among profiles that make money in BOTH market states
+    # Picks. Must make money in BOTH market states. "best_win_rate" = most wins; "best_balanced" =
+    # the goal: win at least half the time AND make the most per trade (falls back to most profitable
+    # if nothing clears 50%). The live engine's "auto" style follows best_balanced.
     ok = [(p, d) for p, d in out["profiles"].items()
           if (d["market_up"].get("expectancy") or -1) > 0 and (d["market_weak"].get("expectancy") or -1) > 0]
-    out["best"] = max(ok, key=lambda pd_: pd_[1]["all"].get("win_rate") or 0)[0] if ok else None
+    out["best_win_rate"] = max(ok, key=lambda x: x[1]["all"].get("win_rate") or 0)[0] if ok else None
+    half = [x for x in ok if (x[1]["all"].get("win_rate") or 0) >= 50]
+    pool = half or ok
+    out["best_balanced"] = max(pool, key=lambda x: x[1]["all"].get("expectancy") or -99)[0] if pool else None
+    out["best"] = out["best_balanced"]
+    out["specs"] = EXIT_PROFILES
     if path:
         json.dump(out, open(path, "w"), indent=1)
     return out
@@ -387,7 +410,8 @@ def exit_report(out: dict) -> str:
         f = lambda s, k: (f"{s[k]:.1f}" if k == "win_rate" else f"{s[k]:+.2f}") if s.get("n") else "—"
         L.append(f"{p:40} {f(a,'win_rate'):>9} {f(a,'expectancy'):>7} | {f(u,'win_rate'):>11} {f(u,'expectancy'):>7} | "
                  f"{f(w,'win_rate'):>13} {f(w,'expectancy'):>7}   (n={a.get('n',0)})")
-    L += ["", f"BEST (highest win rate that still makes money in good AND weak markets): {out.get('best') or 'none qualifies'}",
+    L += ["", f"MOST WINS (and profitable in good + weak markets): {out.get('best_win_rate') or 'none'}",
+          f"BEST BALANCE (wins >= 50% AND most profit per trade) — the live 'auto' style: {out.get('best_balanced') or 'none'}",
           "Market state = SPY above/below its 50-day average at entry. Costs/slippage not modelled."]
     return "\n".join(L)
 

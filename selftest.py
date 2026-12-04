@@ -1120,6 +1120,18 @@ def test_quick_style():
         tracker.run([], CONFIG, True, "2027-01-15", path=p2)
         t2 = json.load(open(p2))[0]
         _ok("stalled quick trade expires on the limit day", t2["status"] == "expired" and t2["days_held"] == 28)
+        # hybrid: half booked at 1R, stop to breakeven, price falls back -> a small WIN, not a loss
+        tracker.get_bars = lambda sym, cfg: pd.DataFrame(
+            {"open": [100.0] * 40, "high": [101.0] * 18 + [106.0] * 2 + [101.0] * 20,
+             "low": [99.0] * 20 + [98.0] * 20, "close": [100.0] * 40},
+            index=pd.date_range("2026-09-01", periods=40, freq="B"))
+        p3 = os.path.join(tempfile.mkdtemp(), "y.json")
+        s3 = {"symbol": "Y", "action": "BUY", "direction": "LONG", "trade_style": "hybrid",
+              "plan": {"entry": 100.0, "stop": 95.0, "target": 130.0, "t1": 105.0, "t1_frac": 0.5}}
+        tracker.run([s3], CONFIG, True, "2026-09-01", path=p3)
+        tracker.run([], CONFIG, True, "2027-01-15", path=p3)
+        t3 = json.load(open(p3))[0]
+        _ok("hybrid: half at 1R then back to entry = small win", t3["status"] == "win" and abs(t3["return_pct"] - 2.5) < 0.01)
     finally:
         tracker.get_bars = orig
 
