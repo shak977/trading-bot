@@ -1183,7 +1183,27 @@ def test_market_turn():
     _ok("market-turn: no look-ahead", int(cut["level"].iloc[-1]) == int(w.loc[idx[t], "level"]))
 
 
+def test_runner_alerts():
+    """Always-on runner: the right alert for each price event, each fired once, none when price is
+    away from its levels, and WATCH signals / closed trades ignored."""
+    import runner as R
+    snap = {"signals": [{"symbol": "AAA", "action": "BUY", "direction": "LONG",
+                         "plan": {"entry": 100, "stop": 95, "target": 120, "t1": 105, "style": "hybrid"}},
+                        {"symbol": "WWW", "action": "WATCH LONG", "plan": {"entry": 10, "stop": 9}}]}
+    track = [{"id": "O:1", "symbol": "OPN", "direction": "LONG", "status": "open", "entry": 200, "stop": 190,
+              "target": 230, "t1": 210, "style": "hybrid"},
+             {"id": "X", "symbol": "OLD", "direction": "LONG", "status": "win"}]
+    items = R.build_watch(snap, track, [])
+    _ok("runner watches BUYs + open trades only", sorted(i["symbol"] for i in items) == ["AAA", "OPN"])
+    a = R.check(items, {"AAA": 99.6, "OPN": 211}, {}, "2026-12-07")
+    keys = [k for k, _, _ in a]
+    _ok("runner: entry + first-target alerts fire", keys == ["entry:AAA:2026-12-07", "t1:O:1"])
+    _ok("runner: no repeat once sent", R.check(items, {"AAA": 99.6, "OPN": 211}, {k: 1 for k in keys}, "2026-12-07") == [])
+    _ok("runner: quiet when price is away from levels", R.check(items, {"AAA": 103, "OPN": 205}, {}, "2026-12-07") == [])
+
+
 def main():
+    test_runner_alerts()
     test_market_turn()
     test_swing_scanner()
     test_quick_style()

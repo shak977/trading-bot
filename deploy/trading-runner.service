@@ -1,0 +1,19 @@
+[Unit]
+Description=Trading bot always-on runner (live prices -> instant alerts; never places orders)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=trader
+WorkingDirectory=/home/trader/trading-bot
+EnvironmentFile=/home/trader/trading-bot/.env
+ExecStart=/home/trader/trading-bot/.venv/bin/python runner.py
+# Restart on crash AND after a clean exit (the runner exits on purpose after pulling new code)
+Restart=always
+RestartSec=10
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
