@@ -1,21 +1,39 @@
 {
- "generated": "2026-12-04 11:09 GMT",
+ "generated": "2026-12-04 19:35 GMT",
  "counts": {
-  "CRITICAL": 0,
+  "CRITICAL": 3,
   "WARN": 3,
   "INFO": 9
  },
  "findings": [
   {
+   "severity": "CRITICAL",
+   "code": "ENGINE_STALLED",
+   "message": "No new trade has been recorded for 94 days (last: 2026-09-01). Something is blocking every BUY. Blocked would-be BUYs tracked in the shadow book since then: 0.",
+   "evidence": "check the timing gate / recent-results brake / regime block on the dashboard"
+  },
+  {
+   "severity": "CRITICAL",
+   "code": "RESULTS_COLLAPSE",
+   "message": "The last 30 closed trades won 7% vs 45% long-run (2026-09-15 \u2192 2026-10-01).",
+   "evidence": "the recent-results brake should be holding new buys until this recovers"
+  },
+  {
+   "severity": "CRITICAL",
+   "code": "LIVE_PICKS_FAILING",
+   "message": "Live BUY picks: 40 closed, 8% win, -3.48% avg \u2014 the model's own backtest promises ~69%.",
+   "evidence": "the model was trained on one market phase; treat its scores with suspicion until live results recover"
+  },
+  {
    "severity": "WARN",
    "code": "ANTI_PREDICTIVE_GATE",
    "message": "\"Retail buzz?\" is anti-predictive (-13pt win delta, n=226) but still appears in decision logic \u2014 verify it isn't gating trades.",
-   "evidence": "scanner.py:1095"
+   "evidence": "scanner.py:1125"
   },
   {
    "severity": "WARN",
    "code": "STRATEGY_NEGATIVE",
-   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-0.57%, n=142) under the live exit model \u2014 consider retiring it.",
+   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-0.52%, n=143) under the live exit model \u2014 consider retiring it.",
    "evidence": ""
   },
   {
@@ -58,13 +76,13 @@
    "severity": "INFO",
    "code": "CONVICTION_FALLBACK_OK",
    "message": "Conviction referenced only as a pre-model fallback (guarded by a P(win) check) \u2014 acceptable.",
-   "evidence": "dashboard.py:1301"
+   "evidence": "dashboard.py:1337"
   },
   {
    "severity": "INFO",
    "code": "UNUSED_CAPABILITY",
-   "message": "13 of 71 installed skills are wired into the engine. 22 unused ones look trading-relevant \u2014 tested capability going spare.",
-   "evidence": "breadth-chart-analyst, dividend-growth-pullback-screener, downtrend-duration-analyzer, earnings-trade-analyzer, edge-concept-synthesizer, finviz-screener, institutional-flow-tracker, kanchi-dividend-review-monitor, macro-regime-detector, market-breadth-analyzer, market-top-detector, pair-trade-screener, pead-screener, position-sizer"
+   "message": "14 of 71 installed skills are wired into the engine. 21 unused ones look trading-relevant \u2014 tested capability going spare.",
+   "evidence": "breadth-chart-analyst, dividend-growth-pullback-screener, downtrend-duration-analyzer, earnings-trade-analyzer, edge-concept-synthesizer, finviz-screener, institutional-flow-tracker, kanchi-dividend-review-monitor, macro-regime-detector, market-breadth-analyzer, market-top-detector, pair-trade-screener, pead-screener, scenario-analyzer"
   },
   {
    "severity": "INFO",
