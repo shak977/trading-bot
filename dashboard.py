@@ -487,6 +487,20 @@ def build_snapshot() -> dict:
                         0, f"{_svg('octagon',13)} Too jumpy — daily swings are large. Shown as Watch, not a fresh "
                            "entry: calm, low-volatility names have won far more (60% vs 15%).")
 
+    # Momentum gate (Dec 2026): "Momentum building?" passing longs won 48% vs 37% (n=1,004). Demote a
+    # fresh BUY whose momentum isn't building — part of the calm + momentum + close-target setup that
+    # won 77-78% in Jun/Jul.
+    if getattr(CONFIG, "momentum_gate_enabled", True):
+        for r in shown:
+            if r.get("action") == "BUY":
+                _cks = {c.get("label"): c.get("status") for c in ((r.get("conviction") or {}).get("checks") or [])}
+                if _cks.get("Momentum building?") == "fail":
+                    r["action"] = "WATCH LONG"
+                    r["momentum_gated"] = True
+                    r.setdefault("reasons", []).insert(
+                        0, f"{_svg('octagon',13)} Momentum isn't building yet. Shown as Watch: setups with "
+                           "building momentum have won clearly more often (48% vs 37%).")
+
     # Dashboard control panel (dashboard_controls.json, written by the Control tab's "Apply to engine"
     # export). Lets you tune settings + accept/reject from the browser; the engine respects them next build.
     _ctrl = _load_json_safe("dashboard_controls.json") or {}
@@ -1024,8 +1038,11 @@ def build_snapshot() -> dict:
                     _rows += _trk._load(_pth)
                 except Exception:  # noqa: BLE001
                     pass
+            _cut = (datetime.now(timezone.utc) - __import__("datetime").timedelta(
+                days=int(getattr(CONFIG, "perf_brake_max_age_days", 45)))).strftime("%Y-%m-%d")
             _done = sorted([t for t in _rows if (t.get("direction") or "LONG") == "LONG"
-                            and t.get("status") in ("win", "loss") and t.get("exit_date")],
+                            and t.get("status") in ("win", "loss") and t.get("exit_date")
+                            and t["exit_date"] >= _cut],
                            key=lambda t: t["exit_date"])
             _bn = int(getattr(CONFIG, "perf_brake_n", 30))
             _bx = float(getattr(CONFIG, "perf_brake_winrate", 40.0))
@@ -1050,7 +1067,11 @@ def build_snapshot() -> dict:
     # Timing gate (O'Neil): in a confirmed correction the tape is in institutional distribution, so
     # demote fresh BUYs to the WATCH tier — same teeth as the Risk-off regime block, but driven by
     # the FTD/distribution engine. Runs before ranking so blocked names can't top the board.
-    if timing_posture and getattr(CONFIG, "timing_gate_enabled", True) and timing_posture.get("state") == "correction":
+    # In "reduce" mode the correction no longer blocks everything here: the top-N by model P(win) are
+    # kept (applied after the meta-label ranking below) and traded quick-style.
+    _timing_corr = bool(timing_posture and getattr(CONFIG, "timing_gate_enabled", True)
+                        and timing_posture.get("state") == "correction")
+    if _timing_corr and getattr(CONFIG, "timing_gate_mode", "reduce") == "block":
         for r in shown:
             if r.get("action") == "BUY":
                 r["action"] = "WATCH LONG"
@@ -1273,6 +1294,25 @@ def build_snapshot() -> dict:
         except Exception:  # noqa: BLE001
             pass
 
+    # Timing gate, "reduce" mode: in a correction keep only the top-N fresh BUYs by model P(win) (now
+    # ranked, since the meta-label has run). The rest are demoted with timing_blocked so the shadow
+    # book still grades them. Sep–Nov backfill: blocked names traded quick-style won ~58%.
+    if _timing_corr and getattr(CONFIG, "timing_gate_mode", "reduce") == "reduce":
+        _keep = int(getattr(CONFIG, "timing_reduce_max", 3))
+        _fb = sorted([r for r in shown if r.get("action") == "BUY"],
+                     key=lambda r: -(r.get("p_win") or 0))
+        for r in _fb[:_keep]:
+            r["timing_reduced"] = True
+            r.setdefault("reasons", []).insert(
+                0, f"{_svg('warn',13)} Market is in a correction — only the top {_keep} setups are taken, as "
+                   "quick trades (take profit at the first target). Size is halved by the timing posture.")
+        for r in _fb[_keep:]:
+            r["action"] = "WATCH LONG"
+            r["timing_blocked"] = True
+            r.setdefault("reasons", []).insert(
+                0, f"{_svg('octagon',13)} Market is in a correction — beyond today's top {_keep}, so shown as "
+                   "Watch. Still tracked in the background.")
+
     # Regime-specific weighting: in a defensive / high-volatility regime, RAISE the conviction bar
     # a fresh entry must clear — so the bot makes fewer, higher-quality trades when the backdrop is
     # hostile. With-tape setups below the regime threshold are demoted to the Watch tier.
@@ -1398,6 +1438,31 @@ def build_snapshot() -> dict:
             }
     except Exception:  # noqa: BLE001
         benchmark = None
+
+    # QUICK-TRADE STYLE (Dec 2026, default): rewrite each long plan to a fixed 1:1 target — same stop
+    # the engine chose, target the same distance above entry, no trailing, no partial, ~20-day limit.
+    # Evidence in config.py (close targets won 56% vs 25% live; quick bracket won 58% in the Sep–Nov
+    # backfill while holding lost 2.8%). Applied before logging so the tracker grades it that way.
+    if getattr(CONFIG, "trade_style", "quick") == "quick":
+        _qr = float(getattr(CONFIG, "quick_target_r", 1.0))
+        _qh = int(getattr(CONFIG, "quick_max_hold_days", 28))
+        for r in shown:
+            if (r.get("direction") or "LONG") != "LONG":
+                continue
+            _p = r.get("plan") or {}
+            _e, _s = _p.get("entry"), _p.get("stop")
+            if not (isinstance(_e, (int, float)) and isinstance(_s, (int, float)) and _e > _s > 0):
+                continue
+            _tq = round(_e + _qr * (_e - _s), 2)
+            _p.update({
+                "swing_target": _p.get("target"), "target": _tq,
+                "target_pct": round((_tq / _e - 1) * 100, 1), "rr": round(_qr, 2),
+                "target_basis": f"quick trade — take profit at {_qr:g}× the risk; exit within ~20 trading days",
+                "t1": None, "t1_frac": None, "style": "quick",
+            })
+            r["plan"] = _p
+            r["trade_style"] = "quick"
+            r["max_hold_days"] = _qh
 
     # Track record: log new BUYs and grade past calls against real prices.
     import tracker
@@ -6955,7 +7020,7 @@ def render_html(snap: dict) -> str:
     {showcase_html}
     {bento_home_html}
     <div id="exposureBanner"></div>
-    <div class="strat-badge"><span class="k">Strategy type</span><span class="v">Swing · long-only, meta-label filtered · partial at 2R, then trail the winner</span></div>
+    <div class="strat-badge"><span class="k">Strategy type</span><span class="v">{('Quick swing · long-only, meta-label filtered · take profit at 1:1, out within ~20 days' if getattr(CONFIG, 'trade_style', 'quick') == 'quick' else 'Swing · long-only, meta-label filtered · partial at 2R, then trail the winner')}</span></div>
     <div id="concWarn"></div>
     <div class="sec-eyebrow">Live social</div>
     <div class="sec-head"><span class="sh-ico">{_svg('sparkle',15)}</span><h2>Grok · X pulse</h2><span class="sh-sub">real-time X + news read on the top names</span></div>

@@ -172,6 +172,31 @@ class Config:
     perf_brake_enabled: bool = field(default_factory=lambda: _as_bool(os.getenv("PERF_BRAKE"), True))
     perf_brake_n: int = 30
     perf_brake_winrate: float = 40.0
+    # Only count trades that closed recently — results from two months ago shouldn't stop today's
+    # trading after a gap (the window would otherwise stay frozen on the Aug–Sep losses).
+    perf_brake_max_age_days: int = 45
+
+    # --- QUICK-TRADE STYLE (Dec 2026) — the default. Evidence:
+    #   · Live record (1,019 longs): target distance drove win rate — R:R < 1.2 won 56% (+0.18%/trade)
+    #     vs 25% (-0.04%) for R:R >= 2.2. Close targets won MORE often AND paid at least as well.
+    #   · Sep–Nov backfill on real prices (366 blocked names): a 1:1 bracket, 20-day limit, won 57.7%
+    #     (+0.72%/trade) while simply holding 20 days LOST 2.8% — in a weak market, take profits fast.
+    # So: target = entry + quick_target_r × risk (1:1), no trailing, no partial, exit by ~20 trading
+    # days. "swing" restores the Aug 2026 let-it-run model (trail + partial at 2R, 60-day hold). ---
+    trade_style: str = field(default_factory=lambda: os.getenv("TRADE_STYLE", "quick"))
+    quick_target_r: float = 1.0
+    quick_max_hold_days: int = 28            # calendar days ≈ 20 trading days
+
+    # --- Momentum gate (Dec 2026): "Momentum building?" passing longs won 48.4% vs 36.6% (n=1,004,
+    # significant). Within calm + close-target setups the combo won 77-78% in Jun/Jul. Raises win rate;
+    # expectancy roughly unchanged on its own. ---
+    momentum_gate_enabled: bool = field(default_factory=lambda: _as_bool(os.getenv("MOMENTUM_GATE"), True))
+
+    # --- Timing gate mode (Dec 2026). "block" = the old behaviour (no buys in a correction — held
+    # every BUY for 3 months). "reduce" = in a correction keep only the top-N BUYs by model P(win),
+    # quick-style; the backfill showed blocked names traded quick still won ~58%. ---
+    timing_gate_mode: str = field(default_factory=lambda: os.getenv("TIMING_GATE_MODE", "reduce"))
+    timing_reduce_max: int = 3
 
     # --- Real-time ORB executor (always-on runner; PAPER only by default, DISABLED by default) ---
     live_executor_enabled: bool = field(default_factory=lambda: _as_bool(os.getenv("LIVE_EXECUTOR_ENABLED"), False))

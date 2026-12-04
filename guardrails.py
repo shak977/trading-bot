@@ -681,7 +681,14 @@ if __name__ == "__main__":
                 ok = notify.send_system_alert(f"🚨 Trading engine: {len(crit)} critical problem(s)", body)
             except Exception:  # noqa: BLE001
                 ok = False
-            print(f"[alert] critical={codes} delivered={ok}")
+            try:
+                diag = dict(getattr(notify, "LAST_SYSTEM_ALERT", {}) or {})
+            except Exception:  # noqa: BLE001
+                diag = {}
+            print(f"[alert] critical={codes} delivered={ok} diag={diag}")
+            res["alert"] = {"date": today, "any_delivered": ok, **diag}
+            if "--json" in sys.argv:
+                json.dump(res, open(REPORT_PATH, "w"), indent=1)
             if ok:
                 json.dump({"date": today, "codes": codes}, open(state_p, "w"))
             else:

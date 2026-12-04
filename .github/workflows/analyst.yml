@@ -62,6 +62,13 @@ jobs:
       - name: Retrain meta-label model (walk-forward AUC vs conviction baseline)
         continue-on-error: true
         run: python meta_label.py --json | tee -a analyst_out.txt
+      - name: Exit study (same entries, swing vs quick exits, good vs weak market)
+        continue-on-error: true
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+        run: python strategy_backtest.py --exit-grid | tee -a analyst_out.txt
+
       - name: Backfill the Sep–Dec blind spot (what the blocked names actually did)
         continue-on-error: true
         env:
@@ -103,7 +110,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           # add each file only if it exists — one missing file used to abort the whole commit
-          for f in analyst_report.json analyst_history.json analyst_memory.json benchmark.json benchmark_history.json timing_study.json setups_study.json system_diagnostic.json meta_model.json meta_history.json strategy_study.json guardrails_report.json remediation_log.json remediation_queue.json guardrails_alerted.json blocked_backfill.json; do
+          for f in analyst_report.json analyst_history.json analyst_memory.json benchmark.json benchmark_history.json timing_study.json setups_study.json system_diagnostic.json meta_model.json meta_history.json strategy_study.json guardrails_report.json remediation_log.json remediation_queue.json guardrails_alerted.json blocked_backfill.json exit_study.json; do
             [ -f "$f" ] && git add "$f"
           done
           git diff --staged --quiet && exit 0

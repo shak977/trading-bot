@@ -298,14 +298,36 @@ def send_system_alert(title: str, body: str) -> bool:
     """Push a SYSTEM-health alert (not a trade signal) to every configured channel. Used by the
     guardrails sweep when it finds a CRITICAL problem — e.g. the engine has stopped trading or its
     results have collapsed. Returns True if any channel delivered. Never raises."""
+    global LAST_SYSTEM_ALERT
+    LAST_SYSTEM_ALERT = {}
     try:
         ch = _channels()
+        # Which channels this job can see, and whether each delivered — names only, never secrets.
+        # Saved into the guardrails report so a silent alert failure is diagnosable without logs.
+        diag = {"webhook": bool(ch["webhook"]), "ntfy": bool(ch["ntfy"]), "email": bool(ch["email_to"]),
+                "telegram": bool(ch["tg_token"] and ch["tg_chat"]),
+                "telegram_token_only": bool(ch["tg_token"] and not ch["tg_chat"])}
+        LAST_SYSTEM_ALERT = {"configured": diag, "delivered": {}}
         if not _any(ch):
             return False
-        site = os.getenv("SITE_URL", "").strip()
-        return _deliver(ch, title, body + (f"\n\n{site}" if site else ""))
-    except Exception:  # noqa: BLE001
+        text = body + ("\n\n" + os.getenv("SITE_URL", "").strip() if os.getenv("SITE_URL", "").strip() else "")
+        res = {}
+        if ch["webhook"]:
+            res["webhook"] = _post_webhook(ch["webhook"], title, text)
+        if ch["ntfy"]:
+            res["ntfy"] = _post_ntfy(ch["ntfy"], title, text)
+        if ch["email_to"]:
+            res["email"] = _send_email(ch["email_to"], title, text)
+        if ch["tg_token"] and ch["tg_chat"]:
+            res["telegram"] = _post_telegram(ch["tg_token"], ch["tg_chat"], title, text)
+        LAST_SYSTEM_ALERT["delivered"] = res
+        return any(res.values())
+    except Exception as e:  # noqa: BLE001
+        LAST_SYSTEM_ALERT["error"] = type(e).__name__
         return False
+
+
+LAST_SYSTEM_ALERT: dict = {}
 
 
 def send_test() -> bool:

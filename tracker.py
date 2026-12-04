@@ -100,6 +100,9 @@ def run(signals: list[dict], cfg: Config, live: bool, today: str, *,
                 "liquidity_tier": (s.get("liquidity") or {}).get("tier"),
                 # shadow book only: which market-level brake stopped this would-be BUY
                 "blocked_by": s.get("blocked_by"),
+                # exit style: "quick" = fixed 1:1 target, no trail/partial, short hold; else swing model
+                "style": s.get("trade_style") or (s.get("plan") or {}).get("style"),
+                "max_hold": s.get("max_hold_days"),
                 "status": "open",
             }
             by_id[tid] = t
@@ -141,7 +144,8 @@ def run(signals: list[dict], cfg: Config, live: bool, today: str, *,
             # --- Swing trailing stop: once the trade is up ~1R, the stop follows the best price reached
             # (never loosening) so winners can run. Hitting the base target TIGHTENS the trail instead of
             # exiting — that's what lets a +30% trade actually become +30% rather than being cut short.
-            _trail_on = bool(getattr(cfg, "swing_trail_enabled", True))
+            # Quick-style trades exit AT the target — no trailing (that's the whole point of them).
+            _trail_on = bool(getattr(cfg, "swing_trail_enabled", True)) and t.get("style") != "quick"
             _risk = abs(t["entry"] - t["stop"]) or None
             _atr_v = None
             if _trail_on and _risk:
@@ -212,10 +216,15 @@ def run(signals: list[dict], cfg: Config, live: bool, today: str, *,
                             t.update(status="win", exit=t["target"], exit_date=str(ts.date()))
                             break
             if t["status"] == "open" and len(after):
+                _lim = int(t.get("max_hold") or hold_days)
                 held = (after.index[-1] - cutoff).days
-                if held >= hold_days:
-                    t.update(status="expired", exit=round(float(after["close"].iloc[-1]), 2),
-                             exit_date=str(after.index[-1].date()))
+                if held >= _lim:
+                    # Exit on the bar where the limit was actually reached — not at whatever the latest
+                    # close is when the tracker next happens to run (gaps used to stretch the hold).
+                    _hit = after[(after.index - cutoff).days >= _lim]
+                    _xb = _hit.index[0] if len(_hit) else after.index[-1]
+                    t.update(status="expired", exit=round(float(after.loc[_xb, "close"]), 2),
+                             exit_date=str(_xb.date()))
             if t["status"] != "open" and "exit" in t:
                 # Long profits when price rises; short profits when it falls.
                 gain = (t["entry"] - t["exit"]) if is_short else (t["exit"] - t["entry"])

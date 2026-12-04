@@ -1091,7 +1091,41 @@ def test_performance_metrics():
     _ok("empty perf yields no panel", dashboard._performance_html(None) == "")
 
 
+def test_quick_style():
+    """Quick-trade style (Dec 2026): exits AT the 1:1 target (no trailing), and a stalled trade
+    expires on the bar the hold limit is reached — not at whatever price the next run sees."""
+    import json, os, tempfile
+    import pandas as pd
+    import tracker
+    from config import CONFIG
+    orig = tracker.get_bars
+    try:
+        idx = pd.date_range("2026-11-02", periods=40, freq="B")
+        tracker.get_bars = lambda sym, cfg: pd.DataFrame(
+            {"open": [100.0] * 40, "high": [101.0] * 20 + [112.0] * 20, "low": [99.0] * 40,
+             "close": [100.5] * 20 + [111.0] * 20}, index=idx)
+        p = os.path.join(tempfile.mkdtemp(), "q.json")
+        s = {"symbol": "Q", "action": "BUY", "direction": "LONG", "trade_style": "quick", "max_hold_days": 60,
+             "plan": {"entry": 100.0, "stop": 95.0, "target": 105.0, "rr": 1.0, "t1": None}}
+        tracker.run([s], CONFIG, True, "2026-11-02", path=p)
+        tracker.run([], CONFIG, True, "2027-01-15", path=p)
+        t = json.load(open(p))[0]
+        _ok("quick trade exits at its 1:1 target (no trailing)", t["status"] == "win" and t["exit"] == 105.0)
+        tracker.get_bars = lambda sym, cfg: pd.DataFrame(
+            {"open": [100.0] * 60, "high": [101.0] * 60, "low": [99.0] * 60, "close": [100.2] * 60},
+            index=pd.date_range("2026-10-01", periods=60, freq="B"))
+        p2 = os.path.join(tempfile.mkdtemp(), "h.json")
+        s2 = dict(s, symbol="H", max_hold_days=28)
+        tracker.run([s2], CONFIG, True, "2026-10-01", path=p2)
+        tracker.run([], CONFIG, True, "2027-01-15", path=p2)
+        t2 = json.load(open(p2))[0]
+        _ok("stalled quick trade expires on the limit day", t2["status"] == "expired" and t2["days_held"] == 28)
+    finally:
+        tracker.get_bars = orig
+
+
 def main():
+    test_quick_style()
     test_tradingview()
     test_audit_direction_aware()
     test_sanitize_bars()

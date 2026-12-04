@@ -278,6 +278,120 @@ def _now() -> str:
     return datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M GMT")
 
 
+def simulate_quick(df, entries, cfg, *, target_r: float = 1.0, hold_bars: int = 20) -> list[dict]:
+    """QUICK-TRADE exit: ATR stop, fixed target at `target_r` × risk, out after `hold_bars` bars.
+    No trailing, no partial. Stop is checked first on a bar that touches both (conservative)."""
+    import indicators as ind
+    c, hi_s, lo_s = df["close"], df["high"], df["low"]
+    atr_s = ind.atr(df, getattr(cfg, "atr_period", 14))
+    stop_mult = getattr(cfg, "atr_stop_mult", 2.0)
+    out, n = [], len(df)
+    for i in np.flatnonzero(np.asarray(entries)):
+        i = int(i)
+        if i + 2 >= n:
+            continue
+        a = atr_s.iloc[i]
+        if np.isnan(a) or a <= 0:
+            continue
+        entry = float(c.iloc[i])
+        stop = entry - stop_mult * float(a)
+        target = entry + target_r * (entry - stop)
+        exit_px, bars = None, 0
+        for j in range(i + 1, min(n, i + 1 + hold_bars)):
+            bars = j - i
+            if float(lo_s.iloc[j]) <= stop:
+                exit_px = stop
+                break
+            if float(hi_s.iloc[j]) >= target:
+                exit_px = target
+                break
+        if exit_px is None:
+            exit_px = float(c.iloc[min(n - 1, i + hold_bars)])
+        out.append({"ret": (exit_px - entry) / entry * 100, "bars": bars, "t1": False,
+                    "i": i, "date": str(df.index[i].date())})
+    return out
+
+
+EXIT_PROFILES = {
+    "swing (Aug 2026: trail + partial at 2R)": None,
+    "quick 0.75R, 20 days": (0.75, 20),
+    "quick 1.0R, 20 days (live default)": (1.0, 20),
+    "quick 1.0R, 10 days": (1.0, 10),
+    "quick 1.5R, 20 days": (1.5, 20),
+}
+
+
+def exit_grid(cfg, path: str | None = "exit_study.json", quick: bool = False) -> dict:
+    """Same entries, different EXITS — on real prices, split by whether the MARKET (SPY above its
+    50-day average) was healthy at entry. Answers: which exit style gives the best win rate while
+    still making money, in good markets AND weak ones?"""
+    import scanner
+    import strategies as S
+    import indicators as ind
+    from data import get_bars
+
+    syms = (scanner.CORE_WATCHLIST[:12] if quick
+            else list(dict.fromkeys(scanner.CORE_WATCHLIST + scanner.WIDE_POOL))[:60])
+    try:
+        spy = get_bars("SPY", cfg)
+        spy_up = (spy["close"] > ind.sma(spy["close"], 50))
+        spy_up.index = spy_up.index.normalize() if getattr(spy_up.index, "tz", None) is None \
+            else spy_up.index.tz_localize(None).normalize()
+    except Exception:  # noqa: BLE001
+        spy_up = None
+    pools = {p: {"all": [], "market_up": [], "market_weak": []} for p in EXIT_PROFILES}
+    n_sym = 0
+    for s in syms:
+        try:
+            df = get_bars(s, cfg)
+        except Exception:  # noqa: BLE001
+            continue
+        if df is None or len(df) < 260:
+            continue
+        n_sym += 1
+        idx = df.index.tz_localize(None).normalize() if getattr(df.index, "tz", None) is not None \
+            else df.index.normalize()
+        for key, (_l, fn, _k, _b) in S.STRATEGIES.items():
+            try:
+                ent = _entries_from_positions(fn(df, cfg))
+            except Exception:  # noqa: BLE001
+                continue
+            if not ent.any():
+                continue
+            for prof, spec in EXIT_PROFILES.items():
+                tr = (simulate(df, ent, cfg) if spec is None
+                      else simulate_quick(df, ent, cfg, target_r=spec[0], hold_bars=spec[1]))
+                pools[prof]["all"] += tr
+                if spy_up is not None:
+                    for t in tr:
+                        v = spy_up.get(idx[t["i"]])
+                        if v is None or v != v:
+                            continue
+                        pools[prof]["market_up" if bool(v) else "market_weak"].append(t)
+    out = {"generated": _now(), "n_symbols": n_sym,
+           "profiles": {p: {k: stats(v) for k, v in d.items()} for p, d in pools.items()}}
+    # pick: highest win rate among profiles that make money in BOTH market states
+    ok = [(p, d) for p, d in out["profiles"].items()
+          if (d["market_up"].get("expectancy") or -1) > 0 and (d["market_weak"].get("expectancy") or -1) > 0]
+    out["best"] = max(ok, key=lambda pd_: pd_[1]["all"].get("win_rate") or 0)[0] if ok else None
+    if path:
+        json.dump(out, open(path, "w"), indent=1)
+    return out
+
+
+def exit_report(out: dict) -> str:
+    L = [f"EXIT STUDY — same entries, different exits · {out.get('n_symbols')} symbols, real prices", "=" * 104,
+         f"{'exit style':40} {'ALL win%':>9} {'exp%':>7} | {'MKT UP win%':>11} {'exp%':>7} | {'MKT WEAK win%':>13} {'exp%':>7}"]
+    for p, d in out["profiles"].items():
+        a, u, w = d["all"], d["market_up"], d["market_weak"]
+        f = lambda s, k: (f"{s[k]:.1f}" if k == "win_rate" else f"{s[k]:+.2f}") if s.get("n") else "—"
+        L.append(f"{p:40} {f(a,'win_rate'):>9} {f(a,'expectancy'):>7} | {f(u,'win_rate'):>11} {f(u,'expectancy'):>7} | "
+                 f"{f(w,'win_rate'):>13} {f(w,'expectancy'):>7}   (n={a.get('n',0)})")
+    L += ["", f"BEST (highest win rate that still makes money in good AND weak markets): {out.get('best') or 'none qualifies'}",
+          "Market state = SPY above/below its 50-day average at entry. Costs/slippage not modelled."]
+    return "\n".join(L)
+
+
 def compare_universes(cfg, quick: bool = False) -> str:
     """Run the same strategies over the MEGA-CAP book vs the mid/small-cap GROWTH pool and compare.
 
@@ -338,6 +452,9 @@ if __name__ == "__main__":
     quick = "--quick" in sys.argv
     if "--compare-universes" in sys.argv:
         print(compare_universes(CONFIG, quick=quick))
+        sys.exit(0)
+    if "--exit-grid" in sys.argv:
+        print(exit_report(exit_grid(CONFIG, quick=quick)))
         sys.exit(0)
     out = study(CONFIG, path=(STUDY_PATH if "--json" in sys.argv else None), quick=quick)
     if out:
