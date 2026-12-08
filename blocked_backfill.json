@@ -1,21 +1,21 @@
 {
  "overall": {
-  "n": 466,
-  "n_closed": 421,
-  "win_rate": 56.1,
-  "avg_bracket_ret": 0.57,
-  "avg_ret10": -0.29,
-  "avg_ret20": -2.82,
-  "spy_avg_ret10": -0.79
+  "n": 470,
+  "n_closed": 425,
+  "win_rate": 56.5,
+  "avg_bracket_ret": 0.61,
+  "avg_ret10": -0.25,
+  "avg_ret20": -2.69,
+  "spy_avg_ret10": -0.74
  },
  "score_80_plus": {
-  "n": 158,
-  "n_closed": 141,
-  "win_rate": 64.5,
-  "avg_bracket_ret": 1.64,
-  "avg_ret10": 0.72,
+  "n": 159,
+  "n_closed": 143,
+  "win_rate": 64.3,
+  "avg_bracket_ret": 1.57,
+  "avg_ret10": 0.65,
   "avg_ret20": -2.95,
-  "spy_avg_ret10": -0.97
+  "spy_avg_ret10": -0.91
  },
  "by_month": {
   "2026-09": {
@@ -37,26 +37,26 @@
    "spy_avg_ret10": -1.03
   },
   "2026-11": {
-   "n": 106,
-   "n_closed": 82,
-   "win_rate": 46.3,
-   "avg_bracket_ret": -0.78,
-   "avg_ret10": -1.1,
-   "avg_ret20": -1.94,
-   "spy_avg_ret10": -2.45
+   "n": 105,
+   "n_closed": 83,
+   "win_rate": 47.0,
+   "avg_bracket_ret": -0.77,
+   "avg_ret10": -0.86,
+   "avg_ret20": -0.56,
+   "spy_avg_ret10": -2.13
   },
   "2026-12": {
-   "n": 24,
-   "n_closed": 3,
+   "n": 29,
+   "n_closed": 6,
    "win_rate": 100.0,
-   "avg_bracket_ret": 4.59,
+   "avg_bracket_ret": 5.44,
    "avg_ret10": null,
    "avg_ret20": null,
    "spy_avg_ret10": null
   }
  },
  "n_candidates": 477,
- "n_priced": 466,
+ "n_priced": 470,
  "rows": [
   {
    "date": "2026-09-02",
@@ -4739,19 +4739,6 @@
   },
   {
    "date": "2026-11-05",
-   "symbol": "JLHL",
-   "score": 78,
-   "entry_date": "2026-11-05",
-   "entry": 7.45,
-   "ret10": -34.16,
-   "ret20": -20.6,
-   "bracket": "loss",
-   "bracket_ret": -7.23,
-   "spy_ret10": -4.6,
-   "spy_ret20": -3.46
-  },
-  {
-   "date": "2026-11-05",
    "symbol": "JPM",
    "score": 89,
    "entry_date": "2026-11-05",
@@ -4822,10 +4809,11 @@
    "entry_date": "2026-11-06",
    "entry": 12.88,
    "ret10": 3.53,
+   "ret20": 0.74,
    "bracket": "win",
    "bracket_ret": 10.55,
    "spy_ret10": -2.59,
-   "spy_ret20": null
+   "spy_ret20": -0.91
   },
   {
    "date": "2026-11-06",
@@ -4834,10 +4822,11 @@
    "entry_date": "2026-11-06",
    "entry": 443.76,
    "ret10": 10.29,
+   "ret20": 1.56,
    "bracket": "win",
    "bracket_ret": 16.1,
    "spy_ret10": -2.59,
-   "spy_ret20": null
+   "spy_ret20": -0.91
   },
   {
    "date": "2026-11-06",
@@ -4846,10 +4835,11 @@
    "entry_date": "2026-11-06",
    "entry": 49.39,
    "ret10": -5.47,
+   "ret20": -6.72,
    "bracket": "loss",
    "bracket_ret": -4.55,
    "spy_ret10": -2.59,
-   "spy_ret20": null
+   "spy_ret20": -0.91
   },
   {
    "date": "2026-11-06",
@@ -4858,10 +4848,11 @@
    "entry_date": "2026-11-06",
    "entry": 7.84,
    "ret10": 9.56,
+   "ret20": 23.65,
    "bracket": "win",
    "bracket_ret": 8.37,
    "spy_ret10": -2.59,
-   "spy_ret20": null
+   "spy_ret20": -0.91
   },
   {
    "date": "2026-11-09",
@@ -4906,7 +4897,8 @@
    "entry_date": "2026-11-09",
    "entry": 696.18,
    "ret10": -3.74,
-   "bracket": "open",
+   "bracket": "win",
+   "bracket_ret": 1.86,
    "spy_ret10": -6.91,
    "spy_ret20": null
   },
@@ -5478,9 +5470,10 @@
    "score": 80,
    "entry_date": "2026-11-20",
    "entry": 310.16,
+   "ret10": 3.02,
    "bracket": "win",
    "bracket_ret": 3.86,
-   "spy_ret10": null,
+   "spy_ret10": 2.05,
    "spy_ret20": null
   },
   {
@@ -5489,8 +5482,9 @@
    "score": 88,
    "entry_date": "2026-11-20",
    "entry": 134.63,
+   "ret10": 2.65,
    "bracket": "open",
-   "spy_ret10": null,
+   "spy_ret10": 2.05,
    "spy_ret20": null
   },
   {
@@ -5499,9 +5493,10 @@
    "score": 69,
    "entry_date": "2026-11-20",
    "entry": 26.84,
+   "ret10": -6.11,
    "bracket": "loss",
    "bracket_ret": -7.14,
-   "spy_ret10": null,
+   "spy_ret10": 2.05,
    "spy_ret20": null
   },
   {
@@ -5510,8 +5505,9 @@
    "score": 78,
    "entry_date": "2026-11-20",
    "entry": 415.3,
+   "ret10": 1.85,
    "bracket": "open",
-   "spy_ret10": null,
+   "spy_ret10": 2.05,
    "spy_ret20": null
   },
   {
@@ -5520,9 +5516,10 @@
    "score": 79,
    "entry_date": "2026-11-20",
    "entry": 101.46,
+   "ret10": -7.28,
    "bracket": "loss",
    "bracket_ret": -4.94,
-   "spy_ret10": null,
+   "spy_ret10": 2.05,
    "spy_ret20": null
   },
   {
@@ -5531,9 +5528,10 @@
    "score": 83,
    "entry_date": "2026-11-20",
    "entry": 51.02,
+   "ret10": -12.34,
    "bracket": "loss",
    "bracket_ret": -14.81,
-   "spy_ret10": null,
+   "spy_ret10": 2.05,
    "spy_ret20": null
   },
   {
@@ -5679,7 +5677,8 @@
    "score": 86,
    "entry_date": "2026-11-30",
    "entry": 415.3,
-   "bracket": "open",
+   "bracket": "loss",
+   "bracket_ret": -9.62,
    "spy_ret10": null,
    "spy_ret20": null
   },
@@ -5689,7 +5688,8 @@
    "score": 73,
    "entry_date": "2026-12-02",
    "entry": 264.28,
-   "bracket": "open",
+   "bracket": "win",
+   "bracket_ret": 3.9,
    "spy_ret10": null,
    "spy_ret20": null
   },
@@ -5922,6 +5922,58 @@
    "score": 73,
    "entry_date": "2026-12-03",
    "entry": 446.31,
+   "bracket": "open",
+   "spy_ret10": null,
+   "spy_ret20": null
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "ACN",
+   "score": 78,
+   "entry_date": "2026-12-04",
+   "entry": 252.21,
+   "bracket": "open",
+   "spy_ret10": null,
+   "spy_ret20": null
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "DOCU",
+   "score": 80,
+   "entry_date": "2026-12-04",
+   "entry": 86.95,
+   "bracket": "open",
+   "spy_ret10": null,
+   "spy_ret20": null
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "S",
+   "score": 78,
+   "entry_date": "2026-12-04",
+   "entry": 29.79,
+   "bracket": "win",
+   "bracket_ret": 9.8,
+   "spy_ret10": null,
+   "spy_ret20": null
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "ULTA",
+   "score": 78,
+   "entry_date": "2026-12-04",
+   "entry": 651.81,
+   "bracket": "win",
+   "bracket_ret": 5.16,
+   "spy_ret10": null,
+   "spy_ret20": null
+  },
+  {
+   "date": "2026-12-04",
+   "symbol": "WEN",
+   "score": 54,
+   "entry_date": "2026-12-04",
+   "entry": 9.64,
    "bracket": "open",
    "spy_ret10": null,
    "spy_ret20": null

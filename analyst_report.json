@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-05 03:43 GMT",
+  "generated_at": "2026-12-08 07:48 GMT",
   "buckets": {
     "daily": {
       "label": "Daily / swing",
       "stats": {
-        "logged": 1262,
+        "logged": 1269,
         "resolved": 1257,
         "decided": 1165,
-        "open": 5,
+        "open": 12,
         "win_rate": 40.2,
         "by_regime": {
           "Risk-on": {
@@ -32,19 +32,19 @@
     "intraday": {
       "label": "Intraday",
       "stats": {
-        "logged": 14187,
-        "resolved": 14141,
-        "decided": 14010,
-        "open": 46,
-        "win_rate": 45.0,
+        "logged": 14218,
+        "resolved": 14178,
+        "decided": 14047,
+        "open": 40,
+        "win_rate": 45.1,
         "by_regime": {
           "Risk-on": {
             "n": 5416,
             "win_rate": 44.8
           },
           "Neutral": {
-            "n": 7753,
-            "win_rate": 44.5
+            "n": 7790,
+            "win_rate": 44.7
           },
           "Risk-off": {
             "n": 737,
@@ -52,8 +52,8 @@
           }
         },
         "streak": {
-          "kind": "loss",
-          "n": 1
+          "kind": "win",
+          "n": 2
         },
         "learned_weights": {}
       }
@@ -79,7 +79,7 @@
       "observation": "VCP (Minervini) edge vs baseline is -0.80% over 10d (448 fires, hit 46.7%).",
       "proposal": "'VCP (Minervini)' is lagging the market on walk-forward \u2014 consider retiring it or cutting its conviction weight; confirm against realized trades before removing.",
       "history": {
-        "times_raised": 23,
+        "times_raised": 24,
         "since": "2026-11-12",
         "after_n": 0,
         "status": "too soon \u2014 not enough trades have closed since it was flagged"
@@ -130,13 +130,13 @@
     {
       "severity": "info",
       "area": "Intraday: check 'Worth the risk?'",
-      "observation": "Win rate 36.2% when it passes vs 53.9% when it fails (edge -18pts) \u2014 it's not separating winners. Expected for a payoff check \u2014 it's judged on expectancy (size of wins), not hit rate.",
+      "observation": "Win rate 36.4% when it passes vs 53.9% when it fails (edge -18pts) \u2014 it's not separating winners. Expected for a payoff check \u2014 it's judged on expectancy (size of wins), not hit rate.",
       "proposal": "Leave 'Worth the risk?' as-is; the win-rate loop is held off it on purpose."
     },
     {
       "severity": "info",
       "area": "Intraday: check 'Reward:risk worth it?'",
-      "observation": "Win rate 36.2% when it passes vs 53.9% when it fails (edge -18pts) \u2014 it's not separating winners. Expected for a payoff check \u2014 it's judged on expectancy (size of wins), not hit rate.",
+      "observation": "Win rate 36.4% when it passes vs 53.9% when it fails (edge -18pts) \u2014 it's not separating winners. Expected for a payoff check \u2014 it's judged on expectancy (size of wins), not hit rate.",
       "proposal": "Leave 'Reward:risk worth it?' as-is; the win-rate loop is held off it on purpose."
     },
     {
@@ -157,8 +157,8 @@
     {
       "kind": "trend",
       "scope": "intraday",
-      "delta": 12.7,
-      "text": "intraday: last-7d win rate 56.5% vs prior 43.8% (+13pts) \u2014 improving."
+      "delta": 15.1,
+      "text": "intraday: last-7d win rate 60.0% vs prior 44.9% (+15pts) \u2014 improving."
     }
   ],
   "self_confidence": {

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05 03:46 GMT",
+ "generated": "2026-12-08 07:51 GMT",
  "counts": {
   "CRITICAL": 2,
   "WARN": 3,
@@ -27,7 +27,7 @@
   {
    "severity": "WARN",
    "code": "STRATEGY_NEGATIVE",
-   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-0.48%, n=143) under the live exit model \u2014 consider retiring it.",
+   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-0.29%, n=133) under the live exit model \u2014 consider retiring it.",
    "evidence": ""
   },
   {
@@ -90,5 +90,20 @@
    "message": "Autonomous pass: 192 decision fields discovered in source, 3 had enough history to audit, 66 unmeasurable.",
    "evidence": ""
   }
- ]
+ ],
+ "alert": {
+  "date": "2026-12-08",
+  "any_delivered": true,
+  "configured": {
+   "webhook": false,
+   "ntfy": true,
+   "email": false,
+   "telegram": true,
+   "telegram_token_only": false
+  },
+  "delivered": {
+   "ntfy": false,
+   "telegram": true
+  }
+ }
 }
