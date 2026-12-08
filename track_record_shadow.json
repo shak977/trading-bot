@@ -112,7 +112,8 @@
     "regime_score": 0.46,
     "liquidity_tier": "moderate",
     "blocked_by": "perf_braked",
-    "status": "open"
+    "status": "open",
+    "high_water": 378.09
   },
   {
     "id": "DOCU:2026-12-04",
@@ -247,7 +248,8 @@
     "regime_score": 0.46,
     "liquidity_tier": "moderate",
     "blocked_by": "perf_braked",
-    "status": "open"
+    "status": "open",
+    "high_water": 93.15
   },
   {
     "id": "CME:2026-12-04",
@@ -370,7 +372,8 @@
     "regime_score": 0.46,
     "liquidity_tier": "moderate",
     "blocked_by": "perf_braked",
-    "status": "open"
+    "status": "open",
+    "high_water": 324.23
   },
   {
     "id": "AAPL:2026-12-04",
@@ -493,7 +496,8 @@
     "regime_score": 0.46,
     "liquidity_tier": "very high",
     "blocked_by": "perf_braked",
-    "status": "open"
+    "status": "open",
+    "high_water": 352.1
   },
   {
     "id": "WEN:2026-12-04",
@@ -596,7 +600,8 @@
     "regime_score": 0.46,
     "liquidity_tier": "thin",
     "blocked_by": "perf_braked",
-    "status": "open"
+    "status": "open",
+    "high_water": 9.88
   },
   {
     "id": "ARGX:2026-12-04",
@@ -707,7 +712,8 @@
     "regime_score": 0.46,
     "liquidity_tier": "moderate",
     "blocked_by": "perf_braked",
-    "status": "open"
+    "status": "open",
+    "high_water": 1196.12
   },
   {
     "id": "NET:2026-12-04",
@@ -949,7 +955,8 @@
     "blocked_by": "timing_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "open",
+    "high_water": 96.54
   },
   {
     "id": "WM:2026-12-04",
@@ -1070,7 +1077,8 @@
     "blocked_by": "timing_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "open",
+    "high_water": 248.1
   },
   {
     "id": "NOC:2026-12-04",
@@ -1187,7 +1195,8 @@
     "blocked_by": "timing_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "open",
+    "high_water": 590.32
   },
   {
     "id": "CME:2026-12-07",
@@ -1555,6 +1564,373 @@
     "regime": "Neutral",
     "regime_score": 0.16,
     "liquidity_tier": "high",
+    "blocked_by": "timing_blocked",
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "CME:2026-12-08",
+    "symbol": "CME",
+    "name": "CME Group Inc. Class A Common Stock",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.814,
+    "alerted": false,
+    "advised_date": "2026-12-08",
+    "advised_ts": "2026-12-08",
+    "entry": 320.19,
+    "stop": 308.51,
+    "target": 324.24,
+    "rr": 0.35,
+    "t1": 331.87,
+    "t1_frac": 0.5,
+    "conviction": "Medium",
+    "conviction_pct": 73,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "With the market?",
+        "status": "warn"
+      },
+      {
+        "label": "Right setups for this tape?",
+        "status": "warn"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "fail"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "fail"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "pass"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "warn"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "pass"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "pass"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings clear?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "warn"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "warn"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "fail"
+      },
+      {
+        "label": "VCP base setup?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": "agree",
+    "regime": "Neutral",
+    "regime_score": 0.16,
+    "liquidity_tier": "moderate",
+    "blocked_by": "timing_blocked",
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "NOC:2026-12-08",
+    "symbol": "NOC",
+    "name": "Northrop Grumman Corp.",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.786,
+    "alerted": false,
+    "advised_date": "2026-12-08",
+    "advised_ts": "2026-12-08",
+    "entry": 575.14,
+    "stop": 548.99,
+    "target": 595.24,
+    "rr": 0.77,
+    "t1": 601.29,
+    "t1_frac": 0.5,
+    "conviction": "High",
+    "conviction_pct": 78,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "warn"
+      },
+      {
+        "label": "With the market?",
+        "status": "warn"
+      },
+      {
+        "label": "Right setups for this tape?",
+        "status": "warn"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "warn"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "fail"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "pass"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "pass"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "pass"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "pass"
+      },
+      {
+        "label": "News on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings clear?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Insiders buying?",
+        "status": "warn"
+      },
+      {
+        "label": "Retail buzz?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "warn"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "warn"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "fail"
+      }
+    ],
+    "tv_align": "agree",
+    "regime": "Neutral",
+    "regime_score": 0.16,
+    "liquidity_tier": "moderate",
+    "blocked_by": "timing_blocked",
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "RBLX:2026-12-08",
+    "symbol": "RBLX",
+    "name": "Roblox Corporation",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.767,
+    "alerted": true,
+    "advised_date": "2026-12-08",
+    "advised_ts": "2026-12-08",
+    "entry": 64.53,
+    "stop": 61.3,
+    "target": 67.19,
+    "rr": 0.82,
+    "t1": 67.76,
+    "t1_frac": 0.5,
+    "conviction": "Medium",
+    "conviction_pct": 74,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "With the market?",
+        "status": "warn"
+      },
+      {
+        "label": "Right setups for this tape?",
+        "status": "warn"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "warn"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "pass"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "fail"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "warn"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "pass"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "pass"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "warn"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "pass"
+      },
+      {
+        "label": "News on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings clear?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "warn"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "warn"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "fail"
+      },
+      {
+        "label": "Momentum burst?",
+        "status": "warn"
+      },
+      {
+        "label": "Episodic pivot?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": "agree",
+    "regime": "Neutral",
+    "regime_score": 0.16,
+    "liquidity_tier": "moderate",
     "blocked_by": "timing_blocked",
     "style": "hybrid",
     "max_hold": null,
