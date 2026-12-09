@@ -113,7 +113,7 @@
     "liquidity_tier": "moderate",
     "blocked_by": "perf_braked",
     "status": "open",
-    "high_water": 378.09
+    "high_water": 378.43
   },
   {
     "id": "DOCU:2026-12-04",
@@ -497,7 +497,7 @@
     "liquidity_tier": "very high",
     "blocked_by": "perf_braked",
     "status": "open",
-    "high_water": 352.1
+    "high_water": 354.63
   },
   {
     "id": "WEN:2026-12-04",
@@ -600,8 +600,12 @@
     "regime_score": 0.46,
     "liquidity_tier": "thin",
     "blocked_by": "perf_braked",
-    "status": "open",
-    "high_water": 9.88
+    "status": "loss",
+    "high_water": 9.88,
+    "exit": 9.31,
+    "exit_date": "2026-12-08",
+    "return_pct": -5.0,
+    "days_held": 4
   },
   {
     "id": "ARGX:2026-12-04",
@@ -713,7 +717,7 @@
     "liquidity_tier": "moderate",
     "blocked_by": "perf_braked",
     "status": "open",
-    "high_water": 1196.12
+    "high_water": 1205.84
   },
   {
     "id": "NET:2026-12-04",
@@ -1313,7 +1317,8 @@
     "blocked_by": "timing_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "open",
+    "high_water": 323.18
   },
   {
     "id": "NOC:2026-12-07",
@@ -1438,7 +1443,8 @@
     "blocked_by": "timing_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "open",
+    "high_water": 576.75
   },
   {
     "id": "WMT:2026-12-07",
@@ -1567,7 +1573,8 @@
     "blocked_by": "timing_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "open",
+    "high_water": 126.74
   },
   {
     "id": "CME:2026-12-08",
@@ -2392,6 +2399,317 @@
       }
     ],
     "tv_align": "mixed",
+    "regime": "Neutral",
+    "regime_score": 0.07,
+    "liquidity_tier": "moderate",
+    "blocked_by": "timing_blocked",
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "YUM:2026-12-09",
+    "symbol": "YUM",
+    "name": "Yum! Brands, Inc.",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.784,
+    "alerted": false,
+    "advised_date": "2026-12-09",
+    "advised_ts": "2026-12-09",
+    "entry": 168.54,
+    "stop": 162.18,
+    "target": 170.13,
+    "rr": 0.25,
+    "t1": 174.9,
+    "t1_frac": 0.5,
+    "conviction": "Medium",
+    "conviction_pct": 74,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "With the market?",
+        "status": "warn"
+      },
+      {
+        "label": "Right setups for this tape?",
+        "status": "warn"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "fail"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "fail"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "pass"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "warn"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "pass"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "pass"
+      },
+      {
+        "label": "News on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "warn"
+      },
+      {
+        "label": "Short-squeeze fuel?",
+        "status": "pass"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "warn"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "fail"
+      }
+    ],
+    "tv_align": "agree",
+    "regime": "Neutral",
+    "regime_score": 0.07,
+    "liquidity_tier": "moderate",
+    "blocked_by": "timing_blocked",
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "SO:2026-12-09",
+    "symbol": "SO",
+    "name": "The Southern Company",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.768,
+    "alerted": false,
+    "advised_date": "2026-12-09",
+    "advised_ts": "2026-12-09",
+    "entry": 95.3,
+    "stop": 92.42,
+    "target": 96.97,
+    "rr": 0.58,
+    "t1": 98.18,
+    "t1_frac": 0.5,
+    "conviction": "Medium",
+    "conviction_pct": 60,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "warn"
+      },
+      {
+        "label": "With the market?",
+        "status": "warn"
+      },
+      {
+        "label": "Right setups for this tape?",
+        "status": "warn"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "fail"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "fail"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "pass"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "warn"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "warn"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "pass"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "warn"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "fail"
+      }
+    ],
+    "tv_align": null,
+    "regime": "Neutral",
+    "regime_score": 0.07,
+    "liquidity_tier": "moderate",
+    "blocked_by": "timing_blocked",
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "SBUX:2026-12-09",
+    "symbol": "SBUX",
+    "name": "Starbucks Corporation Common Stock",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.756,
+    "alerted": false,
+    "advised_date": "2026-12-09",
+    "advised_ts": "2026-12-09",
+    "entry": 108.53,
+    "stop": 103.53,
+    "target": 112.09,
+    "rr": 0.71,
+    "t1": 113.53,
+    "t1_frac": 0.5,
+    "conviction": "Medium",
+    "conviction_pct": 60,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "warn"
+      },
+      {
+        "label": "With the market?",
+        "status": "warn"
+      },
+      {
+        "label": "Right setups for this tape?",
+        "status": "warn"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "fail"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "fail"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "pass"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "warn"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "warn"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "pass"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "warn"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "fail"
+      },
+      {
+        "label": "VCP base setup?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": null,
     "regime": "Neutral",
     "regime_score": 0.07,
     "liquidity_tier": "moderate",

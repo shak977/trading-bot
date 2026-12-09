@@ -126886,7 +126886,11 @@
     "blocked_by": null,
     "style": "quick",
     "max_hold": 14,
-    "status": "open"
+    "status": "loss",
+    "exit": 9.32,
+    "exit_date": "2026-12-08",
+    "return_pct": -4.99,
+    "days_held": 4
   },
   {
     "id": "CME:2026-12-04",
@@ -127130,7 +127134,7 @@
     "style": "hybrid",
     "max_hold": null,
     "status": "open",
-    "high_water": 1196.12
+    "high_water": 1205.84
   },
   {
     "id": "YUM:2026-12-07",
@@ -127259,7 +127263,8 @@
     "blocked_by": null,
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "open",
+    "high_water": 168.98
   },
   {
     "id": "SBUX:2026-12-07",
@@ -127384,7 +127389,8 @@
     "blocked_by": null,
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "open",
+    "high_water": 109.3
   },
   {
     "id": "SO:2026-12-07",
@@ -127505,7 +127511,8 @@
     "blocked_by": null,
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "open",
+    "high_water": 95.54
   },
   {
     "id": "YUM:2026-12-08",
@@ -128118,6 +128125,325 @@
     "alerted": false,
     "advised_date": "2026-12-08",
     "advised_ts": "2026-12-08",
+    "entry": 375.96,
+    "stop": 357.16,
+    "target": 388.94,
+    "rr": 0.69,
+    "t1": 394.76,
+    "t1_frac": 0.5,
+    "conviction": "Medium",
+    "conviction_pct": 64,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "With the market?",
+        "status": "warn"
+      },
+      {
+        "label": "Right setups for this tape?",
+        "status": "warn"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "fail"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "fail"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "warn"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "pass"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "pass"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "warn"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "warn"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "pass"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "fail"
+      },
+      {
+        "label": "VCP base setup?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": null,
+    "regime": "Neutral",
+    "regime_score": 0.07,
+    "liquidity_tier": "high",
+    "blocked_by": null,
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "NOC:2026-12-09",
+    "symbol": "NOC",
+    "name": "Northrop Grumman Corp.",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.8,
+    "alerted": false,
+    "advised_date": "2026-12-09",
+    "advised_ts": "2026-12-09",
+    "entry": 573.16,
+    "stop": 548.07,
+    "target": 595.24,
+    "rr": 0.88,
+    "t1": 598.25,
+    "t1_frac": 0.5,
+    "conviction": "Medium",
+    "conviction_pct": 73,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "warn"
+      },
+      {
+        "label": "With the market?",
+        "status": "warn"
+      },
+      {
+        "label": "Right setups for this tape?",
+        "status": "warn"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "fail"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "fail"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "pass"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "pass"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "pass"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "pass"
+      },
+      {
+        "label": "News on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "warn"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "warn"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "fail"
+      }
+    ],
+    "tv_align": "agree",
+    "regime": "Neutral",
+    "regime_score": 0.07,
+    "liquidity_tier": "moderate",
+    "blocked_by": null,
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "BB:2026-12-09",
+    "symbol": "BB",
+    "name": "BlackBerry Limited",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.841,
+    "alerted": true,
+    "advised_date": "2026-12-09",
+    "advised_ts": "2026-12-09",
+    "entry": 11.13,
+    "stop": 10.57,
+    "target": 11.47,
+    "rr": 0.61,
+    "t1": 11.69,
+    "t1_frac": 0.5,
+    "conviction": "Medium",
+    "conviction_pct": 67,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "With the market?",
+        "status": "warn"
+      },
+      {
+        "label": "Right setups for this tape?",
+        "status": "warn"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "pass"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "fail"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "warn"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "pass"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "pass"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "warn"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "warn"
+      },
+      {
+        "label": "Retail wind behind it?",
+        "status": "pass"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "fail"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "fail"
+      },
+      {
+        "label": "VCP base setup?",
+        "status": "warn"
+      },
+      {
+        "label": "Momentum burst?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": null,
+    "regime": "Neutral",
+    "regime_score": 0.07,
+    "liquidity_tier": "thin",
+    "blocked_by": null,
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "NET:2026-12-09",
+    "symbol": "NET",
+    "name": "Cloudflare, Inc. Class A common stock, par value $0.001 per share",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.788,
+    "alerted": true,
+    "advised_date": "2026-12-09",
+    "advised_ts": "2026-12-09",
     "entry": 375.96,
     "stop": 357.16,
     "target": 388.94,
