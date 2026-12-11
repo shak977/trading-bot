@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10 10:39 GMT",
+ "generated": "2026-12-11 11:44 GMT",
  "n_findings": 14,
  "counts": {
   "proposals": 2,
@@ -11,27 +11,27 @@
   {
    "code": "STRATEGY_NEGATIVE",
    "severity": "WARN",
-   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-0.36%, n=130) under the live exit model \u2014 consider retiring it.",
+   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-0.95%, n=131) under the live exit model \u2014 consider retiring it.",
    "evidence": "",
    "tier": "RISKY",
    "why_tier": "removes/keeps a strategy in the panel",
    "verdict": "confirmed",
-   "proof": "backtest expectancy -0.36% over n=130 under the live exit model",
+   "proof": "backtest expectancy -0.95% over n=131 under the live exit model",
    "confidence": "high",
-   "seen": "2026-12-10 10:39 GMT",
+   "seen": "2026-12-11 11:44 GMT",
    "outcome": "PROPOSED \u2014 needs your approval (touches trading logic)"
   },
   {
    "code": "CONVICTION_INVERTED",
    "severity": "INFO",
-   "message": "Conviction tiers remain inverted: High 39.3% vs Medium 53.6% win. Any gate keyed on High is selecting the worse cohort.",
+   "message": "Conviction tiers remain inverted: High 39.3% vs Medium 53.0% win. Any gate keyed on High is selecting the worse cohort.",
    "evidence": "",
    "tier": "RISKY",
    "why_tier": "informational, but the fix touches gates",
    "verdict": "confirmed",
-   "proof": "High 39.3% (n=619) vs Medium 53.6% (n=401); meta-label AUC 0.681 is a validated alternative",
+   "proof": "High 39.3% (n=619) vs Medium 53.0% (n=406); meta-label AUC 0.673 is a validated alternative",
    "confidence": "high",
-   "seen": "2026-12-10 10:39 GMT",
+   "seen": "2026-12-11 11:44 GMT",
    "outcome": "PROPOSED \u2014 needs your approval (touches trading logic)"
   }
  ],
@@ -40,27 +40,27 @@
   {
    "code": "RESULTS_COLLAPSE",
    "severity": "CRITICAL",
-   "message": "The last 30 closed trades won 3% vs 45% long-run (2026-09-16 \u2192 2026-12-08).",
+   "message": "The last 30 closed trades won 0% vs 45% long-run (2026-09-22 \u2192 2026-12-10).",
    "evidence": "the recent-results brake should be holding new buys until this recovers",
    "tier": "RISKY",
    "why_tier": "unknown finding type \u2014 treated as risky by default",
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-10 10:39 GMT",
+   "seen": "2026-12-11 11:44 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
    "code": "LIVE_PICKS_FAILING",
    "severity": "CRITICAL",
-   "message": "Live BUY picks: 40 closed, 8% win, -3.52% avg \u2014 the model's own backtest promises ~71%.",
+   "message": "Live BUY picks: 40 closed, 8% win, -3.67% avg \u2014 the model's own backtest promises ~68%.",
    "evidence": "the model was trained on one market phase; treat its scores with suspicion until live results recover",
    "tier": "RISKY",
    "why_tier": "unknown finding type \u2014 treated as risky by default",
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-10 10:39 GMT",
+   "seen": "2026-12-11 11:44 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
@@ -73,59 +73,59 @@
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-10 10:39 GMT",
+   "seen": "2026-12-11 11:44 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
    "code": "STRATEGY_NEGATIVE",
    "severity": "WARN",
-   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-0.36%, n=130) under the live exit model \u2014 consider retiring it.",
+   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-0.95%, n=131) under the live exit model \u2014 consider retiring it.",
    "evidence": "",
    "tier": "RISKY",
    "why_tier": "removes/keeps a strategy in the panel",
    "verdict": "confirmed",
-   "proof": "backtest expectancy -0.36% over n=130 under the live exit model",
+   "proof": "backtest expectancy -0.95% over n=131 under the live exit model",
    "confidence": "high",
-   "seen": "2026-12-10 10:39 GMT",
+   "seen": "2026-12-11 11:44 GMT",
    "outcome": "PROPOSED \u2014 needs your approval (touches trading logic)"
   },
   {
    "code": "AUTO_WEAK_COHORT",
    "severity": "WARN",
-   "message": "Cohort 'alerted=False' wins 10.4% vs 40.1% overall (n=48) \u2014 materially worse than the book.",
+   "message": "Cohort 'alerted=False' wins 9.8% vs 40.0% overall (n=51) \u2014 materially worse than the book.",
    "evidence": "",
    "tier": "RISKY",
    "why_tier": "would exclude a cohort from trading",
    "verdict": "insufficient_data",
-   "proof": "cohort n=48 \u2014 too small to act on",
+   "proof": "cohort n=51 \u2014 too small to act on",
    "confidence": "low",
-   "seen": "2026-12-10 10:39 GMT",
+   "seen": "2026-12-11 11:44 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
    "code": "ANTI_PREDICTIVE_METRIC",
    "severity": "INFO",
-   "message": "\"Reward:risk worth it?\" is anti-predictive (-26pt, n=992). Not gating anything \u2014 fine as a model feature, but don't surface it as a quality badge.",
+   "message": "\"Reward:risk worth it?\" is anti-predictive (-25pt, n=997). Not gating anything \u2014 fine as a model feature, but don't surface it as a quality badge.",
    "evidence": "",
    "tier": "SAFE",
    "why_tier": "no action \u2014 feature, not a gate",
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-10 10:39 GMT",
+   "seen": "2026-12-11 11:44 GMT",
    "outcome": "no action needed"
   },
   {
    "code": "ANTI_PREDICTIVE_METRIC",
    "severity": "INFO",
-   "message": "\"Worth the risk?\" is anti-predictive (-25pt, n=1005). Not gating anything \u2014 fine as a model feature, but don't surface it as a quality badge.",
+   "message": "\"Worth the risk?\" is anti-predictive (-24pt, n=1010). Not gating anything \u2014 fine as a model feature, but don't surface it as a quality badge.",
    "evidence": "",
    "tier": "SAFE",
    "why_tier": "no action \u2014 feature, not a gate",
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-10 10:39 GMT",
+   "seen": "2026-12-11 11:44 GMT",
    "outcome": "no action needed"
   },
   {
@@ -138,33 +138,33 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-10 10:39 GMT",
+   "seen": "2026-12-11 11:44 GMT",
    "outcome": "no action needed"
   },
   {
    "code": "ANTI_PREDICTIVE_METRIC",
    "severity": "INFO",
-   "message": "\"With the market?\" is anti-predictive (-16pt, n=1005). Not gating anything \u2014 fine as a model feature, but don't surface it as a quality badge.",
+   "message": "\"With the market?\" is anti-predictive (-16pt, n=1010). Not gating anything \u2014 fine as a model feature, but don't surface it as a quality badge.",
    "evidence": "",
    "tier": "SAFE",
    "why_tier": "no action \u2014 feature, not a gate",
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-10 10:39 GMT",
+   "seen": "2026-12-11 11:44 GMT",
    "outcome": "no action needed"
   },
   {
    "code": "CONVICTION_INVERTED",
    "severity": "INFO",
-   "message": "Conviction tiers remain inverted: High 39.3% vs Medium 53.6% win. Any gate keyed on High is selecting the worse cohort.",
+   "message": "Conviction tiers remain inverted: High 39.3% vs Medium 53.0% win. Any gate keyed on High is selecting the worse cohort.",
    "evidence": "",
    "tier": "RISKY",
    "why_tier": "informational, but the fix touches gates",
    "verdict": "confirmed",
-   "proof": "High 39.3% (n=619) vs Medium 53.6% (n=401); meta-label AUC 0.681 is a validated alternative",
+   "proof": "High 39.3% (n=619) vs Medium 53.0% (n=406); meta-label AUC 0.673 is a validated alternative",
    "confidence": "high",
-   "seen": "2026-12-10 10:39 GMT",
+   "seen": "2026-12-11 11:44 GMT",
    "outcome": "PROPOSED \u2014 needs your approval (touches trading logic)"
   },
   {
@@ -177,7 +177,7 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-10 10:39 GMT",
+   "seen": "2026-12-11 11:44 GMT",
    "outcome": "no action needed"
   },
   {
@@ -190,7 +190,7 @@
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-10 10:39 GMT",
+   "seen": "2026-12-11 11:44 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
@@ -203,7 +203,7 @@
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-10 10:39 GMT",
+   "seen": "2026-12-11 11:44 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
@@ -216,7 +216,7 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-10 10:39 GMT",
+   "seen": "2026-12-11 11:44 GMT",
    "outcome": "no action needed"
   }
  ]

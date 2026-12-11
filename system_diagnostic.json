@@ -1,10 +1,10 @@
 {
- "resolved": 1166,
+ "resolved": 1171,
  "by_direction": {
   "LONG": {
-   "n": 1020,
-   "wr": 44.90196078431372,
-   "exp": 0.04478431372549021
+   "n": 1025,
+   "wr": 44.68292682926829,
+   "exp": 0.02071219512195123
   },
   "SHORT": {
    "n": 146,
@@ -12,40 +12,40 @@
    "exp": -4.024041095890411
   },
   "ALL": {
-   "n": 1166,
-   "wr": 40.13722126929674,
-   "exp": -0.4646912521440823
+   "n": 1171,
+   "wr": 39.96584116140051,
+   "exp": -0.4835866780529462
   }
  },
  "buy_only": {
-  "n": 54,
-  "wr": 11.11111111111111,
-  "exp": -2.921851851851852
+  "n": 59,
+  "wr": 10.169491525423728,
+  "exp": -3.08864406779661
  },
  "buy_only_pwin52": {
-  "n": 54,
-  "wr": 11.11111111111111,
-  "exp": -2.921851851851852
+  "n": 59,
+  "wr": 10.169491525423728,
+  "exp": -3.08864406779661
  },
  "alerts": {
   "alerted": {
-   "n": 5,
-   "wr": 20.0,
-   "exp": -2.644
+   "n": 7,
+   "wr": 14.285714285714286,
+   "exp": -3.3214285714285716
   },
   "not_alerted": {
-   "n": 48,
-   "wr": 10.416666666666666,
-   "exp": -2.9125
+   "n": 51,
+   "wr": 9.803921568627452,
+   "exp": -3.023921568627451
   }
  },
  "rr_buckets_longs": {
   "rr<2": {
-   "n": 791,
+   "n": 796,
    "target_hit_pct": 50,
-   "stopped_pct": 48,
+   "stopped_pct": 49,
    "expired_pct": 2,
-   "avg_ret": 0.11
+   "avg_ret": 0.08
   },
   "2-3": {
    "n": 63,
@@ -74,22 +74,22 @@
    "pass_n": 214,
    "pass_wr": 25.2,
    "pass_exp": -0.26,
-   "notpass_n": 778,
-   "notpass_wr": 50.8,
-   "notpass_exp": 0.08,
-   "win_delta": -25.5,
-   "exp_delta": -0.33,
+   "notpass_n": 783,
+   "notpass_wr": 50.4,
+   "notpass_exp": 0.04,
+   "win_delta": -25.2,
+   "exp_delta": -0.3,
    "sig": "SIG"
   },
   "Worth the risk?": {
    "pass_n": 226,
    "pass_wr": 26.1,
    "pass_exp": -0.05,
-   "notpass_n": 779,
-   "notpass_wr": 50.8,
-   "notpass_exp": 0.08,
-   "win_delta": -24.7,
-   "exp_delta": -0.14,
+   "notpass_n": 784,
+   "notpass_wr": 50.5,
+   "notpass_exp": 0.05,
+   "win_delta": -24.4,
+   "exp_delta": -0.1,
    "sig": "SIG"
   },
   "Smart-money footprint?": {
@@ -107,11 +107,11 @@
    "pass_n": 489,
    "pass_wr": 36.8,
    "pass_exp": -0.7,
-   "notpass_n": 516,
-   "notpass_wr": 53.3,
-   "notpass_exp": 0.77,
-   "win_delta": -16.5,
-   "exp_delta": -1.46,
+   "notpass_n": 521,
+   "notpass_wr": 52.8,
+   "notpass_exp": 0.71,
+   "win_delta": -16.0,
+   "exp_delta": -1.41,
    "sig": "SIG"
   },
   "Retail buzz?": {
@@ -125,81 +125,81 @@
    "exp_delta": -1.45,
    "sig": ""
   },
+  "Leading the market?": {
+   "pass_n": 512,
+   "pass_wr": 41.0,
+   "pass_exp": -0.19,
+   "notpass_n": 494,
+   "notpass_wr": 49.6,
+   "notpass_exp": 0.29,
+   "win_delta": -8.6,
+   "exp_delta": -0.48,
+   "sig": ""
+  },
   "Sector trending right?": {
    "pass_n": 610,
    "pass_wr": 41.8,
    "pass_exp": -0.54,
-   "notpass_n": 382,
-   "notpass_wr": 50.8,
-   "notpass_exp": 0.87,
-   "win_delta": -9.0,
-   "exp_delta": -1.41,
-   "sig": "SIG"
-  },
-  "Leading the market?": {
-   "pass_n": 507,
-   "pass_wr": 41.4,
-   "pass_exp": -0.14,
-   "notpass_n": 494,
-   "notpass_wr": 49.6,
-   "notpass_exp": 0.29,
-   "win_delta": -8.2,
-   "exp_delta": -0.44,
+   "notpass_n": 387,
+   "notpass_wr": 50.1,
+   "notpass_exp": 0.8,
+   "win_delta": -8.3,
+   "exp_delta": -1.34,
    "sig": ""
   },
   "Intraday on side?": {
-   "pass_n": 280,
-   "pass_wr": 40.0,
-   "pass_exp": -0.15,
-   "notpass_n": 710,
-   "notpass_wr": 47.5,
-   "notpass_exp": 0.08,
-   "win_delta": -7.5,
-   "exp_delta": -0.23,
+   "pass_n": 283,
+   "pass_wr": 39.6,
+   "pass_exp": -0.2,
+   "notpass_n": 712,
+   "notpass_wr": 47.3,
+   "notpass_exp": 0.06,
+   "win_delta": -7.8,
+   "exp_delta": -0.27,
    "sig": ""
   },
   "Liquid enough to trade?": {
-   "pass_n": 396,
-   "pass_wr": 41.2,
-   "pass_exp": -0.59,
-   "notpass_n": 595,
-   "notpass_wr": 48.1,
-   "notpass_exp": 0.41,
+   "pass_n": 398,
+   "pass_wr": 41.0,
+   "pass_exp": -0.62,
+   "notpass_n": 598,
+   "notpass_wr": 47.8,
+   "notpass_exp": 0.38,
    "win_delta": -6.9,
-   "exp_delta": -1.01,
+   "exp_delta": -1.0,
    "sig": ""
   },
   "Worked here before?": {
    "pass_n": 404,
    "pass_wr": 42.6,
    "pass_exp": -0.41,
-   "notpass_n": 601,
-   "notpass_wr": 47.1,
-   "notpass_exp": 0.37,
-   "win_delta": -4.5,
-   "exp_delta": -0.78,
+   "notpass_n": 606,
+   "notpass_wr": 46.7,
+   "notpass_exp": 0.32,
+   "win_delta": -4.1,
+   "exp_delta": -0.74,
    "sig": ""
   },
   "Are people trading it?": {
-   "pass_n": 212,
-   "pass_wr": 43.4,
-   "pass_exp": -0.36,
-   "notpass_n": 793,
-   "notpass_wr": 45.8,
-   "notpass_exp": 0.17,
+   "pass_n": 213,
+   "pass_wr": 43.2,
+   "pass_exp": -0.39,
+   "notpass_n": 797,
+   "notpass_wr": 45.5,
+   "notpass_exp": 0.14,
    "win_delta": -2.4,
    "exp_delta": -0.53,
    "sig": ""
   },
   "TradingView agrees?": {
-   "pass_n": 496,
-   "pass_wr": 39.9,
-   "pass_exp": -0.29,
+   "pass_n": 498,
+   "pass_wr": 39.8,
+   "pass_exp": -0.31,
    "notpass_n": 102,
    "notpass_wr": 41.2,
    "notpass_exp": 1.17,
-   "win_delta": -1.3,
-   "exp_delta": -1.46,
+   "win_delta": -1.4,
+   "exp_delta": -1.47,
    "sig": ""
   },
   "News catalyst aligns?": {
@@ -217,102 +217,102 @@
    "pass_n": 367,
    "pass_wr": 34.9,
    "pass_exp": -0.13,
-   "notpass_n": 81,
-   "notpass_wr": 34.6,
-   "notpass_exp": -0.17,
-   "win_delta": 0.3,
-   "exp_delta": 0.04,
+   "notpass_n": 83,
+   "notpass_wr": 33.7,
+   "notpass_exp": -0.28,
+   "win_delta": 1.1,
+   "exp_delta": 0.15,
    "sig": ""
   },
   "Earnings momentum?": {
-   "pass_n": 458,
-   "pass_wr": 40.0,
-   "pass_exp": 0.04,
+   "pass_n": 460,
+   "pass_wr": 39.8,
+   "pass_exp": 0.02,
    "notpass_n": 106,
    "notpass_wr": 36.8,
    "notpass_exp": -0.82,
-   "win_delta": 3.2,
-   "exp_delta": 0.86,
+   "win_delta": 3.0,
+   "exp_delta": 0.84,
+   "sig": ""
+  },
+  "Room to rise?": {
+   "pass_n": 879,
+   "pass_wr": 45.5,
+   "pass_exp": -0.09,
+   "notpass_n": 131,
+   "notpass_wr": 42.0,
+   "notpass_exp": 0.84,
+   "win_delta": 3.5,
+   "exp_delta": -0.93,
+   "sig": ""
+  },
+  "Not chasing?": {
+   "pass_n": 708,
+   "pass_wr": 46.3,
+   "pass_exp": -0.22,
+   "notpass_n": 302,
+   "notpass_wr": 42.1,
+   "notpass_exp": 0.62,
+   "win_delta": 4.3,
+   "exp_delta": -0.85,
+   "sig": ""
+  },
+  "Is it trending up?": {
+   "pass_n": 980,
+   "pass_wr": 45.2,
+   "pass_exp": 0.04,
+   "notpass_n": 30,
+   "notpass_wr": 40.0,
+   "notpass_exp": -0.21,
+   "win_delta": 5.2,
+   "exp_delta": 0.25,
    "sig": ""
   },
   "Right setups for this tape?": {
    "pass_n": 339,
    "pass_wr": 29.2,
    "pass_exp": -1.74,
-   "notpass_n": 66,
-   "notpass_wr": 25.8,
-   "notpass_exp": -2.2,
-   "win_delta": 3.4,
-   "exp_delta": 0.46,
-   "sig": ""
-  },
-  "Room to rise?": {
-   "pass_n": 874,
-   "pass_wr": 45.8,
-   "pass_exp": -0.06,
-   "notpass_n": 131,
-   "notpass_wr": 42.0,
-   "notpass_exp": 0.84,
-   "win_delta": 3.8,
-   "exp_delta": -0.9,
-   "sig": ""
-  },
-  "Not chasing?": {
-   "pass_n": 706,
-   "pass_wr": 46.5,
-   "pass_exp": -0.21,
-   "notpass_n": 299,
-   "notpass_wr": 42.5,
-   "notpass_exp": 0.68,
-   "win_delta": 4.0,
-   "exp_delta": -0.89,
-   "sig": ""
-  },
-  "Is it trending up?": {
-   "pass_n": 975,
-   "pass_wr": 45.4,
-   "pass_exp": 0.06,
-   "notpass_n": 30,
-   "notpass_wr": 40.0,
-   "notpass_exp": -0.21,
-   "win_delta": 5.4,
-   "exp_delta": 0.28,
+   "notpass_n": 71,
+   "notpass_wr": 23.9,
+   "notpass_exp": -2.39,
+   "win_delta": 5.3,
+   "exp_delta": 0.65,
    "sig": ""
   },
   "News on side?": {
-   "pass_n": 487,
-   "pass_wr": 42.1,
-   "pass_exp": 0.32,
+   "pass_n": 489,
+   "pass_wr": 41.9,
+   "pass_exp": 0.3,
    "notpass_n": 116,
    "notpass_wr": 36.2,
    "notpass_exp": -0.9,
-   "win_delta": 5.9,
-   "exp_delta": 1.22,
+   "win_delta": 5.7,
+   "exp_delta": 1.2,
    "sig": ""
   },
   "Momentum building?": {
-   "pass_n": 743,
-   "pass_wr": 48.3,
-   "pass_exp": 0.03,
-   "notpass_n": 262,
-   "notpass_wr": 36.6,
-   "notpass_exp": 0.13,
-   "win_delta": 11.7,
-   "exp_delta": -0.1,
+   "pass_n": 746,
+   "pass_wr": 48.1,
+   "pass_exp": 0.01,
+   "notpass_n": 264,
+   "notpass_wr": 36.4,
+   "notpass_exp": 0.09,
+   "win_delta": 11.8,
+   "exp_delta": -0.08,
    "sig": "SIG"
   },
   "Calm enough?": {
-   "pass_n": 978,
-   "pass_wr": 46.0,
-   "pass_exp": 0.12,
+   "pass_n": 983,
+   "pass_wr": 45.8,
+   "pass_exp": 0.09,
    "notpass_n": 27,
    "notpass_wr": 18.5,
    "notpass_exp": -2.26,
-   "win_delta": 27.5,
-   "exp_delta": 2.37,
+   "win_delta": 27.3,
+   "exp_delta": 2.35,
    "sig": "SIG"
   }
  },
- "setups_verdict": "Momentum Burst beats baseline by +0.03% over 10 days (hit 51.8%, n=1663) \u00b7 Episodic Pivot (technical) lags baseline by -0.57% over 10 days (hit 53.6%, n=125) \u00b7 VCP (Minervini) lags baseline by -0.83% over 10 days (hit 46.1%, n=440) \u00b7 Parabolic Short: still gathering samples (n=3).",
- "timing_verdict": "Timing signal has separated outcomes: after a correction signal the index averaged +0.24% over the next 10 days (393 samples); after a Follow-Through Day it averaged +2.82% (47 samples)."
+ "setups_verdict": "Momentum Burst beats baseline by +0.01% over 10 days (hit 51.8%, n=1664) \u00b7 Episodic Pivot (technical) lags baseline by -0.56% over 10 days (hit 53.6%, n=125) \u00b7 VCP (Minervini) lags baseline by -0.80% over 10 days (hit 46.2%, n=437) \u00b7 Parabolic Short: still gathering samples (n=3).",
+ "timing_verdict": "Timing signal has separated outcomes: after a correction signal the index averaged +0.26% over the next 10 days (392 samples); after a Follow-Through Day it averaged +2.82% (47 samples)."
 }

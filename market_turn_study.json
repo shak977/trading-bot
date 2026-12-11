@@ -1,32 +1,32 @@
 {
  "entries": {
   "CLEAR": {
-   "n": 2359,
-   "win_rate": 55.4,
-   "expectancy": 1.17
+   "n": 2358,
+   "win_rate": 55.2,
+   "expectancy": 1.14
   },
   "CAUTION": {
-   "n": 282,
-   "win_rate": 56.7,
-   "expectancy": 0.85
+   "n": 291,
+   "win_rate": 55.3,
+   "expectancy": 0.71
   },
   "DANGER": {
    "n": 368,
-   "win_rate": 58.2,
-   "expectancy": 2.21
+   "win_rate": 56.8,
+   "expectancy": 2.05
   }
  },
  "halves": {
   "first_half": {
    "CLEAR": {
-    "n": 1190,
+    "n": 1193,
     "win_rate": 55.6,
-    "expectancy": 1.31
+    "expectancy": 1.29
    },
    "CAUTION": {
-    "n": 156,
-    "win_rate": 60.3,
-    "expectancy": 0.83
+    "n": 157,
+    "win_rate": 60.5,
+    "expectancy": 0.84
    },
    "DANGER": {
     "n": 158,
@@ -36,32 +36,32 @@
   },
   "second_half": {
    "CLEAR": {
-    "n": 1169,
-    "win_rate": 55.3,
-    "expectancy": 1.03
+    "n": 1165,
+    "win_rate": 54.8,
+    "expectancy": 0.99
    },
    "CAUTION": {
-    "n": 126,
-    "win_rate": 52.4,
-    "expectancy": 0.86
+    "n": 134,
+    "win_rate": 49.3,
+    "expectancy": 0.57
    },
    "DANGER": {
     "n": 210,
-    "win_rate": 52.4,
-    "expectancy": 0.9
+    "win_rate": 50.0,
+    "expectancy": 0.62
    }
   }
  },
  "live_record": {
   "CLEAR": {
-   "n": 756,
-   "win_rate": 43.8,
+   "n": 757,
+   "win_rate": 43.7,
    "expectancy": -0.07
   },
   "CAUTION": {
-   "n": 54,
-   "win_rate": 20.4,
-   "expectancy": -2.58
+   "n": 58,
+   "win_rate": 19.0,
+   "expectancy": -2.74
   },
   "DANGER": {
    "n": 161,
@@ -75,15 +75,15 @@
   "timing_gate_fired": "2026-09-03"
  },
  "days_in_state": {
-  "CLEAR": 411,
+  "CLEAR": 410,
   "CAUTION": 56,
-  "DANGER": 92
+  "DANGER": 93
  },
  "n_days": 559,
  "checks": {
   "trades entered in DANGER do clearly worse than CLEAR (>= 0.3%/trade, lower win rate)": false,
   "holds in the first half of the period": false,
-  "holds in the second half of the period": false,
+  "holds in the second half of the period": true,
   "not on all the time (DANGER < 35% of days)": true
  },
  "pass": false
