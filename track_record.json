@@ -127264,7 +127264,8 @@
     "style": "hybrid",
     "max_hold": null,
     "status": "open",
-    "high_water": 168.98
+    "high_water": 170.73,
+    "target_exceeded": true
   },
   {
     "id": "SBUX:2026-12-07",
@@ -127389,8 +127390,12 @@
     "blocked_by": null,
     "style": "hybrid",
     "max_hold": null,
-    "status": "open",
-    "high_water": 109.3
+    "status": "loss",
+    "high_water": 109.3,
+    "exit": 104.1,
+    "exit_date": "2026-12-10",
+    "return_pct": -4.71,
+    "days_held": 3
   },
   {
     "id": "SO:2026-12-07",
@@ -127641,7 +127646,9 @@
     "blocked_by": null,
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "open",
+    "target_exceeded": true,
+    "high_water": 170.73
   },
   {
     "id": "SBUX:2026-12-08",
@@ -127766,7 +127773,12 @@
     "blocked_by": null,
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "loss",
+    "high_water": 109.24,
+    "exit": 104.1,
+    "exit_date": "2026-12-10",
+    "return_pct": -4.71,
+    "days_held": 2
   },
   {
     "id": "SO:2026-12-08",
@@ -127887,7 +127899,8 @@
     "blocked_by": null,
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "open",
+    "high_water": 95.54
   },
   {
     "id": "CME:2026-12-08",
@@ -128004,7 +128017,8 @@
     "blocked_by": null,
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "open",
+    "high_water": 324.07
   },
   {
     "id": "NOC:2026-12-08",
@@ -128113,7 +128127,8 @@
     "blocked_by": null,
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "open",
+    "high_water": 578.18
   },
   {
     "id": "NET:2026-12-08",
@@ -128214,7 +128229,11 @@
     "blocked_by": null,
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "loss",
+    "exit": 357.16,
+    "exit_date": "2026-12-09",
+    "return_pct": -5.0,
+    "days_held": 1
   },
   {
     "id": "NOC:2026-12-09",
@@ -128323,7 +128342,8 @@
     "blocked_by": null,
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "open",
+    "high_water": 578.18
   },
   {
     "id": "BB:2026-12-09",
@@ -128432,7 +128452,11 @@
     "blocked_by": null,
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "loss",
+    "exit": 10.57,
+    "exit_date": "2026-12-10",
+    "return_pct": -5.03,
+    "days_held": 1
   },
   {
     "id": "NET:2026-12-09",
@@ -128533,6 +128557,10 @@
     "blocked_by": null,
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "loss",
+    "exit": 357.16,
+    "exit_date": "2026-12-10",
+    "return_pct": -5.0,
+    "days_held": 1
   }
 ]

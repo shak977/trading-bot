@@ -113,7 +113,7 @@
     "liquidity_tier": "moderate",
     "blocked_by": "perf_braked",
     "status": "open",
-    "high_water": 378.43
+    "high_water": 381.36
   },
   {
     "id": "DOCU:2026-12-04",
@@ -248,8 +248,12 @@
     "regime_score": 0.46,
     "liquidity_tier": "moderate",
     "blocked_by": "perf_braked",
-    "status": "open",
-    "high_water": 93.15
+    "status": "loss",
+    "high_water": 93.15,
+    "exit": 83.87369732292117,
+    "exit_date": "2026-12-09",
+    "return_pct": -4.46,
+    "days_held": 5
   },
   {
     "id": "CME:2026-12-04",
@@ -838,7 +842,11 @@
     "blocked_by": "timing_blocked",
     "style": "quick",
     "max_hold": 14,
-    "status": "open"
+    "status": "loss",
+    "exit": 356.24,
+    "exit_date": "2026-12-09",
+    "return_pct": -5.0,
+    "days_held": 5
   },
   {
     "id": "SO:2026-12-04",
@@ -1318,7 +1326,7 @@
     "style": "hybrid",
     "max_hold": null,
     "status": "open",
-    "high_water": 323.18
+    "high_water": 324.07
   },
   {
     "id": "NOC:2026-12-07",
@@ -1444,7 +1452,7 @@
     "style": "hybrid",
     "max_hold": null,
     "status": "open",
-    "high_water": 576.75
+    "high_water": 578.18
   },
   {
     "id": "WMT:2026-12-07",
@@ -1691,7 +1699,8 @@
     "blocked_by": "timing_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "open",
+    "high_water": 324.07
   },
   {
     "id": "NOC:2026-12-08",
@@ -1816,7 +1825,8 @@
     "blocked_by": "timing_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "open",
+    "high_water": 578.18
   },
   {
     "id": "RBLX:2026-12-08",
@@ -1941,7 +1951,11 @@
     "blocked_by": "timing_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "open",
+    "t1_hit": true,
+    "t1_date": "2026-12-09",
+    "target_exceeded": true,
+    "high_water": 71.78
   },
   {
     "id": "SO:2026-12-08",
@@ -2066,7 +2080,8 @@
     "blocked_by": "timing_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "open",
+    "high_water": 95.54
   },
   {
     "id": "SBUX:2026-12-08",
@@ -2167,7 +2182,8 @@
     "blocked_by": "timing_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "open",
+    "high_water": 108.72
   },
   {
     "id": "HON:2026-12-08",
@@ -2284,7 +2300,8 @@
     "blocked_by": "timing_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "open",
+    "high_water": 236.04
   },
   {
     "id": "NSC:2026-12-08",
@@ -2405,7 +2422,8 @@
     "blocked_by": "timing_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "open",
+    "high_water": 331.27
   },
   {
     "id": "YUM:2026-12-09",
@@ -2518,7 +2536,8 @@
     "blocked_by": "timing_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "open",
+    "high_water": 169.09
   },
   {
     "id": "SO:2026-12-09",
@@ -2615,7 +2634,8 @@
     "blocked_by": "timing_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open"
+    "status": "open",
+    "high_water": 95.3
   },
   {
     "id": "SBUX:2026-12-09",
@@ -2714,6 +2734,685 @@
     "regime_score": 0.07,
     "liquidity_tier": "moderate",
     "blocked_by": "timing_blocked",
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open",
+    "high_water": 108.53
+  },
+  {
+    "id": "YUM:2026-12-11",
+    "symbol": "YUM",
+    "name": "Yum! Brands, Inc.",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.931,
+    "alerted": false,
+    "advised_date": "2026-12-11",
+    "advised_ts": "2026-12-11",
+    "entry": 168.03,
+    "stop": 161.8,
+    "target": 170.73,
+    "rr": 0.43,
+    "t1": 174.26,
+    "t1_frac": 0.5,
+    "conviction": "High",
+    "conviction_pct": 77,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "warn"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "fail"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "warn"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "warn"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "pass"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "pass"
+      },
+      {
+        "label": "News on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Earnings clear?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "fail"
+      },
+      {
+        "label": "Short-squeeze fuel?",
+        "status": "pass"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "warn"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "fail"
+      }
+    ],
+    "tv_align": "agree",
+    "regime": "Neutral",
+    "regime_score": -0.06,
+    "liquidity_tier": "moderate",
+    "blocked_by": "regime_blocked",
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "MAR:2026-12-11",
+    "symbol": "MAR",
+    "name": "Marriott International Class A Common Stock",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.877,
+    "alerted": false,
+    "advised_date": "2026-12-11",
+    "advised_ts": "2026-12-11",
+    "entry": 421.37,
+    "stop": 405.24,
+    "target": 435.37,
+    "rr": 0.87,
+    "t1": 437.5,
+    "t1_frac": 0.5,
+    "conviction": "Medium",
+    "conviction_pct": 70,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "fail"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "fail"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "warn"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "warn"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "pass"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "warn"
+      },
+      {
+        "label": "News on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Earnings clear?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "warn"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "warn"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "fail"
+      },
+      {
+        "label": "VCP base setup?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": "mixed",
+    "regime": "Neutral",
+    "regime_score": -0.06,
+    "liquidity_tier": "moderate",
+    "blocked_by": "regime_blocked",
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "CMG:2026-12-11",
+    "symbol": "CMG",
+    "name": "Chipotle Mexican Grill, Inc.",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.868,
+    "alerted": false,
+    "advised_date": "2026-12-11",
+    "advised_ts": "2026-12-11",
+    "entry": 39.41,
+    "stop": 37.44,
+    "target": 40.81,
+    "rr": 0.71,
+    "t1": 41.38,
+    "t1_frac": 0.5,
+    "conviction": "High",
+    "conviction_pct": 77,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "warn"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "fail"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "warn"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "warn"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "pass"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "pass"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "pass"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings clear?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "warn"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "warn"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "fail"
+      }
+    ],
+    "tv_align": "agree",
+    "regime": "Neutral",
+    "regime_score": -0.06,
+    "liquidity_tier": "moderate",
+    "blocked_by": "regime_blocked",
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "SBUX:2026-12-11",
+    "symbol": "SBUX",
+    "name": "Starbucks Corporation Common Stock",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.838,
+    "alerted": false,
+    "advised_date": "2026-12-11",
+    "advised_ts": "2026-12-11",
+    "entry": 104.18,
+    "stop": 98.97,
+    "target": 112.09,
+    "rr": 1.52,
+    "t1": 109.39,
+    "t1_frac": 0.5,
+    "conviction": "Medium",
+    "conviction_pct": 70,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "warn"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "fail"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "warn"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "warn"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "warn"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "warn"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "warn"
+      },
+      {
+        "label": "News on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Earnings clear?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "warn"
+      },
+      {
+        "label": "Short-squeeze fuel?",
+        "status": "pass"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "warn"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "warn"
+      },
+      {
+        "label": "VCP base setup?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": "mixed",
+    "regime": "Neutral",
+    "regime_score": -0.06,
+    "liquidity_tier": "moderate",
+    "blocked_by": "regime_blocked",
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "PANW:2026-12-11",
+    "symbol": "PANW",
+    "name": "Palo Alto Networks, Inc. Common Stock",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.788,
+    "alerted": false,
+    "advised_date": "2026-12-11",
+    "advised_ts": "2026-12-11",
+    "entry": 439.18,
+    "stop": 417.22,
+    "target": 481.13,
+    "rr": 1.91,
+    "t1": 461.14,
+    "t1_frac": 0.5,
+    "conviction": "High",
+    "conviction_pct": 77,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "warn"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "warn"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "warn"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "warn"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "pass"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "warn"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "pass"
+      },
+      {
+        "label": "News on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings clear?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "fail"
+      },
+      {
+        "label": "Retail wind behind it?",
+        "status": "pass"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "pass"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "warn"
+      },
+      {
+        "label": "VCP base setup?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": "agree",
+    "regime": "Neutral",
+    "regime_score": -0.06,
+    "liquidity_tier": "high",
+    "blocked_by": "regime_blocked",
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "ALL:2026-12-11",
+    "symbol": "ALL",
+    "name": "The Allstate Corporation",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.786,
+    "alerted": false,
+    "advised_date": "2026-12-11",
+    "advised_ts": "2026-12-11",
+    "entry": 260.45,
+    "stop": 248.51,
+    "target": 280.92,
+    "rr": 1.71,
+    "t1": 272.39,
+    "t1_frac": 0.5,
+    "conviction": "Medium",
+    "conviction_pct": 73,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "warn"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "warn"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "warn"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "warn"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "pass"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "warn"
+      },
+      {
+        "label": "News on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Earnings clear?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "fail"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "warn"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "warn"
+      },
+      {
+        "label": "VCP base setup?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": "mixed",
+    "regime": "Neutral",
+    "regime_score": -0.06,
+    "liquidity_tier": "moderate",
+    "blocked_by": "regime_blocked",
     "style": "hybrid",
     "max_hold": null,
     "status": "open"
