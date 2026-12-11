@@ -3416,5 +3416,110 @@
     "style": "hybrid",
     "max_hold": null,
     "status": "open"
+  },
+  {
+    "id": "CMCSA:2026-12-11",
+    "symbol": "CMCSA",
+    "name": "Comcast Corporation Class A Common Stock",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.785,
+    "alerted": false,
+    "advised_date": "2026-12-11",
+    "advised_ts": "2026-12-11",
+    "entry": 26.29,
+    "stop": 24.98,
+    "target": 27.68,
+    "rr": 1.06,
+    "t1": 27.6,
+    "t1_frac": 0.5,
+    "conviction": "High",
+    "conviction_pct": 78,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "warn"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "warn"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "warn"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "pass"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "warn"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "pass"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Earnings clear?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "fail"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "fail"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "pass"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": "agree",
+    "regime": "Neutral",
+    "regime_score": -0.06,
+    "liquidity_tier": "high",
+    "blocked_by": "regime_blocked",
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
   }
 ]
