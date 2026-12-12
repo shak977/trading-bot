@@ -1,24 +1,24 @@
 {
- "generated": "2026-12-11 11:44 GMT",
- "n_findings": 14,
+ "generated": "2026-12-12 11:58 GMT",
+ "n_findings": 15,
  "counts": {
   "proposals": 2,
   "auto_fixed": 0,
-  "held": 6,
+  "held": 7,
   "no_action": 6
  },
  "proposals": [
   {
    "code": "STRATEGY_NEGATIVE",
    "severity": "WARN",
-   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-0.95%, n=131) under the live exit model \u2014 consider retiring it.",
+   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-1.07%, n=131) under the live exit model \u2014 consider retiring it.",
    "evidence": "",
    "tier": "RISKY",
    "why_tier": "removes/keeps a strategy in the panel",
    "verdict": "confirmed",
-   "proof": "backtest expectancy -0.95% over n=131 under the live exit model",
+   "proof": "backtest expectancy -1.07% over n=131 under the live exit model",
    "confidence": "high",
-   "seen": "2026-12-11 11:44 GMT",
+   "seen": "2026-12-12 11:58 GMT",
    "outcome": "PROPOSED \u2014 needs your approval (touches trading logic)"
   },
   {
@@ -31,7 +31,7 @@
    "verdict": "confirmed",
    "proof": "High 39.3% (n=619) vs Medium 53.0% (n=406); meta-label AUC 0.673 is a validated alternative",
    "confidence": "high",
-   "seen": "2026-12-11 11:44 GMT",
+   "seen": "2026-12-12 11:58 GMT",
    "outcome": "PROPOSED \u2014 needs your approval (touches trading logic)"
   }
  ],
@@ -47,7 +47,7 @@
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-11 11:44 GMT",
+   "seen": "2026-12-12 11:58 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
@@ -60,7 +60,7 @@
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-11 11:44 GMT",
+   "seen": "2026-12-12 11:58 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
@@ -73,20 +73,20 @@
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-11 11:44 GMT",
+   "seen": "2026-12-12 11:58 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
    "code": "STRATEGY_NEGATIVE",
    "severity": "WARN",
-   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-0.95%, n=131) under the live exit model \u2014 consider retiring it.",
+   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-1.07%, n=131) under the live exit model \u2014 consider retiring it.",
    "evidence": "",
    "tier": "RISKY",
    "why_tier": "removes/keeps a strategy in the panel",
    "verdict": "confirmed",
-   "proof": "backtest expectancy -0.95% over n=131 under the live exit model",
+   "proof": "backtest expectancy -1.07% over n=131 under the live exit model",
    "confidence": "high",
-   "seen": "2026-12-11 11:44 GMT",
+   "seen": "2026-12-12 11:58 GMT",
    "outcome": "PROPOSED \u2014 needs your approval (touches trading logic)"
   },
   {
@@ -99,7 +99,7 @@
    "verdict": "insufficient_data",
    "proof": "cohort n=51 \u2014 too small to act on",
    "confidence": "low",
-   "seen": "2026-12-11 11:44 GMT",
+   "seen": "2026-12-12 11:58 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
@@ -112,7 +112,7 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-11 11:44 GMT",
+   "seen": "2026-12-12 11:58 GMT",
    "outcome": "no action needed"
   },
   {
@@ -125,7 +125,7 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-11 11:44 GMT",
+   "seen": "2026-12-12 11:58 GMT",
    "outcome": "no action needed"
   },
   {
@@ -138,7 +138,7 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-11 11:44 GMT",
+   "seen": "2026-12-12 11:58 GMT",
    "outcome": "no action needed"
   },
   {
@@ -151,7 +151,7 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-11 11:44 GMT",
+   "seen": "2026-12-12 11:58 GMT",
    "outcome": "no action needed"
   },
   {
@@ -164,7 +164,7 @@
    "verdict": "confirmed",
    "proof": "High 39.3% (n=619) vs Medium 53.0% (n=406); meta-label AUC 0.673 is a validated alternative",
    "confidence": "high",
-   "seen": "2026-12-11 11:44 GMT",
+   "seen": "2026-12-12 11:58 GMT",
    "outcome": "PROPOSED \u2014 needs your approval (touches trading logic)"
   },
   {
@@ -177,8 +177,21 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-11 11:44 GMT",
+   "seen": "2026-12-12 11:58 GMT",
    "outcome": "no action needed"
+  },
+  {
+   "code": "STRATEGY_FRAGILE",
+   "severity": "INFO",
+   "message": "Strategy 'Golden cross' flips negative when the trail is nudged \u2014 its edge may be parameter luck.",
+   "evidence": "",
+   "tier": "RISKY",
+   "why_tier": "questions a strategy's edge",
+   "verdict": "insufficient_data",
+   "proof": "n=15",
+   "confidence": "low",
+   "seen": "2026-12-12 11:58 GMT",
+   "outcome": "held (insufficient_data)"
   },
   {
    "code": "UNUSED_CAPABILITY",
@@ -190,7 +203,7 @@
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-11 11:44 GMT",
+   "seen": "2026-12-12 11:58 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
@@ -203,7 +216,7 @@
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-11 11:44 GMT",
+   "seen": "2026-12-12 11:58 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
@@ -216,7 +229,7 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-11 11:44 GMT",
+   "seen": "2026-12-12 11:58 GMT",
    "outcome": "no action needed"
   }
  ]
