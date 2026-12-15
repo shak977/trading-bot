@@ -1209311,7 +1209311,11 @@
     "blocked_by": null,
     "style": null,
     "max_hold": null,
-    "status": "open"
+    "status": "loss",
+    "exit": 48.35,
+    "exit_date": "2026-12-15",
+    "return_pct": -0.33,
+    "days_held": -1
   },
   {
     "id": "SHOP:2026-12-15",
@@ -1209392,7 +1209396,13 @@
     "blocked_by": null,
     "style": null,
     "max_hold": null,
-    "status": "open"
+    "status": "win",
+    "target_exceeded": true,
+    "high_water": 168.61,
+    "exit": 167.7043423378465,
+    "exit_date": "2026-12-15",
+    "return_pct": 2.17,
+    "days_held": -1
   },
   {
     "id": "ORCL:2026-12-15",
@@ -1209481,7 +1209491,13 @@
     "blocked_by": null,
     "style": null,
     "max_hold": null,
-    "status": "open"
+    "status": "win",
+    "high_water": 108.9,
+    "target_exceeded": true,
+    "exit": 107.06587253858775,
+    "exit_date": "2026-12-15",
+    "return_pct": 6.76,
+    "days_held": -1
   },
   {
     "id": "PEP:2026-12-15",
@@ -1209570,7 +1209586,13 @@
     "blocked_by": null,
     "style": null,
     "max_hold": null,
-    "status": "open"
+    "status": "loss",
+    "target_exceeded": true,
+    "high_water": 139.36,
+    "exit": 138.23,
+    "exit_date": "2026-12-15",
+    "return_pct": -0.42,
+    "days_held": -1
   },
   {
     "id": "NOW:2026-12-15",
@@ -1209651,7 +1209673,11 @@
     "blocked_by": null,
     "style": null,
     "max_hold": null,
-    "status": "open"
+    "status": "loss",
+    "exit": 77.44,
+    "exit_date": "2026-12-15",
+    "return_pct": -0.73,
+    "days_held": -1
   },
   {
     "id": "NOC:2026-12-15",
@@ -1209722,6 +1209748,530 @@
       },
       {
         "label": "Reward:risk worth it?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": null,
+    "regime": "Risk-off",
+    "regime_score": null,
+    "liquidity_tier": "illiquid",
+    "blocked_by": null,
+    "style": null,
+    "max_hold": null,
+    "status": "win",
+    "high_water": 578.0,
+    "target_exceeded": true,
+    "exit": 576.5010839770948,
+    "exit_date": "2026-12-15",
+    "return_pct": 0.33,
+    "days_held": -1
+  },
+  {
+    "id": "ANT:2026-12-15",
+    "symbol": "ANT",
+    "name": "",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": null,
+    "alerted": false,
+    "advised_date": "2026-12-15",
+    "advised_ts": "2026-12-15T16:00:18.705992",
+    "entry": 127.95,
+    "stop": 124.42,
+    "target": 131.82,
+    "rr": 1.09,
+    "t1": null,
+    "t1_frac": null,
+    "conviction": "High",
+    "conviction_pct": 81,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "fail"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "warn"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "pass"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "pass"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "pass"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "warn"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "warn"
+      },
+      {
+        "label": "VCP base setup?",
+        "status": "warn"
+      },
+      {
+        "label": "Smart-money footprint?",
+        "status": "pass"
+      }
+    ],
+    "tv_align": null,
+    "regime": "Risk-off",
+    "regime_score": null,
+    "liquidity_tier": "moderate",
+    "blocked_by": null,
+    "style": null,
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "LYCA:2026-12-15",
+    "symbol": "LYCA",
+    "name": "",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": null,
+    "alerted": false,
+    "advised_date": "2026-12-15",
+    "advised_ts": "2026-12-15T16:00:18.705992",
+    "entry": 45.42,
+    "stop": 44.3,
+    "target": 49.92,
+    "rr": 4.0,
+    "t1": 47.67,
+    "t1_frac": 0.5,
+    "conviction": "High",
+    "conviction_pct": 77,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "fail"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "warn"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "fail"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "pass"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "pass"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "pass"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "pass"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "fail"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "pass"
+      },
+      {
+        "label": "Smart-money footprint?",
+        "status": "pass"
+      }
+    ],
+    "tv_align": null,
+    "regime": "Risk-off",
+    "regime_score": null,
+    "liquidity_tier": "illiquid",
+    "blocked_by": null,
+    "style": null,
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "KEYS:2026-12-15",
+    "symbol": "KEYS",
+    "name": "",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": null,
+    "alerted": false,
+    "advised_date": "2026-12-15",
+    "advised_ts": "2026-12-15T16:00:18.705992",
+    "entry": 305.84,
+    "stop": 303.17,
+    "target": 308.91,
+    "rr": 1.15,
+    "t1": null,
+    "t1_frac": null,
+    "conviction": "High",
+    "conviction_pct": 77,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "fail"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "warn"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "pass"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "pass"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "pass"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "fail"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "warn"
+      },
+      {
+        "label": "VCP base setup?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": null,
+    "regime": "Risk-off",
+    "regime_score": null,
+    "liquidity_tier": "illiquid",
+    "blocked_by": null,
+    "style": null,
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "CMPS:2026-12-15",
+    "symbol": "CMPS",
+    "name": "",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": null,
+    "alerted": false,
+    "advised_date": "2026-12-15",
+    "advised_ts": "2026-12-15T16:00:18.705992",
+    "entry": 9.21,
+    "stop": 9.04,
+    "target": 9.54,
+    "rr": 1.99,
+    "t1": null,
+    "t1_frac": null,
+    "conviction": "Medium",
+    "conviction_pct": 68,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "fail"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "fail"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "warn"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "pass"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "warn"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "pass"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "fail"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "warn"
+      },
+      {
+        "label": "VCP base setup?",
+        "status": "warn"
+      },
+      {
+        "label": "Smart-money footprint?",
+        "status": "pass"
+      }
+    ],
+    "tv_align": null,
+    "regime": "Risk-off",
+    "regime_score": null,
+    "liquidity_tier": "illiquid",
+    "blocked_by": null,
+    "style": null,
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "ROST:2026-12-15",
+    "symbol": "ROST",
+    "name": "",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": null,
+    "alerted": false,
+    "advised_date": "2026-12-15",
+    "advised_ts": "2026-12-15T16:00:18.705992",
+    "entry": 193.08,
+    "stop": 191.7,
+    "target": 195.78,
+    "rr": 1.96,
+    "t1": null,
+    "t1_frac": null,
+    "conviction": "Medium",
+    "conviction_pct": 62,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "fail"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "fail"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "warn"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "pass"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "warn"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "fail"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "fail"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "warn"
+      },
+      {
+        "label": "Smart-money footprint?",
+        "status": "pass"
+      }
+    ],
+    "tv_align": null,
+    "regime": "Risk-off",
+    "regime_score": null,
+    "liquidity_tier": "illiquid",
+    "blocked_by": null,
+    "style": null,
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "WMB:2026-12-15",
+    "symbol": "WMB",
+    "name": "",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": null,
+    "alerted": false,
+    "advised_date": "2026-12-15",
+    "advised_ts": "2026-12-15T16:00:18.705992",
+    "entry": 70.08,
+    "stop": 69.67,
+    "target": 70.41,
+    "rr": 0.78,
+    "t1": null,
+    "t1_frac": null,
+    "conviction": "Medium",
+    "conviction_pct": 51,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "fail"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "fail"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "fail"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "pass"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "warn"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "fail"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "fail"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "fail"
+      },
+      {
+        "label": "Smart-money footprint?",
         "status": "warn"
       }
     ],
