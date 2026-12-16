@@ -1101,8 +1101,12 @@
     "blocked_by": "timing_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open",
-    "high_water": 248.1
+    "status": "loss",
+    "high_water": 248.1,
+    "exit": 236.41,
+    "exit_date": "2026-12-15",
+    "return_pct": -3.41,
+    "days_held": 11
   },
   {
     "id": "NOC:2026-12-04",
@@ -1219,8 +1223,12 @@
     "blocked_by": "timing_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open",
-    "high_water": 590.32
+    "status": "loss",
+    "high_water": 590.32,
+    "exit": 560.97,
+    "exit_date": "2026-12-15",
+    "return_pct": -4.39,
+    "days_held": 11
   },
   {
     "id": "CME:2026-12-07",
@@ -1593,8 +1601,12 @@
     "blocked_by": "timing_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open",
-    "high_water": 126.74
+    "status": "loss",
+    "high_water": 126.74,
+    "exit": 120.25,
+    "exit_date": "2026-12-15",
+    "return_pct": -4.38,
+    "days_held": 8
   },
   {
     "id": "CME:2026-12-08",
@@ -1963,11 +1975,15 @@
     "blocked_by": "timing_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open",
+    "status": "win",
     "t1_hit": true,
     "t1_date": "2026-12-09",
     "target_exceeded": true,
-    "high_water": 74.21
+    "high_water": 74.21,
+    "exit": 68.03434194983167,
+    "exit_date": "2026-12-15",
+    "return_pct": 5.22,
+    "days_held": 7
   },
   {
     "id": "SO:2026-12-08",
@@ -2320,8 +2336,12 @@
     "blocked_by": "timing_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open",
-    "high_water": 236.04
+    "status": "loss",
+    "high_water": 236.04,
+    "exit": 220.13,
+    "exit_date": "2026-12-15",
+    "return_pct": -4.99,
+    "days_held": 7
   },
   {
     "id": "NSC:2026-12-08",
@@ -2442,8 +2462,12 @@
     "blocked_by": "timing_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open",
-    "high_water": 331.27
+    "status": "loss",
+    "high_water": 331.27,
+    "exit": 316.14,
+    "exit_date": "2026-12-15",
+    "return_pct": -4.05,
+    "days_held": 7
   },
   {
     "id": "YUM:2026-12-09",
@@ -2994,8 +3018,12 @@
     "blocked_by": "regime_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open",
-    "high_water": 421.37
+    "status": "loss",
+    "high_water": 421.37,
+    "exit": 405.24,
+    "exit_date": "2026-12-15",
+    "return_pct": -3.83,
+    "days_held": 4
   },
   {
     "id": "CMG:2026-12-11",
@@ -3222,7 +3250,7 @@
     "style": "hybrid",
     "max_hold": null,
     "status": "open",
-    "high_water": 104.88
+    "high_water": 104.91
   },
   {
     "id": "PANW:2026-12-11",
@@ -3453,8 +3481,12 @@
     "blocked_by": "regime_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open",
-    "high_water": 260.45
+    "status": "loss",
+    "high_water": 260.45,
+    "exit": 248.51,
+    "exit_date": "2026-12-15",
+    "return_pct": -4.58,
+    "days_held": 4
   },
   {
     "id": "CMCSA:2026-12-11",
@@ -4536,6 +4568,680 @@
     "liquidity_tier": "moderate",
     "blocked_by": "regime_blocked",
     "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "CME:2026-12-16",
+    "symbol": "CME",
+    "name": "CME Group Inc. Class A Common Stock",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.827,
+    "alerted": false,
+    "advised_date": "2026-12-16",
+    "advised_ts": "2026-12-16",
+    "entry": 312.99,
+    "stop": 302.41,
+    "target": 324.24,
+    "rr": 1.06,
+    "t1": null,
+    "t1_frac": null,
+    "conviction": "High",
+    "conviction_pct": 80,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "pass"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "warn"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "warn"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "warn"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "warn"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "warn"
+      },
+      {
+        "label": "News on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings clear?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "fail"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "warn"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "warn"
+      },
+      {
+        "label": "VCP base setup?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": "mixed",
+    "regime": "Neutral",
+    "regime_score": -0.06,
+    "liquidity_tier": "moderate",
+    "blocked_by": "regime_blocked",
+    "style": "swing",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "IDXX:2026-12-16",
+    "symbol": "IDXX",
+    "name": "IDEXX Laboratories, Inc. Common Stock",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.821,
+    "alerted": false,
+    "advised_date": "2026-12-16",
+    "advised_ts": "2026-12-16",
+    "entry": 690.78,
+    "stop": 657.46,
+    "target": 728.87,
+    "rr": 1.14,
+    "t1": null,
+    "t1_frac": null,
+    "conviction": "High",
+    "conviction_pct": 80,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "pass"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "warn"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "warn"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "warn"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "warn"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "warn"
+      },
+      {
+        "label": "News on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings clear?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "fail"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "warn"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "warn"
+      },
+      {
+        "label": "VCP base setup?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": "mixed",
+    "regime": "Neutral",
+    "regime_score": -0.06,
+    "liquidity_tier": "moderate",
+    "blocked_by": "regime_blocked",
+    "style": "swing",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "GE:2026-12-16",
+    "symbol": "GE",
+    "name": "GE Aerospace",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.818,
+    "alerted": false,
+    "advised_date": "2026-12-16",
+    "advised_ts": "2026-12-16",
+    "entry": 329.17,
+    "stop": 312.71,
+    "target": 349.11,
+    "rr": 1.21,
+    "t1": null,
+    "t1_frac": null,
+    "conviction": "High",
+    "conviction_pct": 76,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "warn"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "warn"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "warn"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "warn"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "warn"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "pass"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "warn"
+      },
+      {
+        "label": "News on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings clear?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "fail"
+      },
+      {
+        "label": "Retail wind behind it?",
+        "status": "pass"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "pass"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": "mixed",
+    "regime": "Neutral",
+    "regime_score": -0.06,
+    "liquidity_tier": "high",
+    "blocked_by": "regime_blocked",
+    "style": "swing",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "ICE:2026-12-16",
+    "symbol": "ICE",
+    "name": "Intercontinental Exchange  Inc.",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.8,
+    "alerted": false,
+    "advised_date": "2026-12-16",
+    "advised_ts": "2026-12-16",
+    "entry": 175.49,
+    "stop": 168.81,
+    "target": 184.88,
+    "rr": 1.4,
+    "t1": null,
+    "t1_frac": null,
+    "conviction": "High",
+    "conviction_pct": 80,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "pass"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "warn"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "warn"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "warn"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "warn"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "warn"
+      },
+      {
+        "label": "News on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings clear?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "fail"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "warn"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "warn"
+      },
+      {
+        "label": "VCP base setup?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": "mixed",
+    "regime": "Neutral",
+    "regime_score": -0.06,
+    "liquidity_tier": "moderate",
+    "blocked_by": "regime_blocked",
+    "style": "swing",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "REGN:2026-12-16",
+    "symbol": "REGN",
+    "name": "Regeneron Pharmaceuticals, Inc. Common Stock",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.782,
+    "alerted": false,
+    "advised_date": "2026-12-16",
+    "advised_ts": "2026-12-16",
+    "entry": 1010.83,
+    "stop": 960.75,
+    "target": 1066.84,
+    "rr": 1.12,
+    "t1": null,
+    "t1_frac": null,
+    "conviction": "High",
+    "conviction_pct": 80,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "fail"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "warn"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "warn"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "warn"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "pass"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "pass"
+      },
+      {
+        "label": "News on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings clear?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "fail"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "warn"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "warn"
+      },
+      {
+        "label": "VCP base setup?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": "agree",
+    "regime": "Neutral",
+    "regime_score": -0.06,
+    "liquidity_tier": "moderate",
+    "blocked_by": "regime_blocked",
+    "style": "swing",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "RTX:2026-12-16",
+    "symbol": "RTX",
+    "name": "RTX Corporation",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.781,
+    "alerted": true,
+    "advised_date": "2026-12-16",
+    "advised_ts": "2026-12-16",
+    "entry": 199.63,
+    "stop": 191.54,
+    "target": 209.72,
+    "rr": 1.25,
+    "t1": null,
+    "t1_frac": null,
+    "conviction": "High",
+    "conviction_pct": 81,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "warn"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "warn"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "warn"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "warn"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "pass"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "warn"
+      },
+      {
+        "label": "News on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "fail"
+      },
+      {
+        "label": "Retail wind behind it?",
+        "status": "pass"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "warn"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": "mixed",
+    "regime": "Neutral",
+    "regime_score": -0.06,
+    "liquidity_tier": "moderate",
+    "blocked_by": "regime_blocked",
+    "style": "swing",
     "max_hold": null,
     "status": "open"
   }
