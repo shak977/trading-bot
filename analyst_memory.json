@@ -2177,15 +2177,27 @@
           "decided": 0
         }
       }
+    },
+    {
+      "ts": "2026-12-16 09:55 GMT",
+      "date": "2026-12-16",
+      "buckets": {
+        "daily": {
+          "win_rate": 39.8,
+          "decided": 1175
+        },
+        "intraday": {
+          "win_rate": 45.1,
+          "decided": 14154
+        },
+        "orb": {
+          "win_rate": null,
+          "decided": 0
+        }
+      }
     }
   ],
   "ledger": {
-    "Daily / swing: check 'Are people trading it?'": {
-      "first_seen": "2026-07-07",
-      "first_wr": 49.0,
-      "times": 8,
-      "last_seen": "2026-08-17"
-    },
     "Daily / swing: check 'Leading the market?'": {
       "first_seen": "2026-07-07",
       "first_wr": 49.0,
@@ -2213,8 +2225,8 @@
     "setup:vcp": {
       "first_seen": "2026-11-12",
       "first_wr": null,
-      "times": 29,
-      "last_seen": "2026-12-15"
+      "times": 30,
+      "last_seen": "2026-12-16"
     }
   }
 }

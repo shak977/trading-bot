@@ -1,22 +1,5 @@
 {
   "states": {
-    "pressure": {
-      "5": {
-        "n": 197,
-        "mean_pct": 0.202,
-        "hit_rate": 55.3
-      },
-      "10": {
-        "n": 197,
-        "mean_pct": 0.591,
-        "hit_rate": 62.9
-      },
-      "20": {
-        "n": 197,
-        "mean_pct": 1.407,
-        "hit_rate": 65.5
-      }
-    },
     "rally_attempt": {
       "5": {
         "n": 9,
@@ -32,6 +15,23 @@
         "n": 9,
         "mean_pct": -1.12,
         "hit_rate": 33.3
+      }
+    },
+    "confirmed": {
+      "5": {
+        "n": 47,
+        "mean_pct": 1.641,
+        "hit_rate": 68.1
+      },
+      "10": {
+        "n": 47,
+        "mean_pct": 2.819,
+        "hit_rate": 65.9
+      },
+      "20": {
+        "n": 47,
+        "mean_pct": 3.542,
+        "hit_rate": 65.9
       }
     },
     "neutral": {
@@ -51,6 +51,23 @@
         "hit_rate": 76.8
       }
     },
+    "pressure": {
+      "5": {
+        "n": 197,
+        "mean_pct": 0.202,
+        "hit_rate": 55.3
+      },
+      "10": {
+        "n": 197,
+        "mean_pct": 0.591,
+        "hit_rate": 62.9
+      },
+      "20": {
+        "n": 197,
+        "mean_pct": 1.402,
+        "hit_rate": 65.5
+      }
+    },
     "correction": {
       "5": {
         "n": 387,
@@ -64,25 +81,8 @@
       },
       "20": {
         "n": 387,
-        "mean_pct": 0.843,
+        "mean_pct": 0.84,
         "hit_rate": 55.6
-      }
-    },
-    "confirmed": {
-      "5": {
-        "n": 47,
-        "mean_pct": 1.641,
-        "hit_rate": 68.1
-      },
-      "10": {
-        "n": 47,
-        "mean_pct": 2.819,
-        "hit_rate": 65.9
-      },
-      "20": {
-        "n": 47,
-        "mean_pct": 3.542,
-        "hit_rate": 65.9
       }
     }
   },
@@ -108,5 +108,5 @@
     10,
     20
   ],
-  "generated_at": "2026-12-15 16:07 UTC"
+  "generated_at": "2026-12-16 09:55 UTC"
 }
