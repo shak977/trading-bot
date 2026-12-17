@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16 09:58 GMT",
+ "generated": "2026-12-17 02:44 GMT",
  "counts": {
   "CRITICAL": 2,
   "WARN": 3,
@@ -9,13 +9,13 @@
   {
    "severity": "CRITICAL",
    "code": "RESULTS_COLLAPSE",
-   "message": "The last 30 closed trades won 3% vs 44% long-run (2026-10-01 \u2192 2026-12-15).",
+   "message": "The last 30 closed trades won 3% vs 43% long-run (2026-12-11 \u2192 2026-12-16).",
    "evidence": "the recent-results brake should be holding new buys until this recovers"
   },
   {
    "severity": "CRITICAL",
    "code": "LIVE_PICKS_FAILING",
-   "message": "Live BUY picks: 40 closed, 8% win, -3.64% avg \u2014 the model's own backtest promises ~66%.",
+   "message": "Live BUY picks: 40 closed, 8% win, -3.77% avg \u2014 the model's own backtest promises ~69%.",
    "evidence": "the model was trained on one market phase; treat its scores with suspicion until live results recover"
   },
   {
@@ -27,25 +27,25 @@
   {
    "severity": "WARN",
    "code": "STRATEGY_NEGATIVE",
-   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-1.53%, n=139) under the live exit model \u2014 consider retiring it.",
+   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-1.42%, n=139) under the live exit model \u2014 consider retiring it.",
    "evidence": ""
   },
   {
    "severity": "WARN",
    "code": "AUTO_WEAK_COHORT",
-   "message": "Cohort 'alerted=False' wins 9.4% vs 39.8% overall (n=53) \u2014 materially worse than the book.",
+   "message": "Cohort 'alerted=False' wins 8.6% vs 39.7% overall (n=58) \u2014 materially worse than the book.",
    "evidence": ""
   },
   {
    "severity": "INFO",
    "code": "ANTI_PREDICTIVE_METRIC",
-   "message": "\"Reward:risk worth it?\" is anti-predictive (-25pt, n=1001). Not gating anything \u2014 fine as a model feature, but don't surface it as a quality badge.",
+   "message": "\"Reward:risk worth it?\" is anti-predictive (-25pt, n=1006). Not gating anything \u2014 fine as a model feature, but don't surface it as a quality badge.",
    "evidence": ""
   },
   {
    "severity": "INFO",
    "code": "ANTI_PREDICTIVE_METRIC",
-   "message": "\"Worth the risk?\" is anti-predictive (-24pt, n=1014). Not gating anything \u2014 fine as a model feature, but don't surface it as a quality badge.",
+   "message": "\"Worth the risk?\" is anti-predictive (-24pt, n=1019). Not gating anything \u2014 fine as a model feature, but don't surface it as a quality badge.",
    "evidence": ""
   },
   {
@@ -57,13 +57,13 @@
   {
    "severity": "INFO",
    "code": "ANTI_PREDICTIVE_METRIC",
-   "message": "\"With the market?\" is anti-predictive (-16pt, n=1014). Not gating anything \u2014 fine as a model feature, but don't surface it as a quality badge.",
+   "message": "\"With the market?\" is anti-predictive (-15pt, n=1019). Not gating anything \u2014 fine as a model feature, but don't surface it as a quality badge.",
    "evidence": ""
   },
   {
    "severity": "INFO",
    "code": "CONVICTION_INVERTED",
-   "message": "Conviction tiers remain inverted: High 39.2% vs Medium 52.6% win. Any gate keyed on High is selecting the worse cohort.",
+   "message": "Conviction tiers remain inverted: High 39.2% vs Medium 51.9% win. Any gate keyed on High is selecting the worse cohort.",
    "evidence": ""
   },
   {
@@ -81,7 +81,7 @@
   {
    "severity": "INFO",
    "code": "AUTO_WEAK_RANKER",
-   "message": "'p_win' is used to rank but barely separates outcomes (above-median 9.7% vs below 9.4%, n=63) \u2014 ranking on it is close to arbitrary.",
+   "message": "'p_win' is used to rank but barely separates outcomes (above-median 8.8% vs below 8.8%, n=68) \u2014 ranking on it is close to arbitrary.",
    "evidence": "dashboard.py:1316; dashboard.py:1332; dashboard.py:1359"
   },
   {
