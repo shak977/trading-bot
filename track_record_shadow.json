@@ -3391,10 +3391,14 @@
     "blocked_by": "regime_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open",
+    "status": "win",
     "high_water": 466.67,
     "t1_hit": true,
-    "t1_date": "2026-12-17"
+    "t1_date": "2026-12-17",
+    "exit": 439.18,
+    "exit_date": "2026-12-14",
+    "return_pct": 2.5,
+    "days_held": 3
   },
   {
     "id": "ALL:2026-12-11",
@@ -3833,11 +3837,15 @@
     "blocked_by": "regime_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open",
+    "status": "win",
     "high_water": 126.13,
     "t1_hit": true,
     "t1_date": "2026-12-17",
-    "target_exceeded": true
+    "target_exceeded": true,
+    "exit": 119.01,
+    "exit_date": "2026-12-16",
+    "return_pct": 2.5,
+    "days_held": 1
   },
   {
     "id": "IDXX:2026-12-15",
@@ -7816,6 +7824,337 @@
     "tv_align": "agree",
     "regime": "Neutral",
     "regime_score": -0.03,
+    "liquidity_tier": "moderate",
+    "blocked_by": "regime_blocked",
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "PLTR:2026-12-18",
+    "symbol": "PLTR",
+    "name": "Palantir Technologies Inc. Class A Common Stock",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.737,
+    "alerted": false,
+    "advised_date": "2026-12-18",
+    "advised_ts": "2026-12-18",
+    "entry": 204.91,
+    "stop": 194.66,
+    "target": 212.91,
+    "rr": 0.78,
+    "t1": 215.16,
+    "t1_frac": 0.5,
+    "conviction": "Medium",
+    "conviction_pct": 69,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "fail"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "fail"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "warn"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "warn"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "pass"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "warn"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "pass"
+      },
+      {
+        "label": "News on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings clear?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "warn"
+      },
+      {
+        "label": "Retail wind behind it?",
+        "status": "pass"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "pass"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "fail"
+      },
+      {
+        "label": "VCP base setup?",
+        "status": "warn"
+      },
+      {
+        "label": "Momentum burst?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": "agree",
+    "regime": "Neutral",
+    "regime_score": 0.06,
+    "liquidity_tier": "high",
+    "blocked_by": "regime_blocked",
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "SPDN:2026-12-18",
+    "symbol": "SPDN",
+    "name": "Direxion Daily S&P 500 Bear 1X ETF",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.623,
+    "alerted": false,
+    "advised_date": "2026-12-18",
+    "advised_ts": "2026-12-18",
+    "entry": 8.94,
+    "stop": 8.62,
+    "target": 9.46,
+    "rr": 1.61,
+    "t1": 9.26,
+    "t1_frac": 0.5,
+    "conviction": "Medium",
+    "conviction_pct": 59,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "warn"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "fail"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "warn"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "warn"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "warn"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "warn"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "warn"
+      },
+      {
+        "label": "News on side?",
+        "status": "fail"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "warn"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "pass"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": "mixed",
+    "regime": "Neutral",
+    "regime_score": 0.06,
+    "liquidity_tier": "high",
+    "blocked_by": "regime_blocked",
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "SNPS:2026-12-18",
+    "symbol": "SNPS",
+    "name": "Synopsys, Inc. Common Stock",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.555,
+    "alerted": false,
+    "advised_date": "2026-12-18",
+    "advised_ts": "2026-12-18",
+    "entry": 479.58,
+    "stop": 455.6,
+    "target": 511.76,
+    "rr": 1.34,
+    "t1": 503.56,
+    "t1_frac": 0.5,
+    "conviction": "High",
+    "conviction_pct": 83,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "fail"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "warn"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "warn"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "pass"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "pass"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "pass"
+      },
+      {
+        "label": "News on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings clear?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "warn"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "warn"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "warn"
+      },
+      {
+        "label": "VCP base setup?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": "agree",
+    "regime": "Neutral",
+    "regime_score": 0.06,
     "liquidity_tier": "moderate",
     "blocked_by": "regime_blocked",
     "style": "hybrid",
