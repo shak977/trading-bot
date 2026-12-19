@@ -1,27 +1,27 @@
 {
  "entries": {
   "CLEAR": {
-   "n": 2323,
+   "n": 2318,
    "win_rate": 55.0,
-   "expectancy": 1.13
+   "expectancy": 1.12
   },
   "CAUTION": {
    "n": 293,
    "win_rate": 55.3,
-   "expectancy": 0.65
+   "expectancy": 0.67
   },
   "DANGER": {
-   "n": 394,
-   "win_rate": 56.1,
-   "expectancy": 1.94
+   "n": 399,
+   "win_rate": 57.9,
+   "expectancy": 2.05
   }
  },
  "halves": {
   "first_half": {
    "CLEAR": {
     "n": 1191,
-    "win_rate": 55.8,
-    "expectancy": 1.33
+    "win_rate": 55.5,
+    "expectancy": 1.29
    },
    "CAUTION": {
     "n": 156,
@@ -36,19 +36,19 @@
   },
   "second_half": {
    "CLEAR": {
-    "n": 1132,
-    "win_rate": 54.2,
-    "expectancy": 0.92
+    "n": 1127,
+    "win_rate": 54.6,
+    "expectancy": 0.95
    },
    "CAUTION": {
     "n": 137,
     "win_rate": 49.6,
-    "expectancy": 0.44
+    "expectancy": 0.47
    },
    "DANGER": {
-    "n": 236,
-    "win_rate": 49.6,
-    "expectancy": 0.6
+    "n": 241,
+    "win_rate": 52.7,
+    "expectancy": 0.81
    }
   }
  },
@@ -83,7 +83,7 @@
  "checks": {
   "trades entered in DANGER do clearly worse than CLEAR (>= 0.3%/trade, lower win rate)": false,
   "holds in the first half of the period": false,
-  "holds in the second half of the period": true,
+  "holds in the second half of the period": false,
   "not on all the time (DANGER < 35% of days)": true
  },
  "pass": false

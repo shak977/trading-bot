@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18 01:37 GMT",
+  "generated_at": "2026-12-19 01:28 GMT",
   "buckets": {
     "daily": {
       "label": "Daily / swing",
@@ -32,11 +32,11 @@
     "intraday": {
       "label": "Intraday",
       "stats": {
-        "logged": 14500,
-        "resolved": 14402,
-        "decided": 14271,
-        "open": 98,
-        "win_rate": 45.3,
+        "logged": 14616,
+        "resolved": 14561,
+        "decided": 14430,
+        "open": 55,
+        "win_rate": 45.4,
         "by_regime": {
           "Risk-on": {
             "n": 5416,
@@ -47,13 +47,13 @@
             "win_rate": 44.7
           },
           "Risk-off": {
-            "n": 871,
-            "win_rate": 54.5
+            "n": 1030,
+            "win_rate": 55.0
           }
         },
         "streak": {
-          "kind": "win",
-          "n": 7
+          "kind": "loss",
+          "n": 2
         },
         "learned_weights": {}
       }
@@ -79,7 +79,7 @@
       "observation": "VCP (Minervini) edge vs baseline is -0.89% over 10d (427 fires, hit 46.4%).",
       "proposal": "'VCP (Minervini)' is lagging the market on walk-forward \u2014 consider retiring it or cutting its conviction weight; confirm against realized trades before removing.",
       "history": {
-        "times_raised": 32,
+        "times_raised": 33,
         "since": "2026-11-12",
         "after_n": 0,
         "status": "too soon \u2014 not enough trades have closed since it was flagged"
@@ -100,7 +100,7 @@
     {
       "severity": "watch",
       "area": "setup:burst",
-      "observation": "Momentum Burst edge vs baseline is +0.02% over 10d (1661 fires, hit 51.8%).",
+      "observation": "Momentum Burst edge vs baseline is +0.02% over 10d (1666 fires, hit 51.9%).",
       "proposal": "'Momentum Burst' edge is marginal \u2014 keep watching; don't lean on it yet."
     },
     {
@@ -136,13 +136,13 @@
     {
       "severity": "info",
       "area": "Intraday: check 'Worth the risk?'",
-      "observation": "Win rate 36.7% when it passes vs 53.9% when it fails (edge -17pts) \u2014 it's not separating winners. Expected for a payoff check \u2014 it's judged on expectancy (size of wins), not hit rate.",
+      "observation": "Win rate 36.9% when it passes vs 54.0% when it fails (edge -17pts) \u2014 it's not separating winners. Expected for a payoff check \u2014 it's judged on expectancy (size of wins), not hit rate.",
       "proposal": "Leave 'Worth the risk?' as-is; the win-rate loop is held off it on purpose."
     },
     {
       "severity": "info",
       "area": "Intraday: check 'Reward:risk worth it?'",
-      "observation": "Win rate 36.7% when it passes vs 53.9% when it fails (edge -17pts) \u2014 it's not separating winners. Expected for a payoff check \u2014 it's judged on expectancy (size of wins), not hit rate.",
+      "observation": "Win rate 36.9% when it passes vs 54.0% when it fails (edge -17pts) \u2014 it's not separating winners. Expected for a payoff check \u2014 it's judged on expectancy (size of wins), not hit rate.",
       "proposal": "Leave 'Reward:risk worth it?' as-is; the win-rate loop is held off it on purpose."
     },
     {
@@ -154,7 +154,7 @@
     {
       "severity": "info",
       "area": "timing",
-      "observation": "Timing separates outcomes: after an FTD the index averaged +2.82% vs +0.35% after a correction (10d).",
+      "observation": "Timing separates outcomes: after an FTD the index averaged +2.82% vs +0.36% after a correction (10d).",
       "proposal": "The FTD/distribution gate is predictive \u2014 keep it blocking new longs in a confirmed correction."
     }
   ],
@@ -169,8 +169,8 @@
     {
       "kind": "trend",
       "scope": "intraday",
-      "delta": 10.1,
-      "text": "intraday: last-7d win rate 67.2% vs prior 57.1% (+10pts) \u2014 improving."
+      "delta": 12.4,
+      "text": "intraday: last-7d win rate 62.0% vs prior 49.6% (+12pts) \u2014 improving."
     }
   ],
   "self_confidence": {
