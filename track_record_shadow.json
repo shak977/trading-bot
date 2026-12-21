@@ -5425,11 +5425,15 @@
     "blocked_by": "regime_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open",
+    "status": "win",
     "target_exceeded": true,
     "high_water": 132.31,
     "t1_hit": true,
-    "t1_date": "2026-12-18"
+    "t1_date": "2026-12-18",
+    "exit": 120.51,
+    "exit_date": "2026-12-17",
+    "return_pct": 2.5,
+    "days_held": 1
   },
   {
     "id": "GD:2026-12-16",
@@ -8994,6 +8998,123 @@
     "regime": "Risk-on",
     "regime_score": 0.25,
     "liquidity_tier": "high",
+    "blocked_by": "regime_blocked",
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "META:2026-12-21",
+    "symbol": "META",
+    "name": "Meta Platforms, Inc. Class A Common Stock",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.586,
+    "alerted": false,
+    "advised_date": "2026-12-21",
+    "advised_ts": "2026-12-21",
+    "entry": 722.38,
+    "stop": 686.26,
+    "target": 771.15,
+    "rr": 1.35,
+    "t1": 758.5,
+    "t1_frac": 0.5,
+    "conviction": "High",
+    "conviction_pct": 84,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "warn"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "warn"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "warn"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "pass"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "warn"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "pass"
+      },
+      {
+        "label": "News on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings clear?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "pass"
+      },
+      {
+        "label": "Retail wind behind it?",
+        "status": "pass"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "pass"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "warn"
+      },
+      {
+        "label": "VCP base setup?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": "agree",
+    "regime": "Risk-on",
+    "regime_score": 0.25,
+    "liquidity_tier": "very high",
     "blocked_by": "regime_blocked",
     "style": "hybrid",
     "max_hold": null,
