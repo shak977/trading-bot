@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19 01:28 GMT",
+  "generated_at": "2026-12-22 03:25 GMT",
   "buckets": {
     "daily": {
       "label": "Daily / swing",
@@ -32,28 +32,28 @@
     "intraday": {
       "label": "Intraday",
       "stats": {
-        "logged": 14616,
-        "resolved": 14561,
-        "decided": 14430,
-        "open": 55,
-        "win_rate": 45.4,
+        "logged": 14728,
+        "resolved": 14628,
+        "decided": 14496,
+        "open": 100,
+        "win_rate": 45.5,
         "by_regime": {
           "Risk-on": {
             "n": 5416,
             "win_rate": 44.8
           },
           "Neutral": {
-            "n": 7880,
-            "win_rate": 44.7
+            "n": 7912,
+            "win_rate": 44.8
           },
           "Risk-off": {
-            "n": 1030,
-            "win_rate": 55.0
+            "n": 1064,
+            "win_rate": 55.2
           }
         },
         "streak": {
-          "kind": "loss",
-          "n": 2
+          "kind": "win",
+          "n": 1
         },
         "learned_weights": {}
       }
@@ -76,10 +76,10 @@
     {
       "severity": "act",
       "area": "setup:vcp",
-      "observation": "VCP (Minervini) edge vs baseline is -0.89% over 10d (427 fires, hit 46.4%).",
+      "observation": "VCP (Minervini) edge vs baseline is -0.91% over 10d (424 fires, hit 46.7%).",
       "proposal": "'VCP (Minervini)' is lagging the market on walk-forward \u2014 consider retiring it or cutting its conviction weight; confirm against realized trades before removing.",
       "history": {
-        "times_raised": 33,
+        "times_raised": 34,
         "since": "2026-11-12",
         "after_n": 0,
         "status": "too soon \u2014 not enough trades have closed since it was flagged"
@@ -100,7 +100,7 @@
     {
       "severity": "watch",
       "area": "setup:burst",
-      "observation": "Momentum Burst edge vs baseline is +0.02% over 10d (1666 fires, hit 51.9%).",
+      "observation": "Momentum Burst edge vs baseline is +0.01% over 10d (1662 fires, hit 51.7%).",
       "proposal": "'Momentum Burst' edge is marginal \u2014 keep watching; don't lean on it yet."
     },
     {
@@ -136,13 +136,13 @@
     {
       "severity": "info",
       "area": "Intraday: check 'Worth the risk?'",
-      "observation": "Win rate 36.9% when it passes vs 54.0% when it fails (edge -17pts) \u2014 it's not separating winners. Expected for a payoff check \u2014 it's judged on expectancy (size of wins), not hit rate.",
+      "observation": "Win rate 37.0% when it passes vs 54.1% when it fails (edge -17pts) \u2014 it's not separating winners. Expected for a payoff check \u2014 it's judged on expectancy (size of wins), not hit rate.",
       "proposal": "Leave 'Worth the risk?' as-is; the win-rate loop is held off it on purpose."
     },
     {
       "severity": "info",
       "area": "Intraday: check 'Reward:risk worth it?'",
-      "observation": "Win rate 36.9% when it passes vs 54.0% when it fails (edge -17pts) \u2014 it's not separating winners. Expected for a payoff check \u2014 it's judged on expectancy (size of wins), not hit rate.",
+      "observation": "Win rate 37.0% when it passes vs 54.1% when it fails (edge -17pts) \u2014 it's not separating winners. Expected for a payoff check \u2014 it's judged on expectancy (size of wins), not hit rate.",
       "proposal": "Leave 'Reward:risk worth it?' as-is; the win-rate loop is held off it on purpose."
     },
     {
@@ -154,7 +154,7 @@
     {
       "severity": "info",
       "area": "timing",
-      "observation": "Timing separates outcomes: after an FTD the index averaged +2.82% vs +0.36% after a correction (10d).",
+      "observation": "Timing separates outcomes: after an FTD the index averaged +2.82% vs +0.38% after a correction (10d).",
       "proposal": "The FTD/distribution gate is predictive \u2014 keep it blocking new longs in a confirmed correction."
     }
   ],
@@ -169,8 +169,8 @@
     {
       "kind": "trend",
       "scope": "intraday",
-      "delta": 12.4,
-      "text": "intraday: last-7d win rate 62.0% vs prior 49.6% (+12pts) \u2014 improving."
+      "delta": 18.8,
+      "text": "intraday: last-7d win rate 62.6% vs prior 43.8% (+19pts) \u2014 improving."
     }
   ],
   "self_confidence": {
