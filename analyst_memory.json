@@ -2267,6 +2267,24 @@
           "decided": 0
         }
       }
+    },
+    {
+      "ts": "2026-12-23 02:41 GMT",
+      "date": "2026-12-23",
+      "buckets": {
+        "daily": {
+          "win_rate": 39.7,
+          "decided": 1180
+        },
+        "intraday": {
+          "win_rate": 45.5,
+          "decided": 14613
+        },
+        "orb": {
+          "win_rate": null,
+          "decided": 0
+        }
+      }
     }
   ],
   "ledger": {
@@ -2275,12 +2293,6 @@
       "first_wr": 49.0,
       "times": 6,
       "last_seen": "2026-09-08"
-    },
-    "Daily / swing: check 'Liquid enough to trade?'": {
-      "first_seen": "2026-07-20",
-      "first_wr": 47.0,
-      "times": 3,
-      "last_seen": "2026-08-24"
     },
     "Intraday: check 'Right setups for this tape?'": {
       "first_seen": "2026-07-22",
@@ -2297,8 +2309,8 @@
     "setup:vcp": {
       "first_seen": "2026-11-12",
       "first_wr": null,
-      "times": 34,
-      "last_seen": "2026-12-22"
+      "times": 35,
+      "last_seen": "2026-12-23"
     }
   }
 }
