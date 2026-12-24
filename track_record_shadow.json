@@ -3950,10 +3950,14 @@
     "blocked_by": "regime_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open",
+    "status": "win",
     "high_water": 728.02,
     "t1_hit": true,
-    "t1_date": "2026-12-23"
+    "t1_date": "2026-12-23",
+    "exit": 692.82,
+    "exit_date": "2026-12-16",
+    "return_pct": 2.49,
+    "days_held": 1
   },
   {
     "id": "WM:2026-12-15",
@@ -5314,9 +5318,13 @@
     "blocked_by": "regime_blocked",
     "style": "swing",
     "max_hold": null,
-    "status": "open",
+    "status": "loss",
     "high_water": 209.73,
-    "target_exceeded": true
+    "target_exceeded": true,
+    "exit": 197.59480813900018,
+    "exit_date": "2026-12-18",
+    "return_pct": -1.02,
+    "days_held": 2
   },
   {
     "id": "CSCO:2026-12-16",
@@ -10008,11 +10016,15 @@
     "blocked_by": "regime_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open",
+    "status": "win",
     "t1_hit": true,
     "t1_date": "2026-12-23",
     "target_exceeded": true,
-    "high_water": 11.25
+    "high_water": 11.25,
+    "exit": 10.62,
+    "exit_date": "2026-12-23",
+    "return_pct": 2.5,
+    "days_held": 1
   },
   {
     "id": "DHR:2026-12-23",
@@ -11420,6 +11432,486 @@
     "tv_align": "mixed",
     "regime": "Risk-on",
     "regime_score": 0.46,
+    "liquidity_tier": "moderate",
+    "blocked_by": "perf_braked",
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "DHR:2026-12-24",
+    "symbol": "DHR",
+    "name": "Danaher Corporation",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.776,
+    "alerted": false,
+    "advised_date": "2026-12-24",
+    "advised_ts": "2026-12-24",
+    "entry": 239.1,
+    "stop": 229.15,
+    "target": 242.76,
+    "rr": 0.37,
+    "t1": 249.05,
+    "t1_frac": 0.5,
+    "conviction": "Medium",
+    "conviction_pct": 74,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "With the market?",
+        "status": "warn"
+      },
+      {
+        "label": "Right setups for this tape?",
+        "status": "warn"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "fail"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "fail"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "pass"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "pass"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "warn"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "pass"
+      },
+      {
+        "label": "News on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings clear?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "fail"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "warn"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "fail"
+      },
+      {
+        "label": "VCP base setup?",
+        "status": "warn"
+      },
+      {
+        "label": "Smart-money footprint?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": "agree",
+    "regime": "Risk-on",
+    "regime_score": 0.58,
+    "liquidity_tier": "moderate",
+    "blocked_by": "perf_braked",
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "KMI:2026-12-24",
+    "symbol": "KMI",
+    "name": "Kinder Morgan, Inc.",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.724,
+    "alerted": false,
+    "advised_date": "2026-12-24",
+    "advised_ts": "2026-12-24",
+    "entry": 33.98,
+    "stop": 32.57,
+    "target": 34.74,
+    "rr": 0.54,
+    "t1": 35.39,
+    "t1_frac": 0.5,
+    "conviction": "Medium",
+    "conviction_pct": 73,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "warn"
+      },
+      {
+        "label": "With the market?",
+        "status": "warn"
+      },
+      {
+        "label": "Right setups for this tape?",
+        "status": "warn"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "fail"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "fail"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "pass"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "pass"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "warn"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "pass"
+      },
+      {
+        "label": "News on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings clear?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "warn"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "warn"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "fail"
+      }
+    ],
+    "tv_align": "agree",
+    "regime": "Risk-on",
+    "regime_score": 0.58,
+    "liquidity_tier": "moderate",
+    "blocked_by": "perf_braked",
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "META:2026-12-24",
+    "symbol": "META",
+    "name": "Meta Platforms, Inc. Class A Common Stock",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.686,
+    "alerted": true,
+    "advised_date": "2026-12-24",
+    "advised_ts": "2026-12-24",
+    "entry": 737.23,
+    "stop": 700.37,
+    "target": 771.15,
+    "rr": 0.92,
+    "t1": 774.09,
+    "t1_frac": 0.5,
+    "conviction": "Medium",
+    "conviction_pct": 66,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "With the market?",
+        "status": "warn"
+      },
+      {
+        "label": "Right setups for this tape?",
+        "status": "warn"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "fail"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "fail"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "warn"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "pass"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "pass"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "warn"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "pass"
+      },
+      {
+        "label": "News on side?",
+        "status": "fail"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings clear?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "pass"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "pass"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "fail"
+      },
+      {
+        "label": "VCP base setup?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": "agree",
+    "regime": "Risk-on",
+    "regime_score": 0.58,
+    "liquidity_tier": "very high",
+    "blocked_by": "perf_braked",
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "T:2026-12-24",
+    "symbol": "T",
+    "name": "AT&T Inc.",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.587,
+    "alerted": false,
+    "advised_date": "2026-12-24",
+    "advised_ts": "2026-12-24",
+    "entry": 24.43,
+    "stop": 23.41,
+    "target": 24.96,
+    "rr": 0.52,
+    "t1": 25.45,
+    "t1_frac": 0.5,
+    "conviction": "Medium",
+    "conviction_pct": 67,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "warn"
+      },
+      {
+        "label": "With the market?",
+        "status": "warn"
+      },
+      {
+        "label": "Right setups for this tape?",
+        "status": "warn"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "warn"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "fail"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "fail"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "pass"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "pass"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "pass"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "pass"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings clear?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "fail"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "pass"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "warn"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "fail"
+      },
+      {
+        "label": "Smart-money footprint?",
+        "status": "warn"
+      }
+    ],
+    "tv_align": "agree",
+    "regime": "Risk-on",
+    "regime_score": 0.58,
     "liquidity_tier": "moderate",
     "blocked_by": "perf_braked",
     "style": "hybrid",
