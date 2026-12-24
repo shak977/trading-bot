@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23 02:45 GMT",
+ "generated": "2026-12-24 02:54 GMT",
  "counts": {
   "CRITICAL": 3,
   "WARN": 3,
@@ -9,7 +9,7 @@
   {
    "severity": "CRITICAL",
    "code": "ENGINE_STALLED",
-   "message": "No new trade has been recorded for 14 days (last: 2026-12-09). Something is blocking every BUY. Blocked would-be BUYs tracked in the shadow book since then: 66.",
+   "message": "No new trade has been recorded for 15 days (last: 2026-12-09). Something is blocking every BUY. Blocked would-be BUYs tracked in the shadow book since then: 74.",
    "evidence": "check the timing gate / recent-results brake / regime block on the dashboard"
   },
   {
@@ -33,7 +33,7 @@
   {
    "severity": "WARN",
    "code": "STRATEGY_NEGATIVE",
-   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-1.27%, n=132) under the live exit model \u2014 consider retiring it.",
+   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-1.20%, n=132) under the live exit model \u2014 consider retiring it.",
    "evidence": ""
   },
   {
