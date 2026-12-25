@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 02:54 GMT",
+ "generated": "2026-12-25 02:45 GMT",
  "n_findings": 16,
  "counts": {
   "proposals": 2,
@@ -11,14 +11,14 @@
   {
    "code": "STRATEGY_NEGATIVE",
    "severity": "WARN",
-   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-1.20%, n=132) under the live exit model \u2014 consider retiring it.",
+   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-1.27%, n=131) under the live exit model \u2014 consider retiring it.",
    "evidence": "",
    "tier": "RISKY",
    "why_tier": "removes/keeps a strategy in the panel",
    "verdict": "confirmed",
-   "proof": "backtest expectancy -1.20% over n=132 under the live exit model",
+   "proof": "backtest expectancy -1.27% over n=131 under the live exit model",
    "confidence": "high",
-   "seen": "2026-12-24 02:54 GMT",
+   "seen": "2026-12-25 02:45 GMT",
    "outcome": "PROPOSED \u2014 needs your approval (touches trading logic)"
   },
   {
@@ -31,7 +31,7 @@
    "verdict": "confirmed",
    "proof": "High 39.2% (n=620) vs Medium 51.9% (n=414); meta-label AUC 0.666 is a validated alternative",
    "confidence": "high",
-   "seen": "2026-12-24 02:54 GMT",
+   "seen": "2026-12-25 02:45 GMT",
    "outcome": "PROPOSED \u2014 needs your approval (touches trading logic)"
   }
  ],
@@ -40,27 +40,27 @@
   {
    "code": "ENGINE_STALLED",
    "severity": "CRITICAL",
-   "message": "No new trade has been recorded for 15 days (last: 2026-12-09). Something is blocking every BUY. Blocked would-be BUYs tracked in the shadow book since then: 74.",
+   "message": "No new trade has been recorded for 16 days (last: 2026-12-09). Something is blocking every BUY. Blocked would-be BUYs tracked in the shadow book since then: 78.",
    "evidence": "check the timing gate / recent-results brake / regime block on the dashboard",
    "tier": "RISKY",
    "why_tier": "unknown finding type \u2014 treated as risky by default",
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-24 02:54 GMT",
+   "seen": "2026-12-25 02:45 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
    "code": "RESULTS_COLLAPSE",
    "severity": "CRITICAL",
-   "message": "The last 30 closed trades won 23% vs 43% long-run (2026-12-15 \u2192 2026-12-22).",
+   "message": "The last 30 closed trades won 27% vs 44% long-run (2026-12-15 \u2192 2026-12-23).",
    "evidence": "the recent-results brake should be holding new buys until this recovers",
    "tier": "RISKY",
    "why_tier": "unknown finding type \u2014 treated as risky by default",
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-24 02:54 GMT",
+   "seen": "2026-12-25 02:45 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
@@ -73,7 +73,7 @@
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-24 02:54 GMT",
+   "seen": "2026-12-25 02:45 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
@@ -86,20 +86,20 @@
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-24 02:54 GMT",
+   "seen": "2026-12-25 02:45 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
    "code": "STRATEGY_NEGATIVE",
    "severity": "WARN",
-   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-1.20%, n=132) under the live exit model \u2014 consider retiring it.",
+   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-1.27%, n=131) under the live exit model \u2014 consider retiring it.",
    "evidence": "",
    "tier": "RISKY",
    "why_tier": "removes/keeps a strategy in the panel",
    "verdict": "confirmed",
-   "proof": "backtest expectancy -1.20% over n=132 under the live exit model",
+   "proof": "backtest expectancy -1.27% over n=131 under the live exit model",
    "confidence": "high",
-   "seen": "2026-12-24 02:54 GMT",
+   "seen": "2026-12-25 02:45 GMT",
    "outcome": "PROPOSED \u2014 needs your approval (touches trading logic)"
   },
   {
@@ -112,7 +112,7 @@
    "verdict": "insufficient_data",
    "proof": "cohort n=58 \u2014 too small to act on",
    "confidence": "low",
-   "seen": "2026-12-24 02:54 GMT",
+   "seen": "2026-12-25 02:45 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
@@ -125,7 +125,7 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-24 02:54 GMT",
+   "seen": "2026-12-25 02:45 GMT",
    "outcome": "no action needed"
   },
   {
@@ -138,7 +138,7 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-24 02:54 GMT",
+   "seen": "2026-12-25 02:45 GMT",
    "outcome": "no action needed"
   },
   {
@@ -151,7 +151,7 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-24 02:54 GMT",
+   "seen": "2026-12-25 02:45 GMT",
    "outcome": "no action needed"
   },
   {
@@ -164,7 +164,7 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-24 02:54 GMT",
+   "seen": "2026-12-25 02:45 GMT",
    "outcome": "no action needed"
   },
   {
@@ -177,7 +177,7 @@
    "verdict": "confirmed",
    "proof": "High 39.2% (n=620) vs Medium 51.9% (n=414); meta-label AUC 0.666 is a validated alternative",
    "confidence": "high",
-   "seen": "2026-12-24 02:54 GMT",
+   "seen": "2026-12-25 02:45 GMT",
    "outcome": "PROPOSED \u2014 needs your approval (touches trading logic)"
   },
   {
@@ -190,7 +190,7 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-24 02:54 GMT",
+   "seen": "2026-12-25 02:45 GMT",
    "outcome": "no action needed"
   },
   {
@@ -203,7 +203,7 @@
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-24 02:54 GMT",
+   "seen": "2026-12-25 02:45 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
@@ -216,7 +216,7 @@
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-24 02:54 GMT",
+   "seen": "2026-12-25 02:45 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
@@ -229,7 +229,7 @@
    "verdict": "insufficient_data",
    "proof": "no empirical test defined for this code",
    "confidence": "low",
-   "seen": "2026-12-24 02:54 GMT",
+   "seen": "2026-12-25 02:45 GMT",
    "outcome": "held (insufficient_data)"
   },
   {
@@ -242,7 +242,7 @@
    "verdict": "n/a",
    "proof": "informational \u2014 no action required",
    "confidence": "n/a",
-   "seen": "2026-12-24 02:54 GMT",
+   "seen": "2026-12-25 02:45 GMT",
    "outcome": "no action needed"
   }
  ]

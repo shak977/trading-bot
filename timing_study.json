@@ -1,20 +1,20 @@
 {
   "states": {
-    "confirmed": {
+    "correction": {
       "5": {
-        "n": 47,
-        "mean_pct": 1.641,
-        "hit_rate": 68.1
+        "n": 390,
+        "mean_pct": 0.323,
+        "hit_rate": 55.1
       },
       "10": {
-        "n": 47,
-        "mean_pct": 2.819,
-        "hit_rate": 65.9
+        "n": 390,
+        "mean_pct": 0.436,
+        "hit_rate": 55.9
       },
       "20": {
-        "n": 47,
-        "mean_pct": 3.542,
-        "hit_rate": 65.9
+        "n": 390,
+        "mean_pct": 1.12,
+        "hit_rate": 57.7
       }
     },
     "rally_attempt": {
@@ -34,23 +34,6 @@
         "hit_rate": 33.3
       }
     },
-    "correction": {
-      "5": {
-        "n": 388,
-        "mean_pct": 0.301,
-        "hit_rate": 54.9
-      },
-      "10": {
-        "n": 388,
-        "mean_pct": 0.444,
-        "hit_rate": 56.2
-      },
-      "20": {
-        "n": 388,
-        "mean_pct": 1.098,
-        "hit_rate": 57.5
-      }
-    },
     "pressure": {
       "5": {
         "n": 198,
@@ -66,6 +49,23 @@
         "n": 198,
         "mean_pct": 1.408,
         "hit_rate": 65.7
+      }
+    },
+    "confirmed": {
+      "5": {
+        "n": 47,
+        "mean_pct": 1.641,
+        "hit_rate": 68.1
+      },
+      "10": {
+        "n": 47,
+        "mean_pct": 2.819,
+        "hit_rate": 65.9
+      },
+      "20": {
+        "n": 47,
+        "mean_pct": 3.542,
+        "hit_rate": 65.9
       }
     },
     "neutral": {
@@ -89,24 +89,24 @@
   "per_index": {
     "S&P 500": {
       "horizon": 10,
-      "always_in_mean_pct": 0.64,
+      "always_in_mean_pct": 0.635,
       "gated_mean_pct": 1.366,
-      "days_gated_out": 328,
-      "days_total": 431
+      "days_gated_out": 329,
+      "days_total": 432
     },
     "NASDAQ": {
       "horizon": 10,
-      "always_in_mean_pct": 0.806,
+      "always_in_mean_pct": 0.803,
       "gated_mean_pct": 1.123,
-      "days_gated_out": 258,
-      "days_total": 431
+      "days_gated_out": 259,
+      "days_total": 432
     }
   },
-  "verdict": "Timing signal has separated outcomes: after a correction signal the index averaged +0.44% over the next 10 days (388 samples); after a Follow-Through Day it averaged +2.82% (47 samples).",
+  "verdict": "Timing signal has separated outcomes: after a correction signal the index averaged +0.44% over the next 10 days (390 samples); after a Follow-Through Day it averaged +2.82% (47 samples).",
   "horizons": [
     5,
     10,
     20
   ],
-  "generated_at": "2026-12-24 02:50 UTC"
+  "generated_at": "2026-12-25 02:41 UTC"
 }

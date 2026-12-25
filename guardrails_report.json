@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24 02:54 GMT",
+ "generated": "2026-12-25 02:45 GMT",
  "counts": {
   "CRITICAL": 3,
   "WARN": 3,
@@ -9,13 +9,13 @@
   {
    "severity": "CRITICAL",
    "code": "ENGINE_STALLED",
-   "message": "No new trade has been recorded for 15 days (last: 2026-12-09). Something is blocking every BUY. Blocked would-be BUYs tracked in the shadow book since then: 74.",
+   "message": "No new trade has been recorded for 16 days (last: 2026-12-09). Something is blocking every BUY. Blocked would-be BUYs tracked in the shadow book since then: 78.",
    "evidence": "check the timing gate / recent-results brake / regime block on the dashboard"
   },
   {
    "severity": "CRITICAL",
    "code": "RESULTS_COLLAPSE",
-   "message": "The last 30 closed trades won 23% vs 43% long-run (2026-12-15 \u2192 2026-12-22).",
+   "message": "The last 30 closed trades won 27% vs 44% long-run (2026-12-15 \u2192 2026-12-23).",
    "evidence": "the recent-results brake should be holding new buys until this recovers"
   },
   {
@@ -33,7 +33,7 @@
   {
    "severity": "WARN",
    "code": "STRATEGY_NEGATIVE",
-   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-1.20%, n=132) under the live exit model \u2014 consider retiring it.",
+   "message": "Strategy 'Dip buy (RSI-2)' has negative expectancy (-1.27%, n=131) under the live exit model \u2014 consider retiring it.",
    "evidence": ""
   },
   {
@@ -102,5 +102,20 @@
    "message": "Autonomous pass: 192 decision fields discovered in source, 4 had enough history to audit, 66 unmeasurable.",
    "evidence": ""
   }
- ]
+ ],
+ "alert": {
+  "date": "2026-12-25",
+  "any_delivered": true,
+  "configured": {
+   "webhook": false,
+   "ntfy": true,
+   "email": false,
+   "telegram": true,
+   "telegram_token_only": false
+  },
+  "delivered": {
+   "ntfy": false,
+   "telegram": true
+  }
+ }
 }

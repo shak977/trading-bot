@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24 02:50 GMT",
+  "generated_at": "2026-12-25 02:41 GMT",
   "buckets": {
     "daily": {
       "label": "Daily / swing",
@@ -32,19 +32,19 @@
     "intraday": {
       "label": "Intraday",
       "stats": {
-        "logged": 15003,
-        "resolved": 14884,
-        "decided": 14752,
-        "open": 119,
-        "win_rate": 45.6,
+        "logged": 15060,
+        "resolved": 15006,
+        "decided": 14874,
+        "open": 54,
+        "win_rate": 46.0,
         "by_regime": {
           "Risk-on": {
             "n": 5416,
             "win_rate": 44.8
           },
           "Neutral": {
-            "n": 7963,
-            "win_rate": 44.8
+            "n": 8085,
+            "win_rate": 45.4
           },
           "Risk-off": {
             "n": 1269,
@@ -53,9 +53,11 @@
         },
         "streak": {
           "kind": "win",
-          "n": 4
+          "n": 5
         },
-        "learned_weights": {}
+        "learned_weights": {
+          "Leading the market?": 0.94
+        }
       }
     },
     "orb": {
@@ -76,10 +78,10 @@
     {
       "severity": "act",
       "area": "setup:vcp",
-      "observation": "VCP (Minervini) edge vs baseline is -0.83% over 10d (421 fires, hit 47.3%).",
+      "observation": "VCP (Minervini) edge vs baseline is -0.84% over 10d (421 fires, hit 47.3%).",
       "proposal": "'VCP (Minervini)' is lagging the market on walk-forward \u2014 consider retiring it or cutting its conviction weight; confirm against realized trades before removing.",
       "history": {
-        "times_raised": 36,
+        "times_raised": 37,
         "since": "2026-11-12",
         "after_n": 0,
         "status": "too soon \u2014 not enough trades have closed since it was flagged"
@@ -100,7 +102,7 @@
     {
       "severity": "watch",
       "area": "setup:burst",
-      "observation": "Momentum Burst edge vs baseline is +0.03% over 10d (1655 fires, hit 51.7%).",
+      "observation": "Momentum Burst edge vs baseline is +0.03% over 10d (1659 fires, hit 51.7%).",
       "proposal": "'Momentum Burst' edge is marginal \u2014 keep watching; don't lean on it yet."
     },
     {
@@ -136,13 +138,13 @@
     {
       "severity": "info",
       "area": "Intraday: check 'Worth the risk?'",
-      "observation": "Win rate 37.2% when it passes vs 53.9% when it fails (edge -17pts) \u2014 it's not separating winners. Expected for a payoff check \u2014 it's judged on expectancy (size of wins), not hit rate.",
+      "observation": "Win rate 37.6% when it passes vs 54.3% when it fails (edge -17pts) \u2014 it's not separating winners. Expected for a payoff check \u2014 it's judged on expectancy (size of wins), not hit rate.",
       "proposal": "Leave 'Worth the risk?' as-is; the win-rate loop is held off it on purpose."
     },
     {
       "severity": "info",
       "area": "Intraday: check 'Reward:risk worth it?'",
-      "observation": "Win rate 37.2% when it passes vs 53.9% when it fails (edge -17pts) \u2014 it's not separating winners. Expected for a payoff check \u2014 it's judged on expectancy (size of wins), not hit rate.",
+      "observation": "Win rate 37.6% when it passes vs 54.3% when it fails (edge -17pts) \u2014 it's not separating winners. Expected for a payoff check \u2014 it's judged on expectancy (size of wins), not hit rate.",
       "proposal": "Leave 'Reward:risk worth it?' as-is; the win-rate loop is held off it on purpose."
     },
     {
@@ -163,8 +165,8 @@
     {
       "kind": "trend",
       "scope": "intraday",
-      "delta": 12.7,
-      "text": "intraday: last-7d win rate 59.0% vs prior 46.3% (+13pts) \u2014 improving."
+      "delta": -5.1,
+      "text": "intraday: last-7d win rate 62.3% vs prior 67.4% (-5pts) \u2014 deteriorating."
     }
   ],
   "self_confidence": {
