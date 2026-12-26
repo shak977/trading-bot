@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25 02:41 GMT",
+  "generated_at": "2026-12-26 02:29 GMT",
   "buckets": {
     "daily": {
       "label": "Daily / swing",
@@ -78,10 +78,10 @@
     {
       "severity": "act",
       "area": "setup:vcp",
-      "observation": "VCP (Minervini) edge vs baseline is -0.84% over 10d (421 fires, hit 47.3%).",
+      "observation": "VCP (Minervini) edge vs baseline is -0.83% over 10d (421 fires, hit 47.3%).",
       "proposal": "'VCP (Minervini)' is lagging the market on walk-forward \u2014 consider retiring it or cutting its conviction weight; confirm against realized trades before removing.",
       "history": {
-        "times_raised": 37,
+        "times_raised": 38,
         "since": "2026-11-12",
         "after_n": 0,
         "status": "too soon \u2014 not enough trades have closed since it was flagged"
@@ -102,7 +102,7 @@
     {
       "severity": "watch",
       "area": "setup:burst",
-      "observation": "Momentum Burst edge vs baseline is +0.03% over 10d (1659 fires, hit 51.7%).",
+      "observation": "Momentum Burst edge vs baseline is +0.03% over 10d (1668 fires, hit 51.6%).",
       "proposal": "'Momentum Burst' edge is marginal \u2014 keep watching; don't lean on it yet."
     },
     {
@@ -165,8 +165,8 @@
     {
       "kind": "trend",
       "scope": "intraday",
-      "delta": -5.1,
-      "text": "intraday: last-7d win rate 62.3% vs prior 67.4% (-5pts) \u2014 deteriorating."
+      "delta": 2.1,
+      "text": "intraday: last-7d win rate 64.2% vs prior 62.1% (+2pts) \u2014 steady."
     }
   ],
   "self_confidence": {
