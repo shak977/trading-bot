@@ -4980,9 +4980,13 @@
     "blocked_by": "regime_blocked",
     "style": "swing",
     "max_hold": null,
-    "status": "open",
+    "status": "win",
     "high_water": 361.55,
-    "target_exceeded": true
+    "target_exceeded": true,
+    "exit": 332.45401528087956,
+    "exit_date": "2026-12-18",
+    "return_pct": 1.0,
+    "days_held": 2
   },
   {
     "id": "ICE:2026-12-16",
@@ -9088,11 +9092,15 @@
     "blocked_by": "regime_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open",
+    "status": "win",
     "high_water": 184.5,
     "t1_hit": true,
     "t1_date": "2026-12-24",
-    "target_exceeded": true
+    "target_exceeded": true,
+    "exit": 171.77,
+    "exit_date": "2026-12-22",
+    "return_pct": 2.5,
+    "days_held": 1
   },
   {
     "id": "META:2026-12-21",
@@ -9681,11 +9689,15 @@
     "blocked_by": "regime_blocked",
     "style": "hybrid",
     "max_hold": null,
-    "status": "open",
+    "status": "win",
     "high_water": 184.5,
     "t1_hit": true,
     "t1_date": "2026-12-24",
-    "target_exceeded": true
+    "target_exceeded": true,
+    "exit": 173.62,
+    "exit_date": "2026-12-23",
+    "return_pct": 2.5,
+    "days_held": 1
   },
   {
     "id": "YUM:2026-12-22",
@@ -12667,6 +12679,131 @@
       {
         "label": "Reward:risk worth it?",
         "status": "warn"
+      }
+    ],
+    "tv_align": "agree",
+    "regime": "Risk-on",
+    "regime_score": 0.58,
+    "liquidity_tier": "moderate",
+    "blocked_by": "perf_braked",
+    "style": "hybrid",
+    "max_hold": null,
+    "status": "open"
+  },
+  {
+    "id": "RTX:2026-12-28",
+    "symbol": "RTX",
+    "name": "RTX Corporation",
+    "direction": "LONG",
+    "action": "BUY",
+    "p_win": 0.7,
+    "alerted": false,
+    "advised_date": "2026-12-28",
+    "advised_ts": "2026-12-28",
+    "entry": 210.21,
+    "stop": 202.75,
+    "target": 212.55,
+    "rr": 0.31,
+    "t1": 217.67,
+    "t1_frac": 0.5,
+    "conviction": "High",
+    "conviction_pct": 80,
+    "checks": [
+      {
+        "label": "Is it trending up?",
+        "status": "pass"
+      },
+      {
+        "label": "Leading the market?",
+        "status": "pass"
+      },
+      {
+        "label": "With the market?",
+        "status": "warn"
+      },
+      {
+        "label": "Right setups for this tape?",
+        "status": "warn"
+      },
+      {
+        "label": "Room to rise?",
+        "status": "pass"
+      },
+      {
+        "label": "Are people trading it?",
+        "status": "warn"
+      },
+      {
+        "label": "Worth the risk?",
+        "status": "fail"
+      },
+      {
+        "label": "Not chasing?",
+        "status": "pass"
+      },
+      {
+        "label": "Calm enough?",
+        "status": "pass"
+      },
+      {
+        "label": "Good timing?",
+        "status": "pass"
+      },
+      {
+        "label": "Momentum building?",
+        "status": "pass"
+      },
+      {
+        "label": "Worked here before?",
+        "status": "pass"
+      },
+      {
+        "label": "Strategies agree?",
+        "status": "pass"
+      },
+      {
+        "label": "TradingView agrees?",
+        "status": "pass"
+      },
+      {
+        "label": "News on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Analysts on side?",
+        "status": "pass"
+      },
+      {
+        "label": "Earnings momentum?",
+        "status": "pass"
+      },
+      {
+        "label": "Insiders buying?",
+        "status": "warn"
+      },
+      {
+        "label": "Retail buzz?",
+        "status": "pass"
+      },
+      {
+        "label": "Intraday on side?",
+        "status": "warn"
+      },
+      {
+        "label": "Sector trending right?",
+        "status": "warn"
+      },
+      {
+        "label": "Retail wind behind it?",
+        "status": "pass"
+      },
+      {
+        "label": "Liquid enough to trade?",
+        "status": "warn"
+      },
+      {
+        "label": "Reward:risk worth it?",
+        "status": "fail"
       }
     ],
     "tv_align": "agree",
