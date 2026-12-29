@@ -2,17 +2,17 @@
  "entries": {
   "CLEAR": {
    "n": 2321,
-   "win_rate": 55.4,
-   "expectancy": 1.13
+   "win_rate": 55.3,
+   "expectancy": 1.11
   },
   "CAUTION": {
    "n": 294,
    "win_rate": 55.4,
-   "expectancy": 0.78
+   "expectancy": 0.77
   },
   "DANGER": {
    "n": 397,
-   "win_rate": 57.4,
+   "win_rate": 57.7,
    "expectancy": 2.11
   }
  },
@@ -20,8 +20,8 @@
   "first_half": {
    "CLEAR": {
     "n": 1193,
-    "win_rate": 55.4,
-    "expectancy": 1.25
+    "win_rate": 55.1,
+    "expectancy": 1.2
    },
    "CAUTION": {
     "n": 157,
@@ -37,18 +37,18 @@
   "second_half": {
    "CLEAR": {
     "n": 1128,
-    "win_rate": 55.3,
-    "expectancy": 0.99
+    "win_rate": 55.6,
+    "expectancy": 1.0
    },
    "CAUTION": {
     "n": 137,
     "win_rate": 49.6,
-    "expectancy": 0.55
+    "expectancy": 0.54
    },
    "DANGER": {
     "n": 241,
-    "win_rate": 52.3,
-    "expectancy": 0.96
+    "win_rate": 52.7,
+    "expectancy": 0.95
    }
   }
  },
@@ -75,11 +75,11 @@
   "timing_gate_fired": "2026-09-03"
  },
  "days_in_state": {
-  "CLEAR": 407,
+  "CLEAR": 404,
   "CAUTION": 56,
   "DANGER": 97
  },
- "n_days": 560,
+ "n_days": 557,
  "checks": {
   "trades entered in DANGER do clearly worse than CLEAR (>= 0.3%/trade, lower win rate)": false,
   "holds in the first half of the period": false,
