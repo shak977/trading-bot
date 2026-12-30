@@ -1,5 +1,22 @@
 {
   "states": {
+    "pressure": {
+      "5": {
+        "n": 198,
+        "mean_pct": 0.216,
+        "hit_rate": 55.6
+      },
+      "10": {
+        "n": 198,
+        "mean_pct": 0.587,
+        "hit_rate": 62.6
+      },
+      "20": {
+        "n": 198,
+        "mean_pct": 1.408,
+        "hit_rate": 65.7
+      }
+    },
     "confirmed": {
       "5": {
         "n": 47,
@@ -20,52 +37,18 @@
     "correction": {
       "5": {
         "n": 386,
-        "mean_pct": 0.305,
-        "hit_rate": 54.4
+        "mean_pct": 0.294,
+        "hit_rate": 53.9
       },
       "10": {
         "n": 386,
-        "mean_pct": 0.384,
+        "mean_pct": 0.37,
         "hit_rate": 54.9
       },
       "20": {
         "n": 386,
-        "mean_pct": 1.244,
-        "hit_rate": 58.8
-      }
-    },
-    "pressure": {
-      "5": {
-        "n": 198,
-        "mean_pct": 0.216,
-        "hit_rate": 55.6
-      },
-      "10": {
-        "n": 198,
-        "mean_pct": 0.587,
-        "hit_rate": 62.6
-      },
-      "20": {
-        "n": 198,
-        "mean_pct": 1.408,
-        "hit_rate": 65.7
-      }
-    },
-    "rally_attempt": {
-      "5": {
-        "n": 9,
-        "mean_pct": -0.974,
-        "hit_rate": 33.3
-      },
-      "10": {
-        "n": 9,
-        "mean_pct": -1.173,
-        "hit_rate": 11.1
-      },
-      "20": {
-        "n": 9,
-        "mean_pct": -1.12,
-        "hit_rate": 33.3
+        "mean_pct": 1.278,
+        "hit_rate": 59.4
       }
     },
     "neutral": {
@@ -84,29 +67,46 @@
         "mean_pct": 1.932,
         "hit_rate": 76.8
       }
+    },
+    "rally_attempt": {
+      "5": {
+        "n": 9,
+        "mean_pct": -0.974,
+        "hit_rate": 33.3
+      },
+      "10": {
+        "n": 9,
+        "mean_pct": -1.173,
+        "hit_rate": 11.1
+      },
+      "20": {
+        "n": 9,
+        "mean_pct": -1.12,
+        "hit_rate": 33.3
+      }
     }
   },
   "per_index": {
     "S&P 500": {
       "horizon": 10,
-      "always_in_mean_pct": 0.611,
+      "always_in_mean_pct": 0.603,
       "gated_mean_pct": 1.366,
       "days_gated_out": 327,
       "days_total": 430
     },
     "NASDAQ": {
       "horizon": 10,
-      "always_in_mean_pct": 0.782,
+      "always_in_mean_pct": 0.778,
       "gated_mean_pct": 1.123,
       "days_gated_out": 257,
       "days_total": 430
     }
   },
-  "verdict": "Timing signal has separated outcomes: after a correction signal the index averaged +0.38% over the next 10 days (386 samples); after a Follow-Through Day it averaged +2.82% (47 samples).",
+  "verdict": "Timing signal has separated outcomes: after a correction signal the index averaged +0.37% over the next 10 days (386 samples); after a Follow-Through Day it averaged +2.82% (47 samples).",
   "horizons": [
     5,
     10,
     20
   ],
-  "generated_at": "2026-12-29 04:18 UTC"
+  "generated_at": "2026-12-30 02:53 UTC"
 }
