@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30 02:53 GMT",
+ "generated": "2026-12-31 02:53 GMT",
  "n_symbols": 59,
  "strategies": {
   "trend_cross": {
@@ -8,25 +8,25 @@
    "base": {
     "n": 45,
     "win_rate": 44.4,
-    "expectancy": 1.411,
-    "avg_win": 8.55,
-    "avg_loss": -4.3,
-    "payoff": 1.99,
-    "total_ret": 63.5,
+    "expectancy": 1.417,
+    "avg_win": 8.68,
+    "avg_loss": -4.39,
+    "payoff": 1.98,
+    "total_ret": 63.8,
     "max_dd": -21.1,
     "worst_trade": -7.01,
     "p05": -5.97,
     "best_trade": 38.12,
     "worst_losing_streak": 3,
-    "avg_bars_held": 15.3,
-    "partial_hit_pct": 28.9
+    "avg_bars_held": 15.4,
+    "partial_hit_pct": 31.1
    },
    "regime": {
     "uptrend": {
      "n": 14,
      "win_rate": 42.86,
-     "expectancy": 0.49,
-     "payoff": 0.54
+     "expectancy": 0.51,
+     "payoff": 0.65
     },
     "not_uptrend": {
      "n": 3,
@@ -39,34 +39,34 @@
     "trail_tight_75pct": {
      "n": 45,
      "win_rate": 53.3,
-     "expectancy": 1.614,
-     "avg_win": 7.33,
-     "avg_loss": -4.92,
-     "payoff": 1.49,
-     "total_ret": 72.6,
+     "expectancy": 1.621,
+     "avg_win": 7.44,
+     "avg_loss": -5.03,
+     "payoff": 1.48,
+     "total_ret": 72.9,
      "max_dd": -21.3,
      "worst_trade": -7.01,
      "p05": -5.97,
-     "best_trade": 39.28,
+     "best_trade": 39.27,
      "worst_losing_streak": 3,
-     "avg_bars_held": 13.0,
-     "partial_hit_pct": 26.7
+     "avg_bars_held": 13.1,
+     "partial_hit_pct": 28.9
     },
     "trail_loose_125pct": {
      "n": 45,
      "win_rate": 35.6,
-     "expectancy": 1.421,
-     "avg_win": 11.46,
-     "avg_loss": -4.12,
-     "payoff": 2.78,
-     "total_ret": 64.0,
+     "expectancy": 1.428,
+     "avg_win": 11.62,
+     "avg_loss": -4.2,
+     "payoff": 2.77,
+     "total_ret": 64.3,
      "max_dd": -22.6,
      "worst_trade": -7.01,
      "p05": -5.97,
      "best_trade": 36.97,
      "worst_losing_streak": 5,
      "avg_bars_held": 18.9,
-     "partial_hit_pct": 31.1
+     "partial_hit_pct": 33.3
     }
    }
   },
@@ -74,67 +74,67 @@
    "label": "Golden cross",
    "kind": "trend",
    "base": {
-    "n": 14,
-    "win_rate": 35.7,
-    "expectancy": -1.586,
-    "avg_win": 6.23,
-    "avg_loss": -5.93,
-    "payoff": 1.05,
-    "total_ret": -22.2,
-    "max_dd": -34.0,
+    "n": 13,
+    "win_rate": 30.8,
+    "expectancy": -1.067,
+    "avg_win": 7.28,
+    "avg_loss": -4.78,
+    "payoff": 1.52,
+    "total_ret": -13.9,
+    "max_dd": -26.0,
     "worst_trade": -8.66,
-    "p05": -8.52,
+    "p05": -8.53,
     "best_trade": 8.89,
-    "worst_losing_streak": 3,
+    "worst_losing_streak": 5,
     "avg_bars_held": 12.6,
-    "partial_hit_pct": 21.4
+    "partial_hit_pct": 23.1
    },
    "regime": {
     "uptrend": {
      "n": 11,
      "win_rate": 27.27,
-     "expectancy": -2.56,
+     "expectancy": -2.06,
      "payoff": 0.0
     },
     "not_uptrend": {
-     "n": 3,
-     "win_rate": 66.67,
-     "expectancy": 1.98,
+     "n": 2,
+     "win_rate": 50.0,
+     "expectancy": 4.4,
      "payoff": 0.0
     }
    },
    "robustness": {
     "trail_tight_75pct": {
-     "n": 14,
-     "win_rate": 35.7,
-     "expectancy": -2.153,
-     "avg_win": 4.65,
-     "avg_loss": -5.93,
-     "payoff": 0.78,
-     "total_ret": -30.1,
-     "max_dd": -33.2,
+     "n": 13,
+     "win_rate": 30.8,
+     "expectancy": -1.641,
+     "avg_win": 5.42,
+     "avg_loss": -4.78,
+     "payoff": 1.13,
+     "total_ret": -21.3,
+     "max_dd": -25.1,
      "worst_trade": -8.66,
-     "p05": -8.52,
+     "p05": -8.53,
      "best_trade": 10.19,
-     "worst_losing_streak": 3,
-     "avg_bars_held": 9.5,
-     "partial_hit_pct": 14.3
+     "worst_losing_streak": 5,
+     "avg_bars_held": 9.2,
+     "partial_hit_pct": 15.4
     },
     "trail_loose_125pct": {
-     "n": 14,
-     "win_rate": 35.7,
-     "expectancy": -1.267,
-     "avg_win": 7.13,
-     "avg_loss": -5.93,
-     "payoff": 1.2,
-     "total_ret": -17.7,
-     "max_dd": -34.8,
+     "n": 13,
+     "win_rate": 30.8,
+     "expectancy": -0.723,
+     "avg_win": 8.4,
+     "avg_loss": -4.78,
+     "payoff": 1.76,
+     "total_ret": -9.4,
+     "max_dd": -26.9,
      "worst_trade": -8.66,
-     "p05": -8.52,
+     "p05": -8.53,
      "best_trade": 14.2,
-     "worst_losing_streak": 3,
-     "avg_bars_held": 15,
-     "partial_hit_pct": 21.4
+     "worst_losing_streak": 5,
+     "avg_bars_held": 15.2,
+     "partial_hit_pct": 23.1
     }
    }
   },
@@ -143,66 +143,66 @@
    "kind": "breakout",
    "base": {
     "n": 256,
-    "win_rate": 43.0,
-    "expectancy": 0.853,
-    "avg_win": 8.34,
-    "avg_loss": -4.78,
-    "payoff": 1.74,
-    "total_ret": 218.4,
-    "max_dd": -67.9,
+    "win_rate": 42.6,
+    "expectancy": 0.92,
+    "avg_win": 8.51,
+    "avg_loss": -4.71,
+    "payoff": 1.81,
+    "total_ret": 235.5,
+    "max_dd": -68.7,
     "worst_trade": -14.57,
-    "p05": -8.0,
-    "best_trade": 39.8,
+    "p05": -7.93,
+    "best_trade": 39.79,
     "worst_losing_streak": 8,
     "avg_bars_held": 14.9,
-    "partial_hit_pct": 30.1
+    "partial_hit_pct": 30.9
    },
    "regime": {
     "uptrend": {
      "n": 50,
-     "win_rate": 47.99,
-     "expectancy": -0.23,
-     "payoff": 3.36
+     "win_rate": 43.99,
+     "expectancy": -0.32,
+     "payoff": 6.2
     },
     "not_uptrend": {
      "n": 16,
      "win_rate": 50.0,
-     "expectancy": 2.23,
+     "expectancy": 1.96,
      "payoff": 0.61
     }
    },
    "robustness": {
     "trail_tight_75pct": {
      "n": 256,
-     "win_rate": 49.2,
-     "expectancy": 0.863,
-     "avg_win": 7.08,
-     "avg_loss": -5.16,
-     "payoff": 1.37,
-     "total_ret": 220.9,
-     "max_dd": -60.4,
+     "win_rate": 48.8,
+     "expectancy": 0.941,
+     "avg_win": 7.24,
+     "avg_loss": -5.07,
+     "payoff": 1.43,
+     "total_ret": 240.8,
+     "max_dd": -61.4,
      "worst_trade": -14.57,
-     "p05": -8.0,
+     "p05": -7.93,
      "best_trade": 40.98,
      "worst_losing_streak": 6,
      "avg_bars_held": 12.3,
-     "partial_hit_pct": 25.0
+     "partial_hit_pct": 26.2
     },
     "trail_loose_125pct": {
      "n": 256,
-     "win_rate": 39.1,
-     "expectancy": 1.167,
-     "avg_win": 10.45,
-     "avg_loss": -4.78,
-     "payoff": 2.18,
-     "total_ret": 298.8,
-     "max_dd": -74.4,
+     "win_rate": 38.3,
+     "expectancy": 1.175,
+     "avg_win": 10.63,
+     "avg_loss": -4.69,
+     "payoff": 2.27,
+     "total_ret": 300.8,
+     "max_dd": -75.0,
      "worst_trade": -14.57,
-     "p05": -8.0,
+     "p05": -7.93,
      "best_trade": 84.56,
      "worst_losing_streak": 8,
      "avg_bars_held": 18.1,
-     "partial_hit_pct": 33.6
+     "partial_hit_pct": 34.0
     }
    }
   },
@@ -210,27 +210,27 @@
    "label": "Dip buy (RSI-2)",
    "kind": "mean-reversion",
    "base": {
-    "n": 117,
-    "win_rate": 36.8,
-    "expectancy": -1.249,
-    "avg_win": 5.38,
-    "avg_loss": -5.1,
-    "payoff": 1.06,
-    "total_ret": -146.1,
-    "max_dd": -87.1,
+    "n": 115,
+    "win_rate": 34.8,
+    "expectancy": -1.497,
+    "avg_win": 5.21,
+    "avg_loss": -5.07,
+    "payoff": 1.03,
+    "total_ret": -172.1,
+    "max_dd": -88.5,
     "worst_trade": -13.04,
-    "p05": -8.73,
+    "p05": -8.77,
     "best_trade": 14.03,
     "worst_losing_streak": 14,
-    "avg_bars_held": 12.0,
-    "partial_hit_pct": 17.1
+    "avg_bars_held": 11.9,
+    "partial_hit_pct": 16.5
    },
    "regime": {
     "uptrend": {
-     "n": 117,
-     "win_rate": 36.75,
-     "expectancy": -1.25,
-     "payoff": 1.26
+     "n": 115,
+     "win_rate": 34.78,
+     "expectancy": -1.5,
+     "payoff": 1.17
     },
     "not_uptrend": {
      "n": 0
@@ -238,36 +238,36 @@
    },
    "robustness": {
     "trail_tight_75pct": {
-     "n": 117,
-     "win_rate": 41.0,
-     "expectancy": -1.036,
-     "avg_win": 5.13,
-     "avg_loss": -5.33,
-     "payoff": 0.96,
-     "total_ret": -121.2,
-     "max_dd": -85.3,
+     "n": 115,
+     "win_rate": 39.1,
+     "expectancy": -1.328,
+     "avg_win": 4.84,
+     "avg_loss": -5.29,
+     "payoff": 0.91,
+     "total_ret": -152.7,
+     "max_dd": -87.5,
      "worst_trade": -13.04,
-     "p05": -8.73,
+     "p05": -8.77,
      "best_trade": 14.82,
      "worst_losing_streak": 15,
      "avg_bars_held": 10.3,
-     "partial_hit_pct": 13.7
+     "partial_hit_pct": 13.0
     },
     "trail_loose_125pct": {
-     "n": 117,
-     "win_rate": 30.8,
-     "expectancy": -1.359,
-     "avg_win": 6.89,
-     "avg_loss": -5.03,
-     "payoff": 1.37,
-     "total_ret": -159.0,
-     "max_dd": -90.3,
+     "n": 115,
+     "win_rate": 29.6,
+     "expectancy": -1.569,
+     "avg_win": 6.71,
+     "avg_loss": -5.04,
+     "payoff": 1.33,
+     "total_ret": -180.5,
+     "max_dd": -90.8,
      "worst_trade": -13.04,
-     "p05": -8.73,
+     "p05": -8.77,
      "best_trade": 13.94,
-     "worst_losing_streak": 18,
-     "avg_bars_held": 13.5,
-     "partial_hit_pct": 17.9
+     "worst_losing_streak": 25,
+     "avg_bars_held": 13.4,
+     "partial_hit_pct": 17.4
     }
    }
   },
@@ -275,67 +275,67 @@
    "label": "Squeeze breakout",
    "kind": "breakout",
    "base": {
-    "n": 168,
-    "win_rate": 42.9,
-    "expectancy": 0.827,
-    "avg_win": 8.28,
-    "avg_loss": -4.76,
-    "payoff": 1.74,
+    "n": 167,
+    "win_rate": 43.1,
+    "expectancy": 0.832,
+    "avg_win": 8.23,
+    "avg_loss": -4.78,
+    "payoff": 1.72,
     "total_ret": 139.0,
     "max_dd": -40.8,
     "worst_trade": -10.65,
-    "p05": -7.87,
-    "best_trade": 36.37,
+    "p05": -7.92,
+    "best_trade": 36.36,
     "worst_losing_streak": 8,
-    "avg_bars_held": 15.6,
-    "partial_hit_pct": 31.5
+    "avg_bars_held": 15.7,
+    "partial_hit_pct": 31.7
    },
    "regime": {
     "uptrend": {
      "n": 43,
      "win_rate": 46.51,
-     "expectancy": -0.53,
-     "payoff": 3.09
+     "expectancy": -0.63,
+     "payoff": 0.44
     },
     "not_uptrend": {
      "n": 10,
      "win_rate": 60.0,
-     "expectancy": 3.77,
+     "expectancy": 3.65,
      "payoff": 0.0
     }
    },
    "robustness": {
     "trail_tight_75pct": {
-     "n": 168,
-     "win_rate": 50.0,
-     "expectancy": 0.797,
-     "avg_win": 6.83,
-     "avg_loss": -5.23,
-     "payoff": 1.3,
+     "n": 167,
+     "win_rate": 50.3,
+     "expectancy": 0.802,
+     "avg_win": 6.79,
+     "avg_loss": -5.26,
+     "payoff": 1.29,
      "total_ret": 133.9,
      "max_dd": -39.7,
      "worst_trade": -10.65,
-     "p05": -7.87,
-     "best_trade": 37.45,
+     "p05": -7.92,
+     "best_trade": 37.44,
      "worst_losing_streak": 5,
      "avg_bars_held": 12.6,
-     "partial_hit_pct": 25.6
+     "partial_hit_pct": 25.7
     },
     "trail_loose_125pct": {
-     "n": 168,
-     "win_rate": 35.7,
-     "expectancy": 0.976,
-     "avg_win": 11.07,
-     "avg_loss": -4.63,
-     "payoff": 2.39,
+     "n": 167,
+     "win_rate": 35.9,
+     "expectancy": 0.982,
+     "avg_win": 11.02,
+     "avg_loss": -4.65,
+     "payoff": 2.37,
      "total_ret": 163.9,
      "max_dd": -44.3,
      "worst_trade": -10.65,
-     "p05": -7.87,
+     "p05": -7.92,
      "best_trade": 84.56,
      "worst_losing_streak": 8,
-     "avg_bars_held": 18.1,
-     "partial_hit_pct": 32.7
+     "avg_bars_held": 18.2,
+     "partial_hit_pct": 32.9
     }
    }
   },
@@ -343,67 +343,67 @@
    "label": "EMA momentum stack",
    "kind": "momentum",
    "base": {
-    "n": 241,
-    "win_rate": 39.8,
-    "expectancy": 0.349,
-    "avg_win": 8.2,
-    "avg_loss": -4.85,
-    "payoff": 1.69,
-    "total_ret": 84.1,
-    "max_dd": -71.7,
+    "n": 239,
+    "win_rate": 40.6,
+    "expectancy": 0.397,
+    "avg_win": 8.11,
+    "avg_loss": -4.87,
+    "payoff": 1.66,
+    "total_ret": 95.0,
+    "max_dd": -73.2,
     "worst_trade": -15.27,
-    "p05": -8.44,
+    "p05": -8.49,
     "best_trade": 53.95,
-    "worst_losing_streak": 8,
-    "avg_bars_held": 15.4,
-    "partial_hit_pct": 23.2
+    "worst_losing_streak": 7,
+    "avg_bars_held": 15.6,
+    "partial_hit_pct": 23.8
    },
    "regime": {
     "uptrend": {
-     "n": 65,
-     "win_rate": 49.23,
-     "expectancy": 0.62,
-     "payoff": 1.39
+     "n": 63,
+     "win_rate": 47.62,
+     "expectancy": 0.48,
+     "payoff": 1.3
     },
     "not_uptrend": {
-     "n": 12,
-     "win_rate": 41.68,
-     "expectancy": -0.81,
-     "payoff": 0.07
+     "n": 11,
+     "win_rate": 45.46,
+     "expectancy": -0.57,
+     "payoff": 0.08
     }
    },
    "robustness": {
     "trail_tight_75pct": {
-     "n": 241,
-     "win_rate": 49.0,
-     "expectancy": 0.304,
-     "avg_win": 6.33,
-     "avg_loss": -5.48,
-     "payoff": 1.16,
-     "total_ret": 73.2,
-     "max_dd": -72.8,
+     "n": 239,
+     "win_rate": 48.5,
+     "expectancy": 0.355,
+     "avg_win": 6.39,
+     "avg_loss": -5.33,
+     "payoff": 1.2,
+     "total_ret": 84.8,
+     "max_dd": -74.3,
      "worst_trade": -15.27,
-     "p05": -8.44,
+     "p05": -8.49,
      "best_trade": 55.31,
      "worst_losing_streak": 7,
-     "avg_bars_held": 12.6,
-     "partial_hit_pct": 18.3
+     "avg_bars_held": 12.7,
+     "partial_hit_pct": 18.8
     },
     "trail_loose_125pct": {
-     "n": 241,
-     "win_rate": 33.6,
-     "expectancy": 0.602,
-     "avg_win": 11.24,
-     "avg_loss": -4.79,
-     "payoff": 2.35,
-     "total_ret": 145.1,
-     "max_dd": -78.6,
+     "n": 239,
+     "win_rate": 33.9,
+     "expectancy": 0.661,
+     "avg_win": 11.17,
+     "avg_loss": -4.73,
+     "payoff": 2.36,
+     "total_ret": 157.9,
+     "max_dd": -79.8,
      "worst_trade": -15.27,
-     "p05": -8.97,
+     "p05": -8.99,
      "best_trade": 84.56,
      "worst_losing_streak": 13,
-     "avg_bars_held": 18.7,
-     "partial_hit_pct": 26.1
+     "avg_bars_held": 19.0,
+     "partial_hit_pct": 26.8
     }
    }
   },
@@ -412,66 +412,66 @@
    "kind": "event",
    "base": {
     "n": 263,
-    "win_rate": 43.7,
-    "expectancy": 2.145,
-    "avg_win": 12.81,
-    "avg_loss": -6.14,
-    "payoff": 2.09,
-    "total_ret": 564.2,
-    "max_dd": -66.4,
+    "win_rate": 44.1,
+    "expectancy": 2.242,
+    "avg_win": 12.85,
+    "avg_loss": -6.13,
+    "payoff": 2.1,
+    "total_ret": 589.6,
+    "max_dd": -65.7,
     "worst_trade": -18.6,
-    "p05": -10.77,
+    "p05": -10.75,
     "best_trade": 79.73,
     "worst_losing_streak": 11,
-    "avg_bars_held": 16.6,
-    "partial_hit_pct": 30.4
+    "avg_bars_held": 16.7,
+    "partial_hit_pct": 31.2
    },
    "regime": {
     "uptrend": {
-     "n": 44,
-     "win_rate": 29.55,
-     "expectancy": -0.62,
-     "payoff": 0.6
+     "n": 43,
+     "win_rate": 27.91,
+     "expectancy": -0.8,
+     "payoff": 0.55
     },
     "not_uptrend": {
      "n": 29,
      "win_rate": 41.38,
-     "expectancy": -1.15,
-     "payoff": 0.94
+     "expectancy": -1.36,
+     "payoff": 0.9
     }
    },
    "robustness": {
     "trail_tight_75pct": {
      "n": 263,
-     "win_rate": 52.1,
-     "expectancy": 2.052,
-     "avg_win": 10.22,
+     "win_rate": 52.5,
+     "expectancy": 2.177,
+     "avg_win": 10.34,
      "avg_loss": -6.83,
-     "payoff": 1.5,
-     "total_ret": 539.8,
-     "max_dd": -68.0,
+     "payoff": 1.51,
+     "total_ret": 572.5,
+     "max_dd": -67.5,
      "worst_trade": -18.6,
-     "p05": -10.77,
+     "p05": -10.75,
      "best_trade": 38.89,
      "worst_losing_streak": 9,
      "avg_bars_held": 14.6,
-     "partial_hit_pct": 26.6
+     "partial_hit_pct": 27.8
     },
     "trail_loose_125pct": {
      "n": 263,
-     "win_rate": 38.0,
-     "expectancy": 2.054,
-     "avg_win": 15.29,
-     "avg_loss": -6.06,
+     "win_rate": 38.4,
+     "expectancy": 2.124,
+     "avg_win": 15.23,
+     "avg_loss": -6.05,
      "payoff": 2.52,
-     "total_ret": 540.3,
+     "total_ret": 558.6,
      "max_dd": -69.3,
      "worst_trade": -18.6,
-     "p05": -10.89,
+     "p05": -10.77,
      "best_trade": 78.0,
      "worst_losing_streak": 20,
-     "avg_bars_held": 19.1,
-     "partial_hit_pct": 31.9
+     "avg_bars_held": 19.2,
+     "partial_hit_pct": 32.7
     }
    }
   }
